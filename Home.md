@@ -49,7 +49,7 @@ Full tutorials can be found [here](iOS_tutorial).
 
 ## Performence
 Writing random `int` for 10000 times, we get this chart:
-![](assets/profile mini.jpg)
+![](assets/profile_mini.jpg)
 For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 
 # MMKV for Android
@@ -115,7 +115,7 @@ MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tut
 
 ## Performence
 Writing random `int` for 1000 times, we get this chart:
-![](assets/profile android mini.jpg)
+![](assets/profile_android_mini.jpg)
 For more benchmark data, please refer to [our benchmark](android_benchmark).
 
 # FAQ
