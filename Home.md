@@ -1,8 +1,6 @@
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://git.code.oa.com/wechat-team/mmkv/merge_requests) [![Release Version](https://img.shields.io/badge/release-1.0.8-brightgreen.svg)](http://git.code.oa.com/wechat-team/mmkv/tags) [![WeChat Approved iOS](https://img.shields.io/badge/Wechat_Approved_iOS-1.0.8-brightgreen.svg)](http://git.code.oa.com/wechat-team/mmkv/blob/master/iOS/readme.md) [![WeChat Approved Android](https://img.shields.io/badge/Wechat_Approved_Android-1.0.8-brightgreen.svg)](http://git.code.oa.com/wechat-team/mmkv/blob/master/Android/readme.md) [![Platform](https://img.shields.io/badge/Platform-%20iOS%20%7C%20Android-brightgreen.svg)](http://git.code.oa.com/wechat-team/mmkv/wikis/home)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls) [![Release Version](https://img.shields.io/badge/release-1.0.10-brightgreen.svg)](https://github.com/Tencent/MMKV/releases) [![WeChat Approved iOS](https://img.shields.io/badge/Wechat_Approved_iOS-1.0.10-brightgreen.svg)](https://github.com/Tencent/MMKV/blob/master/iOS/readme.md) [![WeChat Approved Android](https://img.shields.io/badge/Wechat_Approved_Android-1.0.10-brightgreen.svg)](https://github.com/Tencent/MMKV/blob/master/Android/readme.md) [![Platform](https://img.shields.io/badge/Platform-%20iOS%20%7C%20Android-brightgreen.svg)](https://github.com/Tencent/MMKV/wikis/home)
 
 中文版本请参看[这里](home_cn)
-
-[TOC]
 
 MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS** and **Android**.
 
@@ -51,7 +49,7 @@ Full tutorials can be found [here](iOS_tutorial).
 
 ## Performence
 Writing random `int` for 10000 times, we get this chart:
-![](http://imgcache.oa.com/photos/31601/o_1fdef58a4194d4acd646cf998aabed4c.jpg)
+![](assets/profile mini.jpg)
 For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 
 # MMKV for Android
@@ -74,13 +72,9 @@ For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 Add the following lines to `build.gradle` on your app module:
 
 ```gradle
-repositories {
-    maven {
-        url "http://maven.oa.com/nexus/content/repositories/thirdparty"
-    }
-}
 dependencies {
-    implementation 'com.tencent:mmkv:1.0.8'
+    implementation 'com.tencent:mmkv:1.0.10'
+    // replace "1.0.10" with any available version
 }
 ```
 
@@ -121,7 +115,7 @@ MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tut
 
 ## Performence
 Writing random `int` for 1000 times, we get this chart:
-![](http://imgcache.oa.com/photos/31601/o_e87f87a38ffe0ed1149abdcd8eb483ae.jpg)
+![](assets/profile android mini.jpg)
 For more benchmark data, please refer to [our benchmark](android_benchmark).
 
 # FAQ
