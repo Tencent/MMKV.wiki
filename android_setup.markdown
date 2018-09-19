@@ -13,13 +13,9 @@ MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage fr
   1. Add the following lines to `build.gradle` on your app module:
 
      ```gradle
-     repositories {
-         maven {
-             url "http://maven.oa.com/nexus/content/repositories/thirdparty"
-         }
-     }
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.8'
+         implementation 'com.tencent:mmkv:1.0.10'
+         // replace "1.0.10" with any available version
      }
      ```
 
@@ -40,7 +36,7 @@ MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage fr
   1. Getting source code from git repository:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      cd mmkv
      ```
   

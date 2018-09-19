@@ -117,8 +117,8 @@ void checkLoadData() {
 * 解写锁时，假如之前曾经持有读锁，那么我们不能直接释放掉写锁，这样会导致读锁也解了。我们应该加一个读锁，将锁降级。
 
 ## MMKV 多进程性能
-写了个简单的测试，创建两个 Service，测试 MMKV、MultiProcessSharedPreferences、SQLite 多进程读写的性能，具体代码见 [git repo](http://git.code.oa.com/wechat-team/mmkv)。
+写了个简单的测试，创建两个 Service，测试 MMKV、MultiProcessSharedPreferences、SQLite 多进程读写的性能，具体代码见 [git repo](https://github.com/Tencent/MMKV)。
 
-![image](http://imgcache.oa.com/photos/31601/o_48dbc42d2fd9e970891139a7885dd181.jpg)
+![image](assets/profile_multiprocess.jpg)
 
 测试环境：Pixel 2 XL 64G, Android 8.1.0，单位：ms。每组测试分别循环 1000 次；MultiProcessSharedPreferences 使用 apply() 同步数据；SQLite 打开 WAL 选项。

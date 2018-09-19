@@ -7,14 +7,14 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 * **单进程性能**  
   可见，MMKV 在**写入性能**上远远超越 SharedPreferences & SQLite，在读取性能上也有相近或超越的表现。  
   
-  ![](http://imgcache.oa.com/photos/31601/o_9f1679ab8cabd6aa68ec0f884d672ebf.jpg)  
+  ![](assets/profile_android.jpg)  
   
   （测试机器是 Pixel 2 XL 64G，Android 8.1，每组操作重复 1k 次，时间单位是 ms。）
 
 * **多进程性能**  
   可见，MMKV 无论是在**写入性能**还是在**读取性能**，都远远超越 MultiProcessSharedPreferences & SQLite & SQLite， MMKV 在 Android 多进程 key-value 存储组件上是**不二之选**。  
 
-  ![](http://imgcache.oa.com/photos/31601/o_a3ae6dd4fd47d8dcc3fc59df93e5ead7.jpg)  
+  ![](assets/profile_multiprocess.jpg)  
 
   （测试机器是 Pixel 2 XL 64G，Android 8.1，每组操作重复 1k 次，时间单位是 ms。）
   

@@ -7,13 +7,13 @@ We test MMKV side-by-side with SharedPreferences & SQLite, repeating each operat
 * **Baseline Performance**  
   As we can see, MMKV beats SharedPreferences & SQLite on **writing** values, while equals or outranges them on reading values.  
   
-  ![](http://imgcache.oa.com/photos/31601/o_9f1679ab8cabd6aa68ec0f884d672ebf.jpg)  
+  ![](assets/profile_android.jpg)  
   
   (Running on Pixel 2 XL 64G, Android 8.1. Repeating each operation 1k times. Counting in milliseconds.)
 
 * **Multi-Process Performance**  
   As we can see, MMKV beats MultiProcessSharedPreferences & SQLite on **writing and reading** values. MMKV is **the chosen one** when it comes to Multi-Process key-value storage on Android.  
 
-  ![](http://imgcache.oa.com/photos/31601/o_a3ae6dd4fd47d8dcc3fc59df93e5ead7.jpg)  
+  ![](assets/profile_multiprocess.jpg)  
 
   (Running on Pixel 2 XL 64G, Android 8.1. Repeating each operation 1k times. Counting in milliseconds.)

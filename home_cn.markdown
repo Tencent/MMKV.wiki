@@ -1,4 +1,3 @@
-[TOC]
 # MMKV——基于 mmap 的高性能通用 key-value 组件
 MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今，在 iOS 微信上使用已有近 3 年，其性能和稳定性经过了时间的验证。近期也已移植到 Android 平台，一并开源。
 
@@ -24,7 +23,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
   1. 安装 [CocoaPods](https://guides.CocoaPods.org/using/getting-started.html)；
   2. 打开命令行, `cd` 到你的项目工程目录, 输入 `pod repo update` 让 CocoaPods 感知最新的 MMKV 版本；
-  3. 打开 Podfile, 添加 `pod 'MMKV', :git => 'http://git.code.oa.com/wechat-team/mmkv.git'` 到你的 app target 里面；
+  3. 打开 Podfile, 添加 `pod 'MMKV'` 到你的 app target 里面；
   4. 在命令行输入 `pod install`；
   5. 用 Xcode 打开由 CocoaPods 自动生成的 `.xcworkspace` 文件；
   6. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
@@ -51,7 +50,7 @@ NSString *str = [mmkv getObjectOfClass:NSString.class forKey:@"string"];
 
 ### 性能对比
 循环写入随机的`int` 1w 次，我们有如下性能对比：
-![](http://imgcache.oa.com/photos/31601/o_1fdef58a4194d4acd646cf998aabed4c.jpg)
+![](assets/profile_mini.jpg)
 更详细的性能对比参考 [iOS Benchmark](iOS_benchmark_cn)。
 
 ## Android 指南
@@ -59,13 +58,9 @@ NSString *str = [mmkv getObjectOfClass:NSString.class forKey:@"string"];
 推荐使用 Maven：
 
 ```gradle
-repositories {
-     maven {
-         url "http://maven.oa.com/nexus/content/repositories/thirdparty"
-     }
-}
 dependencies {
-    implementation 'com.tencent:mmkv:1.0.8'
+    implementation 'com.tencent:mmkv:1.0.10'
+    // replace "1.0.10" with any available version
 }
 ```
 
@@ -106,7 +101,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [Android Tutorial](and
 
 ### 性能对比
 循环写入随机的`int` 1k 次，我们有如下性能对比：
-![](http://imgcache.oa.com/photos/31601/o_e87f87a38ffe0ed1149abdcd8eb483ae.jpg)
+![](assets/profile_android_mini.jpg)
 
 更详细的性能对比参考 [Android Benchmark](android_benchmark_cn)。
 

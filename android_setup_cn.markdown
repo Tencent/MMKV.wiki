@@ -13,17 +13,13 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   1. 在 App 模块的 `build.gradle` 文件里添加:
 
      ```gradle
-     repositories {
-         maven {
-             url "http://maven.oa.com/nexus/content/repositories/thirdparty"
-         }
-     }
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.8'
+         implementation 'com.tencent:mmkv:1.0.10'
+         // replace "1.0.10" with any available version
      }
      ```
 
-     Gradle 在编译工程的时候会自动从公司内的 maven 仓库下载 AAR 包。
+     Gradle 在编译工程的时候会自动从 maven 仓库下载 AAR 包。
 
 * **通过预先编译好的 AAR Package**
   1. 下载预先编译好的 AAR 包；
@@ -40,7 +36,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   1. 获取 MMKV 源码:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      cd mmkv
      ```
   

@@ -7,10 +7,10 @@
   * **跨进程访问**往往导致你的 Android App 卡顿（ANR）.
 
 * MMKV 是否支持 Swift?  
-  支持，MMKV 兼容 Swift，具体用法见 [demo](http://git.code.oa.com/wechat-team/mmkv/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift)。
+  支持，MMKV 兼容 Swift，具体用法见 [demo](https://github.com/Tencent/MMKV/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift)。
 
 * MMKV 是否支持 Kotlin?  
-  支持，MMKV 在 Java 和 Kotlin 下都能完美运行，具体用法参见 [demo](http://git.code.oa.com/wechat-team/mmkv/blob/dev/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt)。
+  支持，MMKV 在 Java 和 Kotlin 下都能完美运行，具体用法参见 [demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt)。
 
 * MMKV 的加密用了哪种算法？  
   MMKV 使用了 AES CFB-128 算法来加密/解密。具体是采用了 OpenSSL（1.1.0i 版）的实现。我们选择 CFB 而不是常见的 CBC 算法，主要是因为 MMKV 使用 append-only 实现插入/更新操作，流式加密算法更加合适。

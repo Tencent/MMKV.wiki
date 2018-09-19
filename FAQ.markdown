@@ -7,10 +7,10 @@
   * **Inter-process access** causing your Android App ANR.
 
 * Is Swift supported?  
-  Yes, MMKV is Swift compatible. For detail usage, see [demo](http://git.code.oa.com/wechat-team/mmkv/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift).
+  Yes, MMKV is Swift compatible. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift).
 
 * Is Kotlin supported?  
-  Yes, MMKV works perfectly in Java and Kotlin. For detail usage, see [demo](http://git.code.oa.com/wechat-team/mmkv/blob/dev/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt).
+  Yes, MMKV works perfectly in Java and Kotlin. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt).
 
 * What kind of encryption algorithm is MMKV used?  
   MMKV uses AES CFB-128 for encryption and decryption, using OpenSSL's implemetation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by append-only operation. Stream encryption algorithms like CFB are more suitable.
