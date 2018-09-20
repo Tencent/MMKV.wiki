@@ -6,14 +6,14 @@
   * You worry about **writing efficency**;
   * **Inter-process access** causing your Android App ANR.
 
-* Is Swift supported?  
+* Is **Swift** supported?  
   Yes, MMKV is Swift compatible. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift).
 
-* Is Kotlin supported?  
+* Is **Kotlin** supported?  
   Yes, MMKV works perfectly in Java and Kotlin. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt).
 
 * What kind of encryption algorithm is MMKV used?  
-  MMKV uses AES CFB-128 for encryption and decryption, using OpenSSL's implemetation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by append-only operation. Stream encryption algorithms like CFB are more suitable.
+  MMKV uses **AES CFB-128** for encryption and decryption, using OpenSSL's implemetation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by append-only operation. Stream encryption algorithms like CFB are more suitable.
 
 * What're MMKV's limitations?  
   MMKV works perfectly well on most case, the size and length of keys and values is unlimited. However, since MMKV caches everything in memory, if the total size is too big (like 100M+), App may receive memory warning. And write speed might slow down when a full write back is needed. We do have a plan to supporting big files, hopefully will come out in next major release.
