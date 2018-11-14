@@ -14,12 +14,20 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.10'
-         // replace "1.0.10" with any available version
+         implementation 'com.tencent:mmkv:1.0.13'
+         // replace "1.0.13" with any available version
      }
      ```
 
      Gradle 在编译工程的时候会自动从 maven 仓库下载 AAR 包。
+   2. MMKV 默认以动态库形式链接 libstdc++，会额外占用 2MB 空间（解压后）。如果你其他库没有用到 libstdc++，或者你担心不同版本的 libstdc++.so 会带来潜在的问题，你可以使用静态链接 libstdc++ 版的 mmkv：
+
+     ```gradle
+     dependencies {
+         implementation 'com.tencent:mmkv-static:1.0.13'
+         // replace "1.0.13" with any available version
+     }
+     ```
 
 * **通过预先编译好的 AAR Package**
   1. 下载预先编译好的 AAR 包；
