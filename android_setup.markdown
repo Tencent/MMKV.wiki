@@ -20,7 +20,7 @@ MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage fr
      ```
 
      This will cause Gradle to download AAR package while building your application.
-  2. By default, MMKV links libstdc++ with shared library, which will consume about 2 MB size unpacked. If you really care about bundle size and your project doesn't have any library that needs libstdc++.so. Or if you worry about differenct versions of libstdc++.so might cause problem. You can use MMKV with **static linking of libstdc++**, by adding this line to your gradle:
+  2. By default, MMKV links libstdc++ with shared library, which will consume about 2 MB size unpacked. If you really care about bundle size and your project doesn't have any library that needs `libstdc++.so`. Or if you worry about differenct versions of `libstdc++.so` might cause problem. You can use MMKV with **static linking of libstdc++**, by adding this line to your gradle:
   
      ```gradle
      dependencies {
