@@ -1,11 +1,11 @@
 # MMKV for iOS
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今，在 iOS 微信上使用已有 3 年，其性能和稳定性经过了时间的验证。近期也已移植到 Android 平台，一并开源.
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今，在 iOS 微信上使用已有 3 年，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS 平台，一并开源.
 
 ## iOS 安装指南
 
 ### 基本要求
 
-* MMKV 支持 iOS 8 以上
+* MMKV 支持 iOS 8 以上, macOS 10.9 以上
 * MMKV 需使用 Xcode 9.0 以上进行编译
 
 ### 安装引入
@@ -41,5 +41,5 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ## 下一步
 
-* [iOS 使用文档](iOS_tutorial_cn)
+* [iOS / macOS 使用文档](iOS_tutorial_cn)
 * [iOS 性能对比](iOS_benchmark_cn)
