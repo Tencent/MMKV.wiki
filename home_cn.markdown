@@ -42,8 +42,8 @@ BOOL bValue = [mmkv getBoolForKey:@"bool"];
 [mmkv setInt32:-1024 forKey:@"int32"];
 int32_t iValue = [mmkv getInt32ForKey:@"int32"];
     
-[mmkv setObject:@"hello, mmkv" forKey:@"string"];
-NSString *str = [mmkv getObjectOfClass:NSString.class forKey:@"string"];
+[mmkv setString:@"hello, mmkv" forKey:@"string"];
+NSString *str = [mmkv getStringForKey:@"string"];
 ```
 
 更详细的使用教程参考 [iOS/macOS Tutorial](iOS_tutorial_cn)。
@@ -59,8 +59,8 @@ NSString *str = [mmkv getObjectOfClass:NSString.class forKey:@"string"];
 
 ```gradle
 dependencies {
-    implementation 'com.tencent:mmkv:1.0.14'
-    // replace "1.0.14" with any available version
+    implementation 'com.tencent:mmkv:1.0.15'
+    // replace "1.0.15" with any available version
 }
 ```
 

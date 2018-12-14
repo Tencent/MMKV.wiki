@@ -86,6 +86,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 * Classes & Collections:
   - `String、Set<String>`
+  - Any class that implements `Parcelable`
 
 ### Migrating from SharedPreferences
 * MMKV provides `importFromSharedPreferences()`，you can migrate from SharedPreferences with one line of code;

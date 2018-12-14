@@ -22,16 +22,23 @@ You can use MMKV as you go, no configurations needed. All changes are saved imme
     [mmkv setFloat:-3.1415926 forKey:@"float"];
     NSLog(@"float:%f", [mmkv getFloatForKey:@"float"]);
 	
-    [mmkv setObject:@"hello, mmkv" forKey:@"string"];
-    NSLog(@"string:%@", [mmkv getObjectOfClass:NSString.class forKey:@"string"]);
+    [mmkv setString:@"hello, mmkv" forKey:@"string"];
+    NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
 	
-    [mmkv setObject:[NSDate date] forKey:@"date"];
-    NSLog(@"date:%@", [mmkv getObjectOfClass:NSDate.class forKey:@"date"]);
+    [mmkv setDateorKey:@"date"];
+    NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
 	
     NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
-    [mmkv setObject:data forKey:@"data"];
-    data = [mmkv getObjectOfClass:NSData.class forKey:@"data"];
+    [mmkv setDataForKey:@"data"];
+    data = [mmkv getDataForKey:@"data"];
 NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+
+	NSDictionary *dic = @{@"key1" : @"value1",
+		                  @"key2" : @(2)};
+	[mmkv setObject:dic forKey:@"dictionary"];
+	dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
+	NSLog(@"dictionary:%@", dic);
+
     ```
    As you can see，MMKV is quite simple to use.
 
@@ -53,7 +60,7 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
         
     [mmkv enumerateKeys:^(NSString *key, BOOL *stop) {
         if ([key isEqualToString:@"string"]) {
-            NSString *value = [mmkv getObjectOfClass:NSString.class forKey:key];
+            NSString *value = [mmkv getStringForKey:key];
             NSLog(@"%@ = %@", key, value);
             *stop = YES;
         }
@@ -66,8 +73,9 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
 ### Supported Types
 * C/C++ Primitive Types：
   - `bool, int32, int64, uint32, uint64, float, double`
-* Objective-C Interfaces：
+* Objective-C Class：
   - `NSString, NSData, NSDate`
+* Any Class that implements `<NSCoding>` protocol.
 
 ## What's Next
 * [iOS Performence](iOS_benchmark)

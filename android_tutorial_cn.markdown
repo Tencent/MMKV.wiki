@@ -84,6 +84,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 
 * 支持以下 Java 类和容器：
   - `String、Set<String>`
+  - 任何实现了`Parcelable`的类型
 
 ### SharedPreferences 迁移
 * MMKV 提供了 `importFromSharedPreferences()` 函数，可以比较方便地迁移数据过来。

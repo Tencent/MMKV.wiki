@@ -21,16 +21,23 @@ MMKV 可以直接使用，无需任何配置。所有变更立即生效，无需
     [mmkv setFloat:-3.1415926 forKey:@"float"];
     NSLog(@"float:%f", [mmkv getFloatForKey:@"float"]);
 	
-    [mmkv setObject:@"hello, mmkv" forKey:@"string"];
-    NSLog(@"string:%@", [mmkv getObjectOfClass:NSString.class forKey:@"string"]);
+    [mmkv setString:@"hello, mmkv" forKey:@"string"];
+    NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
 	
-    [mmkv setObject:[NSDate date] forKey:@"date"];
-    NSLog(@"date:%@", [mmkv getObjectOfClass:NSDate.class forKey:@"date"]);
+    [mmkv setDateorKey:@"date"];
+    NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
 	
-    NSData* data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
-    [mmkv setObject:data forKey:@"data"];
-    data = [mmkv getObjectOfClass:NSData.class forKey:@"data"];
-    NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+    NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
+    [mmkv setDataForKey:@"data"];
+    data = [mmkv getDataForKey:@"data"];
+NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+
+	NSDictionary *dic = @{@"key1" : @"value1",
+		                  @"key2" : @(2)};
+	[mmkv setObject:dic forKey:@"dictionary"];
+	dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
+	NSLog(@"dictionary:%@", dic);
+
     ```
 
     可以看到，MMKV 在使用上还是比较简单的。
@@ -53,7 +60,7 @@ MMKV 可以直接使用，无需任何配置。所有变更立即生效，无需
         
     [mmkv enumerateKeys:^(NSString *key, BOOL *stop) {
         if ([key isEqualToString:@"string"]) {
-            NSString *value = [mmkv getObjectOfClass:NSString.class forKey:key];
+            NSString *value = [mmkv getStringForKey:key];
             NSLog(@"%@ = %@", key, value);
             *stop = YES;
         }
@@ -68,6 +75,7 @@ MMKV 可以直接使用，无需任何配置。所有变更立即生效，无需
   - `bool, int32, int64, uint32, uint64, float, double`
 * 支持以下 Objective-C 类型：
   - `NSString, NSData, NSDate`
+* 支持实现了`<NSCoding>`协议的任何类型。
 
 ## 下一步
 * [MMKV 原理](design)
