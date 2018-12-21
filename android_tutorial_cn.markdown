@@ -90,9 +90,9 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 * MMKV 提供了 `importFromSharedPreferences()` 函数，可以比较方便地迁移数据过来。
 * MMKV 还额外实现了一遍 `SharedPreferences`、`SharedPreferences.Editor` 这两个 interface，在迁移的时候只需两三行代码即可，其他 CRUD 操作代码都不用改。
 
-```Java
+    ```Java
     private void testImportSharedPreferences() {
-//      SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
+        //SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
         MMKV preferences = MMKV.mmkvWithID("myData");
         // 迁移旧数据
         {
@@ -113,7 +113,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
         // 无需调用 commit()
         //editor.commit();
 	}
-```
+    ```
 
 ## 下一步
 * [MMKV 原理](design)

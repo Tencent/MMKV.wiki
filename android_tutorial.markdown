@@ -92,9 +92,9 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 * MMKV provides `importFromSharedPreferences()`，you can migrate from SharedPreferences with one line of code;
 * MMKV implements `SharedPreferences` & `SharedPreferences.Editor`. You can just change initialization & declaration to MMKV，and leave those CRUD codes untouch.
 
-```Java
+    ```Java
     private void testImportSharedPreferences() {
-//      SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
+        //SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
         MMKV preferences = MMKV.mmkvWithID("myData");
         // migration
         {
@@ -115,7 +115,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
         // commit() is not needed any more
         //editor.commit();
 	}
-```
+    ```
 
 ## What's Next
 * [Android Performence](android_benchmark)
