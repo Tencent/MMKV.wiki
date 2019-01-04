@@ -1,5 +1,5 @@
 # MMKV for Android
-MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS** and **Android**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.  
@@ -82,10 +82,10 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 ### Supported Types
 * Primitive Types:
-  - `boolean、int、long、float、double、byte[]`
+  - `boolean, int, long, float, double, byte[]`
 
 * Classes & Collections:
-  - `String、Set<String>`
+  - `String, Set<String>`
   - Any class that implements `Parcelable`
 
 ### Migrating from SharedPreferences

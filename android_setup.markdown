@@ -1,5 +1,5 @@
 # MMKV for Android
-MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on iOS and Android.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
 
 ## Getting Started
 
@@ -14,8 +14,8 @@ MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage fr
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.15'
-         // replace "1.0.15" with any available version
+         implementation 'com.tencent:mmkv:1.0.16'
+         // replace "1.0.16" with any available version
      }
      ```
 
@@ -24,8 +24,8 @@ MMKV is an **efficient**, **samll**, **easy-to-use** mobile key-value storage fr
   
      ```gradle
      dependencies {
-          implementation 'com.tencent:mmkv-static:1.0.15'
-          // replace "1.0.15" with any available version
+          implementation 'com.tencent:mmkv-static:1.0.16'
+          // replace "1.0.16" with any available version
      }
    ```
 * **Via Prebuilt AAR Package**

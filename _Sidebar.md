@@ -24,6 +24,15 @@
   * [MMKV 原理](design)
   * [MMKV for Android 多进程设计与实现](android_ipc)
  
+## Windows
+* In English
+  * [Windows Setup](windows_setup)
+  * [Windows Tutorial](windows_tutorial)
+* 中文
+  * [Windows 安装教程](windows_setup_cn)
+  * [Windows 使用教程](windows_tutorial_cn)
+  * [MMKV 原理](design)
+  
 ## FAQ
 
 * [FAQ in English](FAQ)
