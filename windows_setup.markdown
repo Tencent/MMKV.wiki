@@ -50,5 +50,4 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ## What's next
 
-* [Android Tutorial](android_tutorial)
-* [Android Performence](android_benchmark)
+* [Windows Tutorial](windows_tutorial)
