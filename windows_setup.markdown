@@ -13,7 +13,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   1. Getting source code from git repository:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      ```
   
   2. Add `Win32/MMKV/MMKV.vcxproj` to your solution;
@@ -32,7 +32,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   1. Getting source code from git repository:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      ```
   
   2. Open `Win32/MMKV/MMKV.vcxproj` with Visual Studio;

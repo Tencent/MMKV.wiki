@@ -13,7 +13,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   1. 获取 MMKV 源码:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      ```
   2. 添加工程 `Win32/MMKV/MMKV.vcxproj` 到你的项目里；
   3. 设置你的主工程依赖于 `MMKV` 工程;
@@ -32,7 +32,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   1. 获取 MMKV 源码:
   
      ```
-     git clone http://git.code.oa.com/wechat-team/mmkv.git
+     git clone https://github.com/Tencent/MMKV.git
      ```
   2. 用 Visual Studio 打开工程 `Win32/MMKV/MMKV.vcxproj`;
   3. 编译工程 (`Release` 或 `Debug`, `x86` 或 `x64`);
