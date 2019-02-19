@@ -23,3 +23,9 @@
 
 * Android 版 MMKV 的 Ashmem 是什么东西，什么情况下应该用这个模式？为什么 iOS 没有对应的模式？  
   Ashmem MMKV 是 Android 里的一个 memory-only 的多进程共享 key-value 存储，在一个 App 的所有进程退出后，会自动消失。她不使用任何文件来做存储，因此很适合在一个 App 内的众多进程之间**共享敏感数据**。iOS 通常来说没有多进程，使用任意的 key-value 容器就行了。
+
+* 在某些 Android 设备上（API level 19）遇到`java.lang.UnsatisfiedLinkError`。这是怎么回事，我应该采取什么措施？  
+  API level 19 的 Android 设备在安装、更新 APK 时，可能会遗漏 libmmkv.so。针对这个问题，已有专门的开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 解决。你可以使用这个开源库，结合调用 `MMKV.initialize(String rootDir, LibLoader loader)` 来加载 MMKV。 可以参考 [mmkvdemo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/java/com/tencent/mmkvdemo/MainActivity.java) 里的示例代码.
+
+* 我可以关掉或重定向 MMKV 的日志吗？  
+  是可以的。MMKV 在 v1.0.17 之后添加了相应的 API，具体可以参考 mmkvdemo 里的示例代码。
