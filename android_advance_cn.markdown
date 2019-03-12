@@ -35,7 +35,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
         }
     }
     ```
-  至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#mars-xlog)，同样也是开源自微信团队。
+  至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#mars-xlog-1)，同样也是开源自微信团队。
 
 * 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
 
