@@ -118,4 +118,5 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
     ```
 
 ## What's Next
+* [Android in Advance](android_advance)
 * [Android Performence](android_benchmark)

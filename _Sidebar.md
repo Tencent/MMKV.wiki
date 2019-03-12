@@ -16,10 +16,12 @@
 * In English
   * [Android Setup](android_setup)
   * [Android Tutorial](android_tutorial)
+  * [Android in Advance](android_advance)
   * [Android Benchmark](android_benchmark)
 * 中文
   * [Android 安装教程](android_setup_cn)
   * [Android 使用教程](android_tutorial_cn)
+  * [Android 进阶教程](android_advance_cn)
   * [Android 性能对比](android_benchmark_cn)
   * [MMKV 原理](design)
   * [MMKV for Android 多进程设计与实现](android_ipc)

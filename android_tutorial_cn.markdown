@@ -117,5 +117,6 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 
 ## 下一步
 * [MMKV 原理](design)
+* [Android 进阶教程](android_advance_cn)
 * [Android 多进程设计与实现](android_ipc)
 * [Android 性能对比](android_benchmark_cn)

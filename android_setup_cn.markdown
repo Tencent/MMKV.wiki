@@ -70,5 +70,6 @@ NDK，你需要在 `Android/MMKV/` 目录创建文件 `local.properties`，输�
 ## 下一步
 
 * [Android 使用文档](android_tutorial_cn)
+* [Android 进阶教程](android_advance_cn)
 * [Android 性能比较](android_benchmark_cn)
 * [Android 多进程设计与实现](android_ipc)

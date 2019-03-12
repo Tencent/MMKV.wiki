@@ -1,0 +1,93 @@
+# MMKV for Android
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
+
+## In Advance
+There're some settings on MMKV that tune things to suit your need.  
+
+### Log
+
+* By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, add some code like these:
+
+    ```Java
+    @Override
+    public boolean wantLogRedirecting() {
+        return true;
+    }
+
+    @Override
+    public void mmkvLog(MMKVLogLevel level, String file, int line, String func, String message) {
+        String log = "<" + file + ":" + line + "::" + func + "> " + message;
+        switch (level) {
+            case LevelDebug:
+                //Log.d("redirect logging MMKV", log);
+                break;
+            case LevelInfo:
+                //Log.i("redirect logging MMKV", log);
+                break;
+            case LevelWarning:
+                //Log.w("redirect logging MMKV", log);
+                break;
+            case LevelError:
+                //Log.e("redirect logging MMKV", log);
+                break;
+            case LevelNone:
+                //Log.e("redirect logging MMKV", log);
+                break;
+        }
+    }
+    ```
+  As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from WeChat team.
+
+* You can turn off MMKV's logging once and for all, should you don't want to see those logs (which we strongly disrecommend).  
+
+    ```Java
+    MMKV.setLogLevel(MMKVLogLevel.LevelNone);
+    ```
+
+### Recover from data corruption
+
+* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement interface `MMKVHandler`, add some code like these:
+
+    ```Java
+    @Override
+    public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
+
+    @Override
+    public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
+    ```
+
+### Customize location
+* By default, MMKV stores file inside `$(FilesDir)/mmkv/`. You can customize MMKV's **root directory** on App startup:
+
+    ```Java
+    String dir = getFilesDir().getAbsolutePath() + "/mmkv_2";
+    String rootDir = MMKV.initialize(dir);
+    Log.i("MMKV", "mmkv root: " + rootDir);
+    ```
+
+* You can even customize any MMKV instance's location:
+
+    ```Java
+    String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
+    MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
+    ```
+
+### Customize library loader
+* Some Android devices with API level 19 might have problem when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's a opensource project [ReLinker](https://github.com/KeepSafe/ReLinker) that fix this problem. You can use it to load MMKV:
+
+    ```Java
+    String dir = getFilesDir().getAbsolutePath() + "/mmkv";
+    MMKV.initialize(dir, new MMKV.LibLoader() {
+        @Override
+        public void loadLibrary(String libName) {
+            ReLinker.loadLibrary(MainActivity.this, libName);
+        }
+    });
+    ```
+
+## What's Next
+* [Android Performence](android_benchmark)
