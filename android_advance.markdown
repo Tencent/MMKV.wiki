@@ -44,22 +44,6 @@ There're some settings on MMKV that tune things to suit your need.
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
-### Recover from data corruption
-
-* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement interface `MMKVHandler`, add some code like these:
-
-    ```Java
-    @Override
-    public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
-        return MMKVRecoverStrategic.OnErrorRecover;
-    }
-
-    @Override
-    public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
-        return MMKVRecoverStrategic.OnErrorRecover;
-    }
-    ```
-
 ### Customize location
 * By default, MMKV stores file inside `$(FilesDir)/mmkv/`. You can customize MMKV's **root directory** on App startup:
 
@@ -87,6 +71,41 @@ There're some settings on MMKV that tune things to suit your need.
             ReLinker.loadLibrary(MainActivity.this, libName);
         }
     });
+    ```
+
+### Native Buffer
+* Typically, when a `String` or `byte[]` value is getting from MMKV, there's a memory-copying from **native to JVM**. And if that value is passed to another native library(JNI) immediately, another memory-copying from **JVM to native** happens. The whole process wastes too much if that value's size is large. Here comes the Native Buffer to the rescue.  
+Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in Java, which can be passed to another native library transparently. This process saves memory-copying to & from JVM. Example code:
+
+    ```Java
+    int sizeNeeded = kv.getValueActualSize("bytes");
+    NativeBuffer nativeBuffer = MMKV.createNativeBuffer(sizeNeeded);
+    if (nativeBuffer != null) {
+        int size = kv.writeValueToNativeBuffer("bytes", nativeBuffer);
+        Log.i("MMKV", "size Needed = " + sizeNeeded + " written size = " + size);
+
+        // pass nativeBuffer to another native library
+        // ...
+
+        // destroy when you're done
+        MMKV.destroyNativeBuffer(nativeBuffer);
+    }
+    ```
+
+### Recover from data corruption
+
+* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement interface `MMKVHandler`, add some code like these:
+
+    ```Java
+    @Override
+    public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
+
+    @Override
+    public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
     ```
 
 ## What's Next

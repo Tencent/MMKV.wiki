@@ -43,21 +43,6 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
-### 数据恢复
-* 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`接口，添加以下代码：
-
-    ```Java
-    @Override
-    public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
-        return MMKVRecoverStrategic.OnErrorRecover;
-    }
-
-    @Override
-    public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
-        return MMKVRecoverStrategic.OnErrorRecover;
-    }
-    ```
-
 ### 自定义根目录
 * MMKV 默认把文件存放在`$(FilesDir)/mmkv/`目录。你可以在 App 启动时自定义根目录：
 
@@ -85,6 +70,40 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
             ReLinker.loadLibrary(MainActivity.this, libName);
         }
     });
+    ```
+
+### Native Buffer
+* 当从 MMKV 取一个 `String` or `byte[]`的时候，会有一次从 **native 到 JVM** 的内存拷贝。如果这个值立即传递到另一个 native 库(JNI)，又会有一次从 **JVM 到 native** 的内存拷贝。当这个值比较大的时候，整个过程会非常浪费。Native Buffer 就是为了解决这个问题。  
+Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `NativeBuffer` 类型，可以透明传递到另一个 native 库进行访问处理。整个过程避免了先拷内存到 JVM 又从 JVM 拷回来导致的浪费。示例代码:
+
+    ```Java
+    int sizeNeeded = kv.getValueActualSize("bytes");
+    NativeBuffer nativeBuffer = MMKV.createNativeBuffer(sizeNeeded);
+    if (nativeBuffer != null) {
+        int size = kv.writeValueToNativeBuffer("bytes", nativeBuffer);
+        Log.i("MMKV", "size Needed = " + sizeNeeded + " written size = " + size);
+
+        // pass nativeBuffer to another native library
+        // ...
+
+        // destroy when you're done
+        MMKV.destroyNativeBuffer(nativeBuffer);
+    }
+    ```
+
+### 数据恢复
+* 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`接口，添加以下代码：
+
+    ```Java
+    @Override
+    public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
+
+    @Override
+    public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
+        return MMKVRecoverStrategic.OnErrorRecover;
+    }
     ```
 
 ## 下一步
