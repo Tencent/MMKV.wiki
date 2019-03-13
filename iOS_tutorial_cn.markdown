@@ -77,6 +77,86 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
   - `NSString, NSData, NSDate`
 * 支持实现了`<NSCoding>`协议的任何类型。
 
+### NSUserDefaults 迁移
+* MMKV 提供了 `-[MMKV migrateFromUserDefaults:]` 函数，可以比较方便地迁移数据过来。
+
+    ```objective-c
+	auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
+	auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
+	[mmkv migrateFromUserDefaults:userDefault];
+	// delete keys & values from userDefault when you're done
+    ```
+
+## iOS 进阶
+MMKV 有一些高级设置，可以使得更符合你的需求。
+
+### 日志
+* MMKV 默认将日志打印到 console，对线上问题的解决很不便。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`协议，添加类似下面的代码：
+
+    ```objective-c
+    - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
+    	const char *levelDesc = nullptr;
+    	switch (level) {
+    		case MMKVLogDebug:
+    			levelDesc = "D";
+    			break;
+        		case MMKVLogInfo:
+    			levelDesc = "I";
+    			break;
+    		case MMKVLogWarning:
+    			levelDesc = "W";
+    			break;
+    		case MMKVLogError:
+    			levelDesc = "E";
+    			break;
+    		default:
+    			levelDesc = "N";
+    			break;
+    	}
+		// use your own logging tool
+    	//NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
+    }
+    ```
+  至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#xlog-init-4)，同样也是开源自微信团队。
+
+* 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
+
+    ```objective-c
+	[MMKV setLogLevel:MMKVLogNone];
+    ```
+
+### 数据恢复
+* 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`协议，添加以下代码：
+
+    ```objective-c
+	- (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
+		return MMKVOnErrorRecover;
+	}
+
+	- (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
+		return MMKVOnErrorRecover;
+	}
+    ```
+
+### 自定义根目录
+* MMKV 默认把文件存放在`$(Documents)/mmkv/`目录。你可以在 App 启动时自定义根目录：
+
+    ```objective-c
+	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
+	auto libraryPath = (NSString *) [paths firstObject];
+	auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
+	[MMKV setMMKVBasePath:rootDir];
+    ```
+
+* MMKV 甚至支持自定义某个文件的目录：
+
+    ```objective-c
+	auto path = [MMKV mmkvBasePath];
+	path = [path stringByDeletingLastPathComponent];
+	path = [path stringByAppendingPathComponent:@"mmkv_3"];
+	auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
+    ```
+
 ## 下一步
 * [MMKV 原理](design)
 * [iOS 性能对比](iOS_benchmark_cn)
