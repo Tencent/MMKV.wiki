@@ -8,35 +8,35 @@ MMKV 可以直接使用，无需任何配置。所有变更立即生效，无需
 
     ```objective-c
     MMKV* mmkv = [MMKV defaultMMKV];
-	
+    
     [mmkv setBool:YES forKey:@"bool"];
     NSLog(@"bool:%d", [mmkv getBoolForKey:@"bool"]);
-	
+    
     [mmkv setInt32:-1024 forKey:@"int32"];
     NSLog(@"int32:%d", [mmkv getInt32ForKey:@"int32"]);
-	
+    
     [mmkv setInt64:std::numeric_limits<int64_t>::min() forKey:@"int64"];
     NSLog(@"int64:%lld", [mmkv getInt64ForKey:@"int64"]);
-	
+    
     [mmkv setFloat:-3.1415926 forKey:@"float"];
     NSLog(@"float:%f", [mmkv getFloatForKey:@"float"]);
-	
+    
     [mmkv setString:@"hello, mmkv" forKey:@"string"];
     NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
-	
+    
     [mmkv setDateorKey:@"date"];
     NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
-	
+    
     NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
     [mmkv setDataForKey:@"data"];
     data = [mmkv getDataForKey:@"data"];
 NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
 
-	NSDictionary *dic = @{@"key1" : @"value1",
-		                  @"key2" : @(2)};
-	[mmkv setObject:dic forKey:@"dictionary"];
-	dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
-	NSLog(@"dictionary:%@", dic);
+    NSDictionary *dic = @{@"key1" : @"value1",
+                          @"key2" : @(2)};
+    [mmkv setObject:dic forKey:@"dictionary"];
+    dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
+    NSLog(@"dictionary:%@", dic);
 
     ```
 
@@ -64,10 +64,10 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
             NSLog(@"%@ = %@", key, value);
             *stop = YES;
         }
-	}];
-	
-	// delete everything
-	[mmkv clearAll];
+    }];
+    
+    // delete everything
+    [mmkv clearAll];
     ```
 
 ### 支持的数据类型
@@ -81,10 +81,10 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
 * MMKV 提供了 `-[MMKV migrateFromUserDefaults:]` 函数，可以比较方便地迁移数据过来。
 
     ```objective-c
-	auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
-	auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
-	[mmkv migrateFromUserDefaults:userDefault];
-	// delete keys & values from userDefault when you're done
+    auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
+    auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
+    [mmkv migrateFromUserDefaults:userDefault];
+    // delete keys & values from userDefault when you're done
     ```
 
 ## iOS 进阶
@@ -95,26 +95,26 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
     ```objective-c
     - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
-    	const char *levelDesc = nullptr;
-    	switch (level) {
-    		case MMKVLogDebug:
-    			levelDesc = "D";
-    			break;
-        		case MMKVLogInfo:
-    			levelDesc = "I";
-    			break;
-    		case MMKVLogWarning:
-    			levelDesc = "W";
-    			break;
-    		case MMKVLogError:
-    			levelDesc = "E";
-    			break;
-    		default:
-    			levelDesc = "N";
-    			break;
-    	}
-		// use your own logging tool
-    	//NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
+        const char *levelDesc = nullptr;
+        switch (level) {
+            case MMKVLogDebug:
+                levelDesc = "D";
+                break;
+                case MMKVLogInfo:
+                levelDesc = "I";
+                break;
+            case MMKVLogWarning:
+                levelDesc = "W";
+                break;
+            case MMKVLogError:
+                levelDesc = "E";
+                break;
+            default:
+                levelDesc = "N";
+                break;
+        }
+        // use your own logging tool
+        //NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
     }
     ```
   至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#xlog-init-4)，同样也是开源自微信团队。
@@ -122,39 +122,39 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 * 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
 
     ```objective-c
-	[MMKV setLogLevel:MMKVLogNone];
+    [MMKV setLogLevel:MMKVLogNone];
     ```
 
 ### 数据恢复
 * 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`协议，添加以下代码：
 
     ```objective-c
-	- (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
-		return MMKVOnErrorRecover;
-	}
+    - (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
+        return MMKVOnErrorRecover;
+    }
 
-	- (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
-		return MMKVOnErrorRecover;
-	}
+    - (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
+        return MMKVOnErrorRecover;
+    }
     ```
 
 ### 自定义根目录
 * MMKV 默认把文件存放在`$(Documents)/mmkv/`目录。你可以在 App 启动时自定义根目录：
 
     ```objective-c
-	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
-	auto libraryPath = (NSString *) [paths firstObject];
-	auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
-	[MMKV setMMKVBasePath:rootDir];
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
+    auto libraryPath = (NSString *) [paths firstObject];
+    auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
+    [MMKV setMMKVBasePath:rootDir];
     ```
 
 * MMKV 甚至支持自定义某个文件的目录：
 
     ```objective-c
-	auto path = [MMKV mmkvBasePath];
-	path = [path stringByDeletingLastPathComponent];
-	path = [path stringByAppendingPathComponent:@"mmkv_3"];
-	auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
+    auto path = [MMKV mmkvBasePath];
+    path = [path stringByDeletingLastPathComponent];
+    path = [path stringByAppendingPathComponent:@"mmkv_3"];
+    auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
     ```
 
 ## 下一步

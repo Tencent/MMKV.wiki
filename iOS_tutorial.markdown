@@ -9,35 +9,35 @@ You can use MMKV as you go, no configurations needed. All changes are saved imme
 
     ```objective-c
     MMKV *mmkv = [MMKV defaultMMKV];
-	
+    
     [mmkv setBool:YES forKey:@"bool"];
     NSLog(@"bool:%d", [mmkv getBoolForKey:@"bool"]);
-	
+    
     [mmkv setInt32:-1024 forKey:@"int32"];
     NSLog(@"int32:%d", [mmkv getInt32ForKey:@"int32"]);
-	
+    
     [mmkv setInt64:std::numeric_limits<int64_t>::min() forKey:@"int64"];
     NSLog(@"int64:%lld", [mmkv getInt64ForKey:@"int64"]);
-	
+    
     [mmkv setFloat:-3.1415926 forKey:@"float"];
     NSLog(@"float:%f", [mmkv getFloatForKey:@"float"]);
-	
+    
     [mmkv setString:@"hello, mmkv" forKey:@"string"];
     NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
-	
+    
     [mmkv setDateorKey:@"date"];
     NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
-	
+    
     NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
     [mmkv setDataForKey:@"data"];
     data = [mmkv getDataForKey:@"data"];
 NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
 
-	NSDictionary *dic = @{@"key1" : @"value1",
-		                  @"key2" : @(2)};
-	[mmkv setObject:dic forKey:@"dictionary"];
-	dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
-	NSLog(@"dictionary:%@", dic);
+    NSDictionary *dic = @{@"key1" : @"value1",
+                          @"key2" : @(2)};
+    [mmkv setObject:dic forKey:@"dictionary"];
+    dic = [mmkv getObjectOfClass:[NSDictionary class] forKey:@"dictionary"];
+    NSLog(@"dictionary:%@", dic);
 
     ```
    As you can see，MMKV is quite simple to use.
@@ -64,10 +64,10 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
             NSLog(@"%@ = %@", key, value);
             *stop = YES;
         }
-	}];
-	
-	// delete everything
-	[mmkv clearAll];
+    }];
+    
+    // delete everything
+    [mmkv clearAll];
     ```
 
 ### Supported Types
@@ -81,10 +81,10 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
 * MMKV provides `-[MMKV migrateFromUserDefaults:]`，you can migrate from NSUserDefaults with one line of code.
 
     ```objective-c
-	auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
-	auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
-	[mmkv migrateFromUserDefaults:userDefault];
-	// delete keys & values from userDefault when you're done
+    auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
+    auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
+    [mmkv migrateFromUserDefaults:userDefault];
+    // delete keys & values from userDefault when you're done
     ```
 
 ## In Advance
@@ -95,26 +95,26 @@ There're some settings on MMKV that tune things to suit your need.
 
     ```objective-c
     - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
-    	const char *levelDesc = nullptr;
-    	switch (level) {
-    		case MMKVLogDebug:
-    			levelDesc = "D";
-    			break;
-        		case MMKVLogInfo:
-    			levelDesc = "I";
-    			break;
-    		case MMKVLogWarning:
-    			levelDesc = "W";
-    			break;
-    		case MMKVLogError:
-    			levelDesc = "E";
-    			break;
-    		default:
-    			levelDesc = "N";
-    			break;
-    	}
-		// use your own logging tool
-    	//NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
+        const char *levelDesc = nullptr;
+        switch (level) {
+            case MMKVLogDebug:
+                levelDesc = "D";
+                break;
+                case MMKVLogInfo:
+                levelDesc = "I";
+                break;
+            case MMKVLogWarning:
+                levelDesc = "W";
+                break;
+            case MMKVLogError:
+                levelDesc = "E";
+                break;
+            default:
+                levelDesc = "N";
+                break;
+        }
+        // use your own logging tool
+        //NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
     }
     ```
   As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from WeChat team.
@@ -122,39 +122,39 @@ There're some settings on MMKV that tune things to suit your need.
 * You can turn off MMKV's logging once and for all, should you don't want to see those logs (which we strongly disrecommend).  
 
     ```objective-c
-	[MMKV setLogLevel:MMKVLogNone];
+    [MMKV setLogLevel:MMKVLogNone];
     ```
 
 ### Recover from data corruption
 * By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement protocol `MMKVHandler`, add some code like these:
 
     ```objective-c
-	- (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
-		return MMKVOnErrorRecover;
-	}
+    - (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
+        return MMKVOnErrorRecover;
+    }
 
-	- (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
-		return MMKVOnErrorRecover;
-	}
+    - (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
+        return MMKVOnErrorRecover;
+    }
     ```
 
 ### Customize location
 * By default, MMKV stores file inside `$(Documents)/mmkv/`. You can customize MMKV's **root directory** on App startup:
 
     ```objective-c
-	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
-	auto libraryPath = (NSString *) [paths firstObject];
-	auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
-	[MMKV setMMKVBasePath:rootDir];
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
+    auto libraryPath = (NSString *) [paths firstObject];
+    auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
+    [MMKV setMMKVBasePath:rootDir];
     ```
 
 * You can even customize any MMKV instance's location:
 
     ```objective-c
-	auto path = [MMKV mmkvBasePath];
-	path = [path stringByDeletingLastPathComponent];
-	path = [path stringByAppendingPathComponent:@"mmkv_3"];
-	auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
+    auto path = [MMKV mmkvBasePath];
+    path = [path stringByDeletingLastPathComponent];
+    path = [path stringByAppendingPathComponent:@"mmkv_3"];
+    auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
     ```
 
 ## What's Next
