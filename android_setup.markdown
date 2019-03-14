@@ -14,8 +14,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.17'
-         // replace "1.0.17" with any available version
+         implementation 'com.tencent:mmkv:1.0.18'
+         // replace "1.0.18" with any available version
      }
      ```
 
@@ -24,8 +24,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   
      ```gradle
      dependencies {
-          implementation 'com.tencent:mmkv-static:1.0.17'
-          // replace "1.0.17" with any available version
+          implementation 'com.tencent:mmkv-static:1.0.18'
+          // replace "1.0.18" with any available version
      }
    ```
 * **Via Prebuilt AAR Package**
