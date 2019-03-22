@@ -36,7 +36,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   2. 把 `iOS/MMKV/` 目录下的 `MMKV.xcodeproj` 拖到你的项目里；
   3. 在你的项目工程配置的 `Build Phases` ->  `Target Dependencies` 添加 `libMMKV Static.a`； **注意这里有两个库，要选择静态库那个；**
   4. 在你的项目工程配置的 `Build Phases` -> `Linked Binary and Libraries` 添加 `libMMKV Static.a` 和 `libz.tbd`；
-  5. 在你的项目工程配置的 `Build Settings` ->  `Other Linker Flags` 添加 `-all_load` 和 `-ObjC`；
+  5. 在你的项目工程配置的 `Build Settings` ->  `Other Linker Flags` 添加 `-ObjC`；
   6. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 
 ## 下一步

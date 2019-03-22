@@ -36,7 +36,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   2. Drag `MMKV.xcodeproj ` in `iOS/MMKV/` into your project;
   3. Add `MMKV Static` to the `Target Dependencies` section of your Xcode project's `Build Phases` settings;
   4. Add `libMMKV Static.a`， `libz.tbd` to the `Linked Binary and Libraries` section of your Xcode project's `Build Phases` settings;
-  5. Add `-all_load` and `-ObjC` to the `Other Linker Flags` section of your Xcode project's `Build Settings`.
+  5. Add `-ObjC` to the `Other Linker Flags` section of your Xcode project's `Build Settings`.
   6. Add `#import <MMKV/MMKV.h>` to your source file and we are done.
 
 ## What's Next
