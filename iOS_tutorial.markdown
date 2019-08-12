@@ -157,5 +157,31 @@ There're some settings on MMKV that tune things to suit your need.
     auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
     ```
 
+### Encryption
+* By default MMKV stores all key-values in plain text on file, relying on iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+
+    ```objective-c
+	NSData *cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
+	auto mmkv = [MMKV mmkvWithID:@"MyID" cryptKey:cryptKey];
+    ```
+* You can change the encryption key later as you like. You can also change an existing MMKV instance from encrypted to unencrypted, or vice versa.
+
+    ```objective-c
+	NSString *mmapID = @"testAES_reKey";
+	// an unencrypted MMKV instance
+	MMKV *kv = [MMKV mmkvWithID:mmapID cryptKey:nullptr];
+	
+	NSData *key_1 = [@"Key_seq_1" dataUsingEncoding:NSUTF8StringEncoding];
+	// change from unencrypted to encrypted
+	[kv reKey:key_1];
+
+	NSData *key_2 = [@"Key_seq_2" dataUsingEncoding:NSUTF8StringEncoding];
+	// change encryption key
+	[kv reKey:key_2];
+
+	// change from encrypted to unencrypted
+	[kv reKey:nullptr];
+    ```
+
 ## What's Next
 * [iOS Performence](iOS_benchmark)

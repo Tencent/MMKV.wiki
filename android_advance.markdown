@@ -44,6 +44,31 @@ There're some settings on MMKV that tune things to suit your need.
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
+### Encryption
+* By default MMKV stores all key-values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+
+    ```Java
+	String cryptKey = "My-Encrypt-Key";
+   MMKV kv = MMKV.mmkvWithID("MyID", MMKV.SINGLE_PROCESS_MODE, cryptKey);
+    ```
+
+* You can change the encryption key later as you like. You can also change an existing MMKV instance from encrypted to unencrypted, or vice versa.
+
+    ```Java
+   final String mmapID = "testAES_reKey1";
+	// an unencrypted MMKV instance
+   MMKV kv = MMKV.mmkvWithID(mmapID, MMKV.SINGLE_PROCESS_MODE, null);
+	
+	// change from unencrypted to encrypted
+   kv.reKey("Key_seq_1");
+
+	// change encryption key
+   kv.reKey("Key_seq_2");
+
+	// change from encrypted to unencrypted
+	kv.reKey(null);
+    ```
+
 ### Customize location
 * By default, MMKV stores file inside `$(FilesDir)/mmkv/`. You can customize MMKV's **root directory** on App startup:
 

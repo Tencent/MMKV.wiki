@@ -43,6 +43,32 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
+
+### 加密
+* MMKV 默认明文存储所有 key-value，依赖 Android 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。
+
+    ```Java
+	String cryptKey = "My-Encrypt-Key";
+   MMKV kv = MMKV.mmkvWithID("MyID", MMKV.SINGLE_PROCESS_MODE, cryptKey);
+    ```
+
+* 你可以更改密钥，也可以将一个加密 MMKV 改成明文，或者反过来。
+
+    ```Java
+   final String mmapID = "testAES_reKey1";
+	// an unencrypted MMKV instance
+   MMKV kv = MMKV.mmkvWithID(mmapID, MMKV.SINGLE_PROCESS_MODE, null);
+	
+	// change from unencrypted to encrypted
+   kv.reKey("Key_seq_1");
+
+	// change encryption key
+   kv.reKey("Key_seq_2");
+
+	// change from encrypted to unencrypted
+	kv.reKey(null);
+    ```
+
 ### 自定义根目录
 * MMKV 默认把文件存放在`$(FilesDir)/mmkv/`目录。你可以在 App 启动时自定义根目录：
 
