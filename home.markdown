@@ -31,6 +31,19 @@ For other installation options, see [iOS/macOS Setup](iOS_setup).
 
 ### Quick Tutorial
 You can use MMKV as you go, no configurations needed. All changes are saved immediately, no `synchronize` calls needed.
+Setup MMKV on App startup, in your `-[MyApp application: didFinishLaunchingWithOptions:]`, add these lines:
+
+```objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    // init MMKV in the main thread
+    [MMKV initializeMMKV:nil];
+
+    //...
+    return YES;
+}
+```
+
+MMKV has a global instance, that can be used directly:
 
 ```objective-c
 MMKV *mmkv = [MMKV defaultMMKV];
