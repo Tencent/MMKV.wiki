@@ -2,7 +2,22 @@
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
 
 ## Turtorial
-You can use MMKV as you go, no configurations needed. All changes are saved immediately, no `synchronize` calls needed.  
+You can use MMKV as you go. All changes are saved immediately, no `synchronize` calls needed. 
+
+### Configuration
+
+* Setup MMKV on App startup, in your `-[MyApp application: didFinishLaunchingWithOptions:]`, add these lines:
+
+    ```objective-c
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        // init MMKV in the main thread
+        [MMKV initializeMMKV:nil];
+
+        //...
+        return YES;
+    }
+    ```
+
 ### CRUD Operations
 
 * MMKV has a **default instance**, which could be used directly:

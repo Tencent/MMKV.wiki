@@ -2,7 +2,21 @@
 MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows 平台，一并开源.
 
 ## 使用指南
-MMKV 可以直接使用，无需任何配置。所有变更立即生效，无需调用 `synchronize` 之类的函数。
+MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 之类的函数。
+
+### 初始化 MMKV
+* 在 App 启动时初始化 MMKV（设定 MMKV 的根目录），例如在`-[MyApp application: didFinishLaunchingWithOptions:]`里：
+
+    ```objective-c
+    - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+        // init MMKV in the main thread
+        [MMKV initializeMMKV:nil];
+
+        //...
+        return YES;
+    }
+    ```
+
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
 

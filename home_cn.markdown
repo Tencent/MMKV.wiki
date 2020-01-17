@@ -59,8 +59,8 @@ NSString *str = [mmkv getStringForKey:@"string"];
 
 ```gradle
 dependencies {
-    implementation 'com.tencent:mmkv:1.0.23'
-    // replace "1.0.23" with any available version
+    implementation 'com.tencent:mmkv-static:1.0.24'
+    // replace "1.0.24" with any available version
 }
 ```
 
