@@ -1,9 +1,76 @@
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls) [![Release Version](https://img.shields.io/badge/release-1.0.24-brightgreen.svg)](https://github.com/Tencent/MMKV/releases) [![Platform](https://img.shields.io/badge/Platform-%20iOS%20%7C%20Android-brightgreen.svg)](https://github.com/Tencent/MMKV/wikis/home)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
+[![Release Version](https://img.shields.io/badge/release-1.1.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Platform](https://img.shields.io/badge/Platform-%20Android%20%7C%20iOS%2FmacOS%20%7C%20Win32%20%7C%20POSIX-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 中文版本请参看[这里](home_cn)
 
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
 
+# MMKV for Android
+
+## Features
+
+* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of Android to achieve best performance.
+  * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
+
+* **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.
+
+* **Small**.
+  * **A handful files**: MMKV contains process locks, encode/decode helpers and mmap logics and nothing more. It's really tidy.
+  * **About 60K in binary size**: MMKV adds about 60K per architecture on App size, and much less when zipped (apk).
+
+
+## Getting Started
+
+### Installation Via Maven
+Add the following lines to `build.gradle` on your app module:
+
+```gradle
+dependencies {
+    implementation 'com.tencent:mmkv-static:1.1.0'
+    // replace "1.1.0" with any available version
+}
+```
+
+For other installation options, see [Android Setup](android_setup).
+
+### Quick Tutorial
+You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.  
+Setup MMKV on App startup, say your `MainActivity`, add these code:
+
+```Java
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+
+    String rootDir = MMKV.initialize(this);
+    System.out.println("mmkv root: " + rootDir);
+    //……
+}
+```
+
+MMKV has a global instance, you can use it directly:
+
+```Java
+import com.tencent.mmkv.MMKV;
+    
+MMKV kv = MMKV.defaultMMKV();
+
+kv.encode("bool", true);
+boolean bValue = kv.decodeBool("bool");
+
+kv.encode("int", Integer.MIN_VALUE);
+int iValue = kv.decodeInt("int");
+
+kv.encode("string", "Hello from mmkv");
+String str = kv.decodeString("string");
+```
+
+MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tutorial](android_tutorial).
+
+## Performence
+Writing random `int` for 1000 times, we get this chart:
+![](assets/profile_android_mini.jpg)
+For more benchmark data, please refer to [our benchmark](android_benchmark).
 
 # MMKV for iOS/macOS
 
@@ -58,84 +125,18 @@ int32_t iValue = [mmkv getInt32ForKey:@"int32"];
 NSString *str = [mmkv getStringForKey:@"string"];
 ```
 
-Full tutorials can be found [here](iOS_tutorial).
+MMKV also supports **Multi-Process Access**. Full tutorials can be found [here](iOS_tutorial).
 
 ## Performence
 Writing random `int` for 10000 times, we get this chart:
 ![](assets/profile_mini.jpg)
 For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 
-# MMKV for Android
+# MMKV for Win32
 
 ## Features
 
-* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of Android to achieve best performance.
-  * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
-
-* **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.
-
-* **Small**.
-  * **A handful files**: MMKV contains process locks, encode/decode helpers and mmap logics and nothing more. It's really tidy.
-  * **About 60K in binary size**: MMKV adds about 60K per architecture on App size, and much less when zipped (apk).
-
-
-## Getting Started
-
-### Installation Via Maven
-Add the following lines to `build.gradle` on your app module:
-
-```gradle
-dependencies {
-    implementation 'com.tencent:mmkv-static:1.0.24'
-    // replace "1.0.24" with any available version
-}
-```
-
-For other installation options, see [Android Setup](android_setup).
-
-### Quick Tutorial
-You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.  
-Setup MMKV on App startup, say your `MainActivity`, add these code:
-
-```Java
-protected void onCreate(Bundle savedInstanceState) {
-    super.onCreate(savedInstanceState);
-
-    String rootDir = MMKV.initialize(this);
-    System.out.println("mmkv root: " + rootDir);
-    //……
-}
-```
-
-MMKV has a global instance, you can use it directly:
-
-```Java
-import com.tencent.mmkv.MMKV;
-    
-MMKV kv = MMKV.defaultMMKV();
-
-kv.encode("bool", true);
-boolean bValue = kv.decodeBool("bool");
-
-kv.encode("int", Integer.MIN_VALUE);
-int iValue = kv.decodeInt("int");
-
-kv.encode("string", "Hello from mmkv");
-String str = kv.decodeString("string");
-```
-
-MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tutorial](android_tutorial).
-
-## Performence
-Writing random `int` for 1000 times, we get this chart:
-![](assets/profile_android_mini.jpg)
-For more benchmark data, please refer to [our benchmark](android_benchmark).
-
-# MMKV for Windows
-
-## Features
-
-* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of Windows to achieve best performance.
+* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of Win32 to achieve best performance.
   * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
 
 * **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.
@@ -167,7 +168,7 @@ note:
 1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or wise versa.
 2. MMKV is developed with Visual Studio 2017, change the `Platform Toolset` if you use a different version of Visual Studio.
 
-For other installation options, see [Windows Setup](https://github.com/Tencent/MMKV/wiki/windows_setup).
+For other installation options, see [Win32 Setup](https://github.com/Tencent/MMKV/wiki/windows_setup).
 
 ### Quick Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `save` calls needed.  
@@ -200,7 +201,83 @@ mmkv->getString("string", result);
 std::cout << "string = " << result << std::endl;
 ```
 
-MMKV also supports **Multi-Process Access**. Full tutorials can be found here [Windows Tutorial](windows_tutorial).
+MMKV also supports **Multi-Process Access**. Full tutorials can be found here [Win32 Tutorial](windows_tutorial).
+
+# MMKV for POSIX
+
+## Features
+
+* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of POSIX to achieve best performance.
+  * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
+
+* **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.
+
+* **Small**.
+  * **A handful of files**: MMKV contains process locks, encode/decode helpers and mmap logics and nothing more. It's really tidy.
+  * **About 7K in binary size**: MMKV adds about 7K on application size, and much less when zipped.
+
+
+## Getting Started
+
+### Installation Via CMake
+1. Getting source code from git repository:
+  
+   ```
+   git clone https://github.com/Tencent/MMKV.git
+   ```
+2. Edit your `CMakeLists.txt`, add those lines:
+
+	```cmake
+	add_subdirectory(mmkv/POSIX/src mmkv)
+	target_link_libraries(MyApp
+        mmkv)
+	```
+	You can test MMKV by building & running the demo project:
+
+	```bash
+	cd mmkv/POSIX
+	mkdir build
+	cd build
+	cmake -DCMAKE_BUILD_TYPE=Release ..
+	make
+	cd demo && ./demo
+	```
+3. Add `#include "MMKV.h"` to your source file and we are done.
+
+For other installation options, see [POSIX Setup](posix_setup).
+
+### Quick Tutorial
+You can use MMKV as you go. All changes are saved immediately, no `sync`, no `save` calls needed.  
+Setup MMKV on App startup, say in your `main()`, add these lines:
+
+```C++
+#include "MMKV.h"
+
+int main() {
+    std::string rootDir = getYourAppDocumentDir();
+    MMKV::initializeMMKV(rootDir);
+    //...
+}
+```
+
+MMKV has a global instance, that can be used directly:
+
+```C++
+auto mmkv = MMKV::defaultMMKV();
+
+mmkv->set(true, "bool");
+std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
+
+mmkv->set(1024, "int32");
+std::cout << "int32 = " << mmkv->getInt32("int32") << std::endl;
+
+mmkv->set("Hello, MMKV for Win32", "string");
+std::string result;
+mmkv->getString("string", result);
+std::cout << "string = " << result << std::endl;
+```
+
+MMKV also supports **Multi-Process Access**. Full tutorials can be found here [POSIX Tutorial](posix_tutorial).
 
 # FAQ
 Full [FAQ](FAQ).
