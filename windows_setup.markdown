@@ -1,5 +1,5 @@
-# MMKV for Windows
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **iOS**, **macOS**, **Android** and **Windows**.
+# MMKV for Win32
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
 
 ## Getting Started
 
@@ -50,4 +50,4 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ## What's next
 
-* [Windows Tutorial](windows_tutorial)
+* [Win32 Tutorial](windows_tutorial)
