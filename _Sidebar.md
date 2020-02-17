@@ -19,10 +19,12 @@
 * In English
   * [iOS Setup](iOS_setup)
   * [iOS Tutorial](iOS_tutorial)
+  * [iOS in Advance](iOS_advance)
   * [iOS Benchmark](iOS_benchmark)
 * 中文
   * [iOS 安装教程](iOS_setup_cn)
   * [iOS 使用教程](iOS_tutorial_cn)
+  * [iOS 进阶教程](iOS_advance_cn)
   * [iOS 性能对比](iOS_benchmark_cn)
   * [MMKV 原理](design)
 
