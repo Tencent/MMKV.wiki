@@ -37,7 +37,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      make
      cd demo && ./demo
      ```
-  2. zlib.
+  2. MMKV 依赖 zlib 库。如果你的系统没有安装 zlib1g-dev 库也不用担心，MMKV 会使用内置的精简版(zlib v1.2.11)。
 
 ## 下一步
 

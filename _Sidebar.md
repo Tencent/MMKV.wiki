@@ -1,16 +1,4 @@
-[Home(首页)](Home)
-
-## iOS
-
-* In English
-  * [iOS Setup](iOS_setup)
-  * [iOS Tutorial](iOS_tutorial)
-  * [iOS Benchmark](iOS_benchmark)
-* 中文
-  * [iOS 安装教程](iOS_setup_cn)
-  * [iOS 使用教程](iOS_tutorial_cn)
-  * [iOS 性能对比](iOS_benchmark_cn)
-  * [MMKV 原理](design)
+[Home](Home)
 
 ## Android
 * In English
@@ -26,13 +14,34 @@
   * [MMKV 原理](design)
   * [MMKV for Android 多进程设计与实现](android_ipc)
  
-## Windows
+## iOS
+
 * In English
-  * [Windows Setup](windows_setup)
-  * [Windows Tutorial](windows_tutorial)
+  * [iOS Setup](iOS_setup)
+  * [iOS Tutorial](iOS_tutorial)
+  * [iOS Benchmark](iOS_benchmark)
 * 中文
-  * [Windows 安装教程](windows_setup_cn)
-  * [Windows 使用教程](windows_tutorial_cn)
+  * [iOS 安装教程](iOS_setup_cn)
+  * [iOS 使用教程](iOS_tutorial_cn)
+  * [iOS 性能对比](iOS_benchmark_cn)
+  * [MMKV 原理](design)
+
+## Win32
+* In English
+  * [Win32 Setup](windows_setup)
+  * [Win32 Tutorial](windows_tutorial)
+* 中文
+  * [Win32 安装教程](windows_setup_cn)
+  * [Win32 使用教程](windows_tutorial_cn)
+  * [MMKV 原理](design)
+  
+## POSIX
+* In English
+  * [POSIX Setup](posix_setup)
+  * [POSIX Tutorial](posix_tutorial)
+* 中文
+  * [POSIX 安装教程](posix_setup_cn)
+  * [POSIX 使用教程](posix_tutorial_cn)
   * [MMKV 原理](design)
   
 ## FAQ

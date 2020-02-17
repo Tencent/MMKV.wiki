@@ -37,7 +37,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
     make
     cd demo && ./demo
     ```
-  2. zlib.
+  2. MMKV depends on zlib. Don't worry if there's no zlib1g-dev library installed on your computer, MMKV will use it's own embeded version(zlib v1.2.11).
 
 ## What's next
 
