@@ -33,10 +33,10 @@ There're some settings on MMKV that tune things to suit your need.
     ```
   As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from WeChat team.
 
-* You can turn off MMKV's logging once and for all, should you don't want to see those logs (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all on MMKV initialization(which we strongly disrecommend):  
 
     ```objective-c
-    [MMKV setLogLevel:MMKVLogNone];
+    [MMKV initializeMMKV:nil logLevel:MMKVLogNone];
     ```
 
 ### Recover from data corruption
@@ -53,13 +53,13 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Customize location
-* By default, MMKV stores file inside `$(Documents)/mmkv/`. You can customize MMKV's **root directory** on App startup:
+* By default, MMKV stores file inside `$(Documents)/mmkv/`. You can customize MMKV's **root directory** on MMKV initialization:
 
     ```objective-c
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
     auto libraryPath = (NSString *) [paths firstObject];
     auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
-    [MMKV setMMKVBasePath:rootDir];
+    [MMKV initializeMMKV:rootDir];
     ```
 
 * You can even customize any MMKV instance's location:

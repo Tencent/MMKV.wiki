@@ -33,10 +33,10 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     ```
   至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#xlog-init-4)，同样也是开源自微信团队。
 
-* 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
+* 如果你不希望 MMKV 打印日志，你可以在 MMKV 初始化时一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
 
     ```objective-c
-    [MMKV setLogLevel:MMKVLogNone];
+    [MMKV initializeMMKV:nil logLevel:MMKVLogNone];
     ```
 
 ### 数据恢复
@@ -53,13 +53,13 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     ```
 
 ### 自定义根目录
-* MMKV 默认把文件存放在`$(Documents)/mmkv/`目录。你可以在 App 启动时自定义根目录：
+* MMKV 默认把文件存放在`$(Documents)/mmkv/`目录。你可以在 MMKV 初始化时自定义根目录：
 
     ```objective-c
     NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
     auto libraryPath = (NSString *) [paths firstObject];
     auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_2"];
-    [MMKV setMMKVBasePath:rootDir];
+    [MMKV initializeMMKV:rootDir];
     ```
 
 * MMKV 甚至支持自定义某个文件的目录：
