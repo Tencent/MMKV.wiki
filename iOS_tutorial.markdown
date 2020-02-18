@@ -17,6 +17,14 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
         return YES;
     }
     ```
+* If **multi-process accessing** is needed(between the App and extensions)，you need to set the **group directory** on MMKV initialization:
+
+    ```objective-c
+    NSString *myGroupID = @"group.company.mmkv";
+    // the group dir that can be accessed by App & extensions
+    NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
+    [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
+    ```
 
 ### CRUD Operations
 
@@ -57,12 +65,6 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     ```
    As you can see，MMKV is quite simple to use.
 
-* If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
-
-    ```objective-c
-    MMKV *mmkv = [MMKV mmkvWithID:@"MyID"];
-    [mmkv setBool:NO forKey:@"bool"];
-    ```
 * **Deleting, Querying & Enumerating**:
 
     ```objective-c
@@ -83,6 +85,18 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     
     // delete everything
     [mmkv clearAll];
+    ```
+* If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
+
+    ```objective-c
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyID"];
+    [mmkv setBool:YES forKey:@"bool"];
+    ```
+* If **multi-process accessing** is needed(between the App and extensions)，you need to set the **group directory** on MMKV initialization as written before. Then you can get one by passing `MMKVMultiProcess`:
+
+    ```objective-c
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyMultiID" mode:MMKVMultiProcess];
+    [mmkv setBool:YES forKey:@"bool"];
     ```
 
 ### Supported Types

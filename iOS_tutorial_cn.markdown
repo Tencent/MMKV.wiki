@@ -16,6 +16,14 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
         return YES;
     }
     ```
+* 如果你需要**多进程访问**(在主 App 与 Extension 之间)，那么需要在初始化时设置 **group directory**:
+
+    ```objective-c
+    NSString *myGroupID = @"group.company.mmkv";
+    // the group dir that can be accessed by App & extensions
+    NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
+    [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
+    ```
 
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
@@ -55,13 +63,6 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     ```
 
     可以看到，MMKV 在使用上还是比较简单的。
-
-* 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
-
-    ```objective-c
-    MMKV* mmkv = [MMKV mmkvWithID:@"MyID"];
-    [mmkv setBool:NO forKey:@"bool"];
-    ```
 * **删除、枚举**：
 
     ```objective-c
@@ -83,7 +84,18 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     // delete everything
     [mmkv clearAll];
     ```
+* 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
+    ```objective-c
+    MMKV* mmkv = [MMKV mmkvWithID:@"MyID"];
+    [mmkv setBool:YES forKey:@"bool"];
+    ```
+* 如果你需要**多进程访问**(在主 App 与 Extension 之间)，那么如前文所述需要在初始化时设置 **group directory**。然后传入 `MMKVMultiProcess` 参数获取多进程实例:
+
+    ```objective-c
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyMultiID" mode:MMKVMultiProcess];
+    [mmkv setBool:YES forKey:@"bool"];
+    ```
 ### 支持的数据类型
 * 支持以下 C/C++ 语语言基础类型：
   - `bool, int32, int64, uint32, uint64, float, double`
