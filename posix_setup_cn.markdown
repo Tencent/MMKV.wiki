@@ -5,7 +5,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ### 基本要求
 
-* MMKV 支持 Ubuntu、macOS 等 POSIX 平台；
+* MMKV 支持 Linux(Ubuntu, Arch Linux, CentOS, Gentoo)、Unix(macOS, FreeBSD, OpenBSD) 等 POSIX 平台；
 * MMKV 需使用 CMake 3.8.0 或以上进行编译；
 * C++ 编译器需支持 C++ 17 标准。
 
