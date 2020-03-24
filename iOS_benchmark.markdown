@@ -8,4 +8,4 @@ As we can see, MMKV beats NSUserDefaults on **writing** values, while equals or 
 
  ![](assets/profile.png)
  
- Running on iPhone X 256G, iOS 12 beta 2. Repeating each operation 1w times. Counting in milliseconds.
+ Running on iPhone 11 Pro Max 64G, iOS 13.3.1. Repeating each operation 1w times. Counting in milliseconds.

@@ -8,7 +8,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
  ![](assets/profile.png)
 
-测试机器是 iPhone X 256 G，iOS 12 beta 2，每组操作重复 1w 次，时间单位是 ms。
+测试机器是 iPhone 11 Pro Max 64G, iOS 13.3.1，每组操作重复 1w 次，时间单位是 ms。
 
 ## 下一步
 * [MMKV 原理](design)
