@@ -6,6 +6,6 @@ We test MMKV side-by-side with NSUserDefaults, repeating each operation 1w times
 
 As we can see, MMKV beats NSUserDefaults on **writing** values, while equals or outranges NSUserDefaults on reading values.  
 
- ![](assets/profile.jpg)
+ ![](assets/profile.png)
  
  Running on iPhone X 256G, iOS 12 beta 2. Repeating each operation 1w times. Counting in milliseconds.

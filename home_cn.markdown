@@ -64,7 +64,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [Android Tutorial](and
 
 ### 性能对比
 循环写入随机的`int` 1k 次，我们有如下性能对比：
-![](assets/profile_android_mini.jpg)
+![](assets/profile_android_mini.png)
 
 更详细的性能对比参考 [Android Benchmark](android_benchmark_cn)。
 
@@ -113,7 +113,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [iOS/macOS Tutorial](i
 
 ### 性能对比
 循环写入随机的`int` 1w 次，我们有如下性能对比：
-![](assets/profile_mini.jpg)
+![](assets/profile_mini.png)
 更详细的性能对比参考 [iOS Benchmark](iOS_benchmark_cn)。
 
 ## Win32 指南

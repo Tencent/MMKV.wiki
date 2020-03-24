@@ -6,7 +6,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 可见，MMKV 在**写入性能**上远远超越 NSUserDefaults，在读取性能上也有相近或超越的表现。  
 
- ![](assets/profile.jpg)
+ ![](assets/profile.png)
 
 测试机器是 iPhone X 256 G，iOS 12 beta 2，每组操作重复 1w 次，时间单位是 ms。
 

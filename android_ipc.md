@@ -120,6 +120,6 @@ void checkLoadData() {
 ## MMKV 多进程性能
 写了个简单的测试，创建两个 Service，测试 MMKV、MultiProcessSharedPreferences、SQLite 多进程读写的性能，具体代码见 [git repo](https://github.com/Tencent/MMKV)。
 
-![image](assets/profile_multiprocess.jpg)
+![image](assets/profile_multiprocess.png)
 
 测试环境：Pixel 2 XL 64G, Android 8.1.0，单位：ms。每组测试分别循环 1000 次；MultiProcessSharedPreferences 使用 apply() 同步数据；SQLite 打开 WAL 选项。

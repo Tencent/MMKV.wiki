@@ -69,7 +69,7 @@ MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tut
 
 ## Performence
 Writing random `int` for 1000 times, we get this chart:
-![](assets/profile_android_mini.jpg)
+![](assets/profile_android_mini.png)
 For more benchmark data, please refer to [our benchmark](android_benchmark).
 
 # MMKV for iOS/macOS
@@ -129,7 +129,7 @@ MMKV also supports **Multi-Process Access**. Full tutorials can be found [here](
 
 ## Performence
 Writing random `int` for 10000 times, we get this chart:
-![](assets/profile_mini.jpg)
+![](assets/profile_mini.png)
 For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 
 # MMKV for Win32
