@@ -25,6 +25,7 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
     NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
     [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
     ```
+  **Notice**: When using MMKV in App Extensions, you should link MMKV to your target by static linking(aka `libMMKV static.a`). If you prefer dynamic frameworks, you should add the `MMKVAppExtensions` framework to your target instead(either by source or by Carthage).
 
 ### CRUD Operations
 

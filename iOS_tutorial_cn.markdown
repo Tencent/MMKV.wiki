@@ -24,6 +24,7 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
     NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
     [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
     ```
+  **注意**: 当在 App Extensions 中使用 MMKV 时，你应该静态链接 MMKV (亦即 `libMMKV static.a`)  到你的 target。如果你倾向于使用动态库，也可以改为链接 `MMKVAppExtensions.framework` 到你的 target (通过源码引进或通过 Carthage 引进)。
 
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
