@@ -84,6 +84,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
     MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
     ```
+  **注意：**官方推荐将 MMKV 文件存储在你 App 的**私有路径内部**，**不要** 存储在 external storage（也就是 SD card）。如果你一定要这样做，你应该遵循 Android 的 [scoped storage](https://developer.android.com/preview/privacy/storage) 指引。
 
 ### 自定义 library loader
 * 一些 Android 设备（API level 19）在安装/更新 APK 时可能出错, 导致 libmmkv.so 找不到。然后就会遇到 `java.lang.UnsatisfiedLinkError` 之类的 crash。有个开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 专门解决这个问题，你可以用它来加载 MMKV：

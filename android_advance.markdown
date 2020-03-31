@@ -68,7 +68,7 @@ There're some settings on MMKV that tune things to suit your need.
 	// change from encrypted to unencrypted
 	kv.reKey(null);
     ```
-
+ 
 ### Customize location
 * By default, MMKV stores file inside `$(FilesDir)/mmkv/`. You can customize MMKV's **root directory** on App startup:
 
@@ -84,6 +84,7 @@ There're some settings on MMKV that tune things to suit your need.
     String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
     MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
     ```
+  **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should  follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
 
 ### Customize library loader
 * Some Android devices with API level 19 might have problem when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's a opensource project [ReLinker](https://github.com/KeepSafe/ReLinker) that fix this problem. You can use it to load MMKV:
