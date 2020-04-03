@@ -94,7 +94,7 @@ There're some settings on MMKV that tune things to suit your need.
     MMKV.initialize(dir, new MMKV.LibLoader() {
         @Override
         public void loadLibrary(String libName) {
-            ReLinker.loadLibrary(MainActivity.this, libName);
+            ReLinker.loadLibrary(MyApplication.this, libName);
         }
     });
     ```

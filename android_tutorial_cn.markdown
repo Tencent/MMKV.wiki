@@ -5,12 +5,11 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`apply`。
 
 ### 配置 MMKV 根目录
-* 在 App 启动时初始化 MMKV，设定 MMKV 的根目录（files/mmkv/），例如在 MainActivity 里：
+* 在 App 启动时初始化 MMKV，设定 MMKV 的根目录（files/mmkv/），例如在 `Application` 里：
 
     ```Java
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+    public void onCreate() {
+        super.onCreate();
 
         String rootDir = MMKV.initialize(this);
         System.out.println("mmkv root: " + rootDir);

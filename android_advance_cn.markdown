@@ -94,7 +94,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     MMKV.initialize(dir, new MMKV.LibLoader() {
         @Override
         public void loadLibrary(String libName) {
-            ReLinker.loadLibrary(MainActivity.this, libName);
+            ReLinker.loadLibrary(MyApplication.this, libName);
         }
     });
     ```

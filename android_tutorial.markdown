@@ -6,12 +6,11 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 ### Configuration
 
-* Setup MMKV on App startup, say your `MainActivity`, add these code:
+* Setup MMKV on App startup, say your `Application` class, add these code:
 
     ```Java
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+    public void onCreate() {
+        super.onCreate();
 
         String rootDir = MMKV.initialize(this);
         System.out.println("mmkv root: " + rootDir);
