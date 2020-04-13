@@ -14,18 +14,18 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv:1.0.24'
-         // replace "1.0.24" with any available version
+         implementation 'com.tencent:mmkv-static:1.1.1'
+         // replace "1.1.1" with any available version
      }
      ```
 
      This will cause Gradle to download AAR package while building your application.
-  2. By default, MMKV links libc++ with shared library, which will consume about 2 MB size unpacked. If you really care about bundle size and your project doesn't have any library that needs `libc++_shared.so`. Or if you worry about differenct versions of `libc++_shared.so` might cause problem. You can use MMKV with **static linking of libc++**, by adding this line to your gradle:
+  2. By default, MMKV links libc++ with static library. The libc++ will consume about 2 MB size unpacked if shared linked. If you really care about bundle size and your project already include `libc++_shared.so` by other JNI libs. You can use MMKV with **shared linking of libc++**, by adding this line to your gradle:
   
      ```gradle
      dependencies {
-          implementation 'com.tencent:mmkv-static:1.0.24'
-          // replace "1.0.24" with any available version
+          implementation 'com.tencent:mmkv:1.1.1'
+          // replace "1.1.1" with any available version
      }
    ```
 * **Via Prebuilt AAR Package**
