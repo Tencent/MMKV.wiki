@@ -27,7 +27,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   5. 点击你的项目工程配置的 `Build Phases` 中 "+" 按钮，选择 `New Run Script Phase`。在创建的脚本中输入 `carthage copy-frameworks`, 并在 `Input Files ` 中添加路径 `$(SRCROOT)/Carthage/Build/iOS/MMKV.framework`, 在 `Output Files` 中添加路径  `$(BUILT_PRODUCTS_DIR)/$(FRAMEWORKS_FOLDER_PATH)/MMKV.framework`；
   6. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 
-  **注意：**Carthage 对于多个 scheme 未能很好地支持，如果你打算在 Extension 里使用 MMKV，建议使用其他方式集成。
+  **注意：** Carthage 对于多个 scheme 未能很好地支持，如果你打算在 Extension 里使用 MMKV，建议使用其他方式集成。
 
 * **通过动态库**: 
   1. 获取 MMKV 源码：
