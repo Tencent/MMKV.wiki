@@ -19,10 +19,10 @@
   MMKV 在大部分情况下都性能强劲，key/value 的数量和长度都没有限制。然而 MMKV 在内存里缓存了所有的 key-value，在总大小比较大的情况下（例如 100M+），App 可能会爆内存，触发重整回写时，写入速度也会变慢。支持大文件的 MMKV 正在开发中，有望在下一个大版本发布。
 
 * iOS 版 MMKV 支持多进程读写吗？  
-  不支持。由于系统限制，通常来说 iOS App 不存在多个进程同时运行的情况。如果你有这样的应用场景，请将具体业务场景描述出来，提到我们的 issue 里。如果有大量的需求，我们会考虑加上这个功能。
+  MMKV 从 v1.1.0 开始支持 iOS 多进程读写。
 
-* Android 版 MMKV 的 Ashmem 是什么东西，什么情况下应该用这个模式？为什么 iOS 没有对应的模式？  
-  Ashmem MMKV 是 Android 里的一个 memory-only 的多进程共享 key-value 存储，在一个 App 的所有进程退出后，会自动消失。她不使用任何文件来做存储，因此很适合在一个 App 内的众多进程之间**共享敏感数据**。iOS 通常来说没有多进程，使用任意的 key-value 容器就行了。
+* Android 版 MMKV 的 Ashmem 是什么东西，什么情况下应该用这个模式？  
+  Ashmem MMKV 是 Android 里的一个 memory-only 的多进程共享 key-value 存储，在一个 App 的所有进程退出后，会自动消失。她不使用任何文件来做存储，因此很适合在一个 App 内的众多进程之间**共享敏感数据**。
 
 * 在某些 Android 设备上（API level 19）遇到`java.lang.UnsatisfiedLinkError`。这是怎么回事，我应该采取什么措施？  
   API level 19 的 Android 设备在安装、更新 APK 时，可能会遗漏 libmmkv.so。针对这个问题，已有专门的开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 解决。你可以使用这个开源库，结合调用 `MMKV.initialize(String rootDir, LibLoader loader)` 来加载 MMKV。 可以参考 [mmkvdemo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/java/com/tencent/mmkvdemo/MainActivity.java) 里的示例代码.
