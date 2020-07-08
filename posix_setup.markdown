@@ -38,6 +38,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
     cd demo && ./demo
     ```
   2. MMKV depends on zlib. Don't worry if there's no zlib1g-dev library installed on your computer, MMKV will use it's own embeded version(zlib v1.2.11).
+  3. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
 

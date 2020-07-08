@@ -38,6 +38,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      cd demo && ./demo
      ```
   2. MMKV 依赖 zlib 库。如果你的系统没有安装 zlib1g-dev 库也不用担心，MMKV 会使用内置的精简版(zlib v1.2.11)。
+  3. 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
 
 ## 下一步
 

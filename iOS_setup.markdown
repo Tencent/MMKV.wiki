@@ -36,6 +36,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   4. Accordingly replace the `MMKV.framework` with `MMKVAppextension.framework` for AppExtension, and `MMKVWatchExtension.framework` for WatchExtension.
   5. Add `#import <MMKV/MMKV.h>` to your source file and we are done.
 
+  **Note:** If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
+
 * **Via Static Framework:**
   1. Getting source code from git repository:
      - `git clone https://github.com/Tencent/MMKV.git`
@@ -45,6 +47,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   5. Add `-ObjC` to the `Other Linker Flags` section of your Xcode project's `Build Settings`.
   6. Add `#import <MMKV/MMKV.h>` to your source file and we are done.
   7. If you want to use MMKV for AppExtensions, you should link them as dynamic frameworks as written above.
+
+  **Note:** If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's Next
 

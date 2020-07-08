@@ -66,6 +66,7 @@ with content:
      cd Android/MMKV
      ./gradlew build
      ```
+  4. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
 

@@ -67,6 +67,8 @@ NDK，你需要在 `Android/MMKV/` 目录创建文件 `local.properties`，输�
      ./gradlew build
      ```
 
+  **注:** 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
+
 ## 下一步
 
 * [Android 使用文档](android_tutorial_cn)

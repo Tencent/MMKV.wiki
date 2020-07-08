@@ -36,6 +36,9 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   3. 在你的项目工程配置的 `General settings` -> `Enbedded Binaries` 添加 `MMKV.framework`； **注意这里有两个库，要选择动态库那个；**
   4. 相应地，如果是 AppExtension 则添加 `MMKVAppextension.framework`，如果是 WatchExtension 则添加 `MMKVWatchExtension.framework`；
   5. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
+
+  **注:** 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
+
 * **通过静态库:**
   1. 获取 MMKV 源码：
      - `git clone https://github.com/Tencent/MMKV.git`
@@ -44,7 +47,9 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   4. 在你的项目工程配置的 `Build Phases` -> `Linked Binary and Libraries` 添加 `libMMKV Static.a` 和 `libz.tbd`；
   5. 在你的项目工程配置的 `Build Settings` ->  `Other Linker Flags` 添加 `-ObjC`；
   6. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了；
-    7.  如果你想在 AppExtension 或 WatchExtension 里使用 MMKV，你应该用动态库的形式集成。
+  7.  如果你想在 AppExtension 或 WatchExtension 里使用 MMKV，你应该用动态库的形式集成。
+
+  **注:** 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
 
 ## 下一步
 
