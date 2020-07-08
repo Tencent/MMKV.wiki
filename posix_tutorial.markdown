@@ -93,3 +93,39 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * Classes & Collections:
   - `std::string, std::vector<std::string>, mmkv::MMBuffer`
+
+### Logs
+* By default, MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement callback function with type `mmkv::LogHandler()`, add some code like these:
+
+    ```C++
+    void MyLogHandler(MMKVLogLevel level, const char *file, int line, const char *function, const string &message) {
+        auto desc = [level] {
+            switch (level) {
+                case MMKVLogDebug:
+                    return "D";
+                case MMKVLogInfo:
+                    return "I";
+                case MMKVLogWarning:
+                    return "W";
+                case MMKVLogError:
+                    return "E";
+                default:
+                    return "N";
+            }
+        }();
+        printf("[%s] <%s:%d::%s> %s\n", desc, file, line, function, message.c_str());
+    }
+    int main() {
+        std::string rootDir = getYourAppDocumentDir();
+        MMKV::initializeMMKV(rootDir);
+        MMKV::registerLogHandler(MyLogHandler);
+        //...
+    }
+    ```
+  As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from WeChat team.
+
+* You can turn off MMKV's logging once and for all, should you don't want to see those logs (which we strongly disrecommend).  
+
+    ```C++
+    MMKV::setLogLevel(MMKVLogNone);
+    ```

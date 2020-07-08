@@ -92,5 +92,41 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * 支持以下类和容器：
   - `std::string、std::vector<std::string>、mmkv::MMBuffer`
 
+### 日志
+* MMKV 默认将日志打印到 stdout，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`mmkv::LogHandler()`类型的回调函数，添加类似下面的代码：
+
+    ```C++
+    void MyLogHandler(MMKVLogLevel level, const char *file, int line, const char *function, const string &message) {
+        auto desc = [level] {
+            switch (level) {
+                case MMKVLogDebug:
+                    return "D";
+                case MMKVLogInfo:
+                    return "I";
+                case MMKVLogWarning:
+                    return "W";
+                case MMKVLogError:
+                    return "E";
+                default:
+                    return "N";
+            }
+        }();
+        printf("[%s] <%s:%d::%s> %s\n", desc, file, line, function, message.c_str());
+    }
+    int main() {
+        std::string rootDir = getYourAppDocumentDir();
+        MMKV::initializeMMKV(rootDir);
+        MMKV::registerLogHandler(MyLogHandler);
+        //...
+    }
+    ```
+  至于使用哪个日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#mars-xlog-1)，同样也是开源自微信团队。
+
+* 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
+
+    ```C++
+    MMKV::setLogLevel(MMKVLogNone);
+    ```
+
 ## 下一步
 * [MMKV 原理](design)

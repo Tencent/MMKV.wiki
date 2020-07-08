@@ -27,5 +27,20 @@
 * 在某些 Android 设备上（API level 19）遇到`java.lang.UnsatisfiedLinkError`。这是怎么回事，我应该采取什么措施？  
   API level 19 的 Android 设备在安装、更新 APK 时，可能会遗漏 libmmkv.so。针对这个问题，已有专门的开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 解决。你可以使用这个开源库，结合调用 `MMKV.initialize(String rootDir, LibLoader loader)` 来加载 MMKV。 可以参考 [mmkvdemo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/java/com/tencent/mmkvdemo/MainActivity.java) 里的示例代码.
 
-* 我可以关掉或重定向 MMKV 的日志吗？  
+* 我可以关掉或**重定向 MMKV 的日志**吗？  
   是可以的。MMKV 在 v1.0.17 之后添加了相应的 API，具体可以参考 mmkvdemo 里的示例代码。
+
+* 为什么我的 MMKV **没能在多进程间共享数据**？  
+  最常见的错误是没有使用多进程模式访问这个 MMKV 实例。某些情况下（Android），你以为App里没有多进程，实质上还是创建了多进程，例如 Service、重复打开App、同一个进程对象被创建多次，等等。  
+  有一个最简单的排查办法，就是将所有访问此 MMKV 实例的地方，都用上`MULTI_PROCESS`多进程模式，看看问题是否解决。
+
+* 为什么 MMKV 在 App **重启后丢失数据**？  
+  有几个可能的原因：
+  1. 没有使用多进程模式访问这个 MMKV 实例，如上文所述。最简单的排查办法，就是将所有访问此 MMKV 实例的地方，都用上`MULTI_PROCESS`多进程模式，看看问题是否解决。
+  2. 文件损坏。通常发生在设备意外重启后，例如设备断电、用户强制关机、摔手机等。你可以设置 recover 策略；或在合适的时机手工调用`sync()`，将内存数据同步到文件。
+  3. MMKV 有未知的 bug。当上述方法都尝试后，问题还在，可以提一个 issue。
+
+* 为什么 MMKV 会 **crash**？  
+  有几个可能的原因：
+  1. 没有使用多进程模式访问这个 MMKV 实例，如上文所述。最简单的排查办法，就是将所有访问此 MMKV 实例的地方，都用上`MULTI_PROCESS`多进程模式，看看问题是否解决。
+  2. MMKV 有未知的 bug。当上述方法都尝试后，问题还在，可以提一个 issue。

@@ -5,7 +5,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 MMKV 有一些高级设置，可以使得更符合你的需求。
 
 ### 日志
-* MMKV 默认将日志打印到 logcat，对线上问题的解决很不便。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`接口，添加类似下面的代码：
+* MMKV 默认将日志打印到 logcat，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`接口，添加类似下面的代码：
 
     ```Java
     @Override
