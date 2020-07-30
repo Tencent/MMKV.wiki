@@ -97,5 +97,13 @@ There're some settings on MMKV that tune things to suit your need.
 	[kv reKey:nullptr];
     ```
 
+### Auto Clean Up
+* By default, MMKV caches all MMKV instances in the memory, and clean them on memory warning. However, MMKV will never destroy them unless specifically call `-[MMKV close]`. You can turn on **auto clean up** by calling `+[MMKV enableAutoCleanUp:]` after MMKV initialization:
+
+    ```objective-c
+    // auto clean up instances if not been accessed in 10 minutes
+    [MMKV enableAutoCleanUp:10];
+    ```
+
 ## What's Next
 * [iOS Performence](iOS_benchmark)
