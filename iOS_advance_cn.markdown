@@ -101,7 +101,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 * MMKV 默认缓存所有访问过的 MMKV 实例， 并在收到 memory warning 的时候清理他们的内部缓存。不过 MMKV 不会彻底销毁他们，除非手工调用 `-[MMKV close]`。你可以在 MMKV 初始化后调用 `+[MMKV enableAutoCleanUp:]` 开启 **自动清理逻辑**:
 
     ```objective-c
-    // auto clean up instances if not been accessed in 10 minutes
+    // auto clean up instances that not been accessed in 10 minutes
     [MMKV enableAutoCleanUp:10];
     ```
 
