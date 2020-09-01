@@ -24,41 +24,41 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    git submodule update --init --recursive
    ```
   2.2 On Linux, install **python-dev** for Python 2, or **python3-dev** for Pythond 3. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
-     For example, let's say we are using **Python 3 on Ubuntu**: 
+   For example, let's say we are using **Python 3 on Ubuntu**: 
   
-    ```bash
-    sudo apt-get install python3-dev
-    ```
+   ```bash
+   sudo apt-get install python3-dev
+   ```
 
   3. Build the MMKV native library for Python:
   
-    ```bash
-    cd POSIX/Python
-    mkdir build
-    cd build
-    cmake ..
-    make -j8
-    ```
-    You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
-    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
+   ```bash
+   cd POSIX/Python
+   mkdir build
+   cd build
+   cmake ..
+   make -j8
+   ```
+   You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
+   > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
 
   4. Copy the generated **libmmkv.so** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so`) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, copying the `so` file to your working directory is just fine.
 
   5. Test MMKV:  
-     Make sure we are using **the same Python** that builds MMKV in step 3:
+   Make sure we are using **the same Python** that builds MMKV in step 3:
 
-    ```bash
-    python3 --version
-    ```
+   ```bash
+   python3 --version
+   ```
 
-    Run the test:
+   Run the test:
 
-    ```bash
-    cp ../demo.py ./
-    python3 demo.py
-    cp ../unit_test.py ./
-    python3 unit_test.py
-    ```
+   ```bash
+   cp ../demo.py ./
+   python3 demo.py
+   cp ../unit_test.py ./
+   python3 unit_test.py
+   ```
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.  
