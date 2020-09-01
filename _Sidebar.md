@@ -45,7 +45,13 @@
   * [POSIX 安装教程](posix_setup_cn)
   * [POSIX 使用教程](posix_tutorial_cn)
   * [MMKV 原理](design)
-  
+
+## Python (on POSIX)
+* In English
+  * [Python Tutorial](python_setup)
+* 中文
+  * [Python 教程](python_setup_cn) (TODO)
+
 ## FAQ
 
 * [FAQ in English](FAQ)
