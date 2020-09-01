@@ -19,10 +19,10 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   2. Prepare pybind11.  
   2.1 Get pybind11 (v2.5.0) source code:
 
-    ```bash
-    cd MMKV
-    git submodule update --init --recursive
-    ```
+   ```bash
+   cd MMKV
+   git submodule update --init --recursive
+   ```
   2.2 On Linux, install **python-dev** for Python 2, or **python3-dev** for Pythond 3. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
      For example, let's say we are using **Python 3 on Ubuntu**: 
   
