@@ -19,8 +19,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
    ```cmake
    add_subdirectory(mmkv/POSIX/src mmkv)
-   target_link_libraries(MyApp
-       mmkv)
+   target_link_libraries(MyApp mmkv)
    ```
 	
   3. Add `#include "MMKV.h"` to your source file and we are done.
