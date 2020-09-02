@@ -49,7 +49,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cmake ..
    make -j8
    ```
- 	You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
+   You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
 
    And if you find it not correct (let's say you want to use Python 2.7 instead), you can surpass it by setting `PYBIND11_PYTHON_VERSION` for `cmake`:
