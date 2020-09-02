@@ -42,3 +42,4 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ## What's next
 
 * [POSIX Tutorial](posix_tutorial)
+* [MMKV for Python](python_setup)
