@@ -23,15 +23,25 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 On Linux, install **python-dev** for Python 2, or **python3-dev** for Pythond 3. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
-   For example, let's say we are using **Python 3 on Ubuntu**: 
+  2.2 On Linux, install **python-dev** for Python 2.x, or **python3-dev** for Pythond 3.x. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
+   For example, let's say we are using **Python 3.x on Ubuntu**: 
   
    ```bash
    sudo apt-get install python3-dev
    ```
 
-  3. Build the MMKV native library for Python:
-  
+  3. Build & install the MMKV native library for Python (you might need `root` permission to install it). Assuming we are using Python 3.x:
+
+   ```bash
+   cd POSIX/Python
+   python3 setup.py install
+   # or if you're not root
+   sudo python3 setup.py install
+   ```
+   That's it. We are all set.
+
+   * Note: If you don't want to install MMKV, you can just build the native library:
+
    ```bash
    cd POSIX/Python
    mkdir build
@@ -39,24 +49,21 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cmake ..
    make -j8
    ```
-   You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
+ 	You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
 
-  4. Copy the generated **libmmkv.so** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so`) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, copying the `so` file to your working directory is just fine.
-
-  5. Test MMKV:  
-   Make sure we are using **the same Python** that builds MMKV in step 3:
+   And if you find it not correct (let's say you want to use Python 2.7 instead), you can surpass it by setting `PYBIND11_PYTHON_VERSION` for `cmake`:
 
    ```bash
-   python3 --version
+   cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
    ```
 
-   Run the test:
+  Then you can copy the generated **mmkv.so** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so`) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, you can just copy it to your code directory.
+
+  4. Test MMKV:  
 
    ```bash
-   cp ../demo.py ./
    python3 demo.py
-   cp ../unit_test.py ./
    python3 unit_test.py
    ```
 

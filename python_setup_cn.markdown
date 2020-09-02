@@ -1,37 +1,47 @@
 # MMKV for Python (on POSIX)
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **Python (POSIX)**.
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。现已移植到 Android / macOS / Win32 / Python (on POSIX) 平台，一并开源。
 
-## Getting Started
+## 安装指南
 
-### Prerequisites
+### 基本要求
 
-* Python 2.7 and above.
-* CMake 3.8.0 and above.
-* C++ compiler that supports C++ 17 standard.
-* **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo), **Unix**(macOS, FreeBSD, OpenBSD) are supported.
+* Python 2.7 或以上版本；
+* CMake 3.8.0 或以上版本；
+* C++ 编译器需支持 C++ 17 标准；
+* MMKV 支持 Linux(Ubuntu, Arch Linux, CentOS, Gentoo)、Unix(macOS, FreeBSD, OpenBSD) 等 POSIX 平台。
 
-### Installation Via Source
-  1. Getting source code from the git repository:
+### 通过源码编译安装
+  1. 从 GitHub 拉取源码:
   
    ```bash
    git clone https://github.com/Tencent/MMKV.git
    ```
-  2. Prepare pybind11.  
-  2.1 Get pybind11 (v2.5.0) source code:
+  2. 解决 pybind11 相关依赖。  
+  2.1 拉取 pybind11 (v2.5.0) 源码:
 
    ```bash
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 On Linux, install **python-dev** for Python 2, or **python3-dev** for Pythond 3. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
-   For example, let's say we are using **Python 3 on Ubuntu**: 
+  2.2 如果是 Linux，需要安装 **python-dev** (for Python 2.x)，或 **python3-dev** (for Pythond 3.x)。如果是 macOS，则无需安装。具体参见 [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html)。  
+   例如，假设我们在 Ubuntu 上使用 **Python 3.x**: 
   
    ```bash
    sudo apt-get install python3-dev
    ```
 
-  3. Build the MMKV native library for Python:
-  
+  3. 编译并安装 MMKV for Python 原生库 (安装时可能需要 `root` 权限)。假设我们用的是 Python 3.x:
+
+   ```bash
+   cd POSIX/Python
+   python3 setup.py install
+   # or if you're not root
+   sudo python3 setup.py install
+   ```
+   这就全部 OK 了。
+
+   * 注: 如果你不想安装 MMKV 到系统，你可以只编译原生库:
+
    ```bash
    cd POSIX/Python
    mkdir build
@@ -39,33 +49,31 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cmake ..
    make -j8
    ```
-   You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
+ 	留意 `cmake` 的输出，确认用了**哪个 Python** 来编译 MMKV。日志大概是这样:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
 
-  4. Copy the generated **libmmkv.so** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so`) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, copying the `so` file to your working directory is just fine.
-
-  5. Test MMKV:  
-   Make sure we are using **the same Python** that builds MMKV in step 3:
+   如果发现不是你想用的版本 (例如你要用 Python 2.7)，你可以给 `cmake` 设置参数 `PYBIND11_PYTHON_VERSION`:
 
    ```bash
-   python3 --version
+   cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
    ```
 
-   Run the test:
+  编译完成后，你可以拷生成的 **mmkv.so** (具体名字不同操作系统不同设备不一样，例如可能叫 `mmkv.cpython-36m-x86_64-linux-gnu.so`) 到 Python 的库目录 **`PYTHONPATH`**。如果你用 Python 3，也可以直接拷到脚本目录下。
+
+  4. 测试 MMKV:  
 
    ```bash
-   cp ../demo.py ./
+   # cd 到 POSIX/Python
    python3 demo.py
-   cp ../unit_test.py ./
    python3 unit_test.py
    ```
 
-## Tutorial
-You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.  
+## 使用指南
+MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`sync`。
 
-### Configuration
+### 配置 MMKV 根目录
 
-* Setup MMKV on App startup, say in your `main()` function, add these code:
+* 在程序启动时初始化 MMKV，设定 MMKV 的根目录，例如在 `main()` 函数里：
 
   ```Python
   import mmkv
@@ -75,9 +83,8 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
   ```
 
-### CRUD Operations
-
-* MMKV has a **global instance**, that can be used directly:
+### CRUD 操作
+* MMKV 提供一个**全局的实例**，可以直接使用：
 
    ```Python
   kv = mmkv.MMKV.defaultMMKV()
@@ -109,9 +116,9 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   print('raw bytes = ', bt, ', decoded bytes = ', list(bt))
   ```
 
-  As you can see, MMKV is quite easy to use.
-    
-* **Deleting & Querying**:
+  可以看到，MMKV 在使用上还是比较简单的。
+
+* **删除 & 查询**：
 
   ```Python
   kv = mmkv.MMKV.defaultMMKV()
@@ -124,37 +131,37 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   print('keys after remove:', sorted(kv.keys()))
   ```
 
-* If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
+* 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
   ```Python
   kv = mmkv.MMKV('test_python')
   kv.set(True, 'bool')
   ```
 
-* If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
+* 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
 
   ```Python
   kv = mmkv.MMKV('test_python', mmkv.MMKVMode.MultiProcess)
   kv.set(True, 'bool')
   ```
 
-### Supported Types
-* Primitive Types:
+### 支持的数据类型
+* 支持以下基础类型：
   - `Boolean, int, float`
 
-  Note: Due to the limitation of protobuf, `int32, uint32, int64, uint64` has different encoding & decoding protocol. You should call **different getXXXInt()** method according to the value's possible range. For each range of those integer types, checkout `MMKV/POSIX/Python/unit_test.py`.
+  注意: 由于 protobuf 的具体实现限制，整数类型按 `int32, uint32, int64, uint64` 划分，有不同的序列化/反序列化实现。所以在 get 的时候，需要按照 value 的可能范围，调用不同的 **getXXXInt()** 函数。具体每个整数类型的取值范围，可以参考 `MMKV/POSIX/Python/unit_test.py`。set 的时候无需区分，MMKV 会自动选择最小的类型进行存储。
 
-* Classes:
+* 支持以下类：
   - `str, bytes`
 
-### Logs
-* By default, MMKV doesn't print any logs. You can turn on logging in initialization:
+### 日志
+* MMKV 默认不打印任何日志，你可以在初始化的时候打开日志开关：
 
   ```Python
   mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
-*  MMKV prints log to `stdout`, which is not convenient for the interpreter or diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None`, **register** it as log handler. Remember to **unregister** it before exit, otherwise your script won't exit properly.
+*  MMKV 会将日志输出到 `stdout`，对于解析器执行、现网问题跟进都不方便。你可以在程序启动时重定向 MMKV 的日志。实现 `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None` 类型的回调函数，**注册**为日志 handler. 然后记得在程序退出之前**反注册**日志 handler (或调用 `MMKV.onExit()`)，否则程序可能无法正常退出。
 
   ```Python
   def logger(log_level, file, line, function, message):
