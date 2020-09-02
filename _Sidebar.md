@@ -50,7 +50,7 @@
 * In English
   * [Python Tutorial](python_setup)
 * 中文
-  * [Python 教程](python_setup_cn) (TODO)
+  * [Python 教程](python_setup_cn)
 
 ## FAQ
 
