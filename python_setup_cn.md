@@ -58,7 +58,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
    cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
    ```
 
-  编译完成后，你可以拷生成的 **mmkv.so** (具体名字不同操作系统不同设备不一样，例如可能叫 `mmkv.cpython-36m-x86_64-linux-gnu.so`) 到 Python 的库目录 **`PYTHONPATH`**。如果你用 Python 3，也可以直接拷到脚本目录下。
+  编译完成后，将生成的 **mmkv.so** (具体名字不同操作系统不同设备不一样，例如可能叫 `mmkv.cpython-36m-x86_64-linux-gnu.so`) 拷到 Python 的库目录 **`PYTHONPATH`**。如果你用 Python 3，也可以直接拷到脚本目录下。
 
   4. 测试 MMKV:  
 
