@@ -192,3 +192,6 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
       # or just call onExit() will do the job
       # mmkv.MMKV.onExit()
   ```
+
+## 下一步
+* [MMKV 原理](design)
