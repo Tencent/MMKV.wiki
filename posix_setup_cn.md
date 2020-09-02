@@ -42,3 +42,4 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 ## 下一步
 
 * [POSIX 使用文档](posix_tutorial_cn)
+* [MMKV for Python](python_setup_cn)
