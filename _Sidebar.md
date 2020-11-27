@@ -52,6 +52,9 @@
 * 中文
   * [Python 教程](python_setup_cn)
 
+## Flutter
+* [Flutter Tutorial](flutter_setup)
+
 ## FAQ
 
 * [FAQ in English](FAQ)
