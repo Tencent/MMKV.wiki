@@ -42,7 +42,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    go run main.go
    ```
 
-   * Note: You might need to edit the file `test/go.mod` to set the actual install directory of the MMKV package:
+   * Note: You might need to edit the file `test/go.mod` to set the actual install directory of the MMKV package:  
    `replace tencent.com/mmkv => /path/to/tencent.com/mmkv`
 
 ## Tutorial
@@ -50,7 +50,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 ### Configuration
 
-* Edit your project's `go.mod` file, add MMKV's local location:
+* Edit your project's `go.mod` file, add MMKV's local location:  
   `replace tencent.com/mmkv => /path/to/tencent.com/mmkv`  
   Run `go install` to make sure that location is correct.
 
@@ -153,7 +153,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 	mmkv.InitializeMMKVWithLogLevel("/path/to/your/working/directory", mmkv.MMKVLogNone)
   ```
 
-*  MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `func(level int, file string, line int, function string, message string)`, **register** it as log handler.
+* MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `func(level int, file string, line int, function string, message string)`, **register** it as log handler.
 
   ```golang
 	func logHandler(level int, file string, line int, function string, message string) {
