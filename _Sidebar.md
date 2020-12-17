@@ -46,11 +46,12 @@
   * [POSIX 使用教程](posix_tutorial_cn)
   * [MMKV 原理](design)
 
-## Python (on POSIX)
-* In English
-  * [Python Tutorial](python_setup)
-* 中文
-  * [Python 教程](python_setup_cn)
+* Python
+ * [Python Tutorial](python_setup)
+ * [Python 教程](python_setup_cn)
+
+* Golang
+ * [Golang Tutorial](golang_setup)
 
 ## Flutter
 * [Flutter Tutorial](flutter_setup)
