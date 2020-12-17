@@ -47,11 +47,11 @@
   * [MMKV 原理](design)
 
 * Python
- * [Python Tutorial](python_setup)
- * [Python 教程](python_setup_cn)
+  * [Python Tutorial](python_setup)
+  * [Python 教程](python_setup_cn)
 
 * Golang
- * [Golang Tutorial](golang_setup)
+  * [Golang Tutorial](golang_setup)
 
 ## Flutter
 * [Flutter Tutorial](flutter_setup)
