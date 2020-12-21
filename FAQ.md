@@ -16,7 +16,13 @@
   MMKV uses **AES CFB-128** for encryption and decryption, using OpenSSL's implementation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by an append-only operation. Stream encryption algorithms like CFB are more suitable.
 
 * What're MMKV's limitations?  
-  MMKV works perfectly well in most case, the size and length of keys and values is unlimited. However, since MMKV caches everything in memory, if the total size is too big (like 100M+), App may receive memory warning. And write speed might slow down when a full write-back is needed. We do have a plan to support big files, hopefully, will come out in the next major release.
+  MMKV works perfectly well in most case, the size and length of keys and values is unlimited. However, since MMKV caches everything in memory, if the total size is too big (like 100M+), App may receive memory warning. And write speed might slow down when a full write-back is needed.
+
+* What is MMKV's usage of FD(file descripter)?  
+  MMKV is backed by a file which is mmapped into memory. MMKV also relies on a meta file to keep track of CRC32 checksum, storing encryption IR, and coordinating interprocess opetations. So each MMKV instance will use two FDs. If you really worry about it, you can `close()` an instance when you're pretty sure it's not needed anytime soon.
+
+* How do I backup MMKV's data (and restore/move to another device)?  
+  As it's been described above, MMKV is backed by one data file and one meta file. So you have to backup the MMKV data file itself, plus the `*.crc` meta file.
 
 * Does MMKV for iOS support multi-process accessing?  
   Yes, MMKV for iOS adds multi-process support in v1.1.0.
