@@ -34,6 +34,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
   至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#xlog-init-4)，同样也是开源自微信团队。
 
 * 如果你不希望 MMKV 打印日志，你可以在 MMKV 初始化时一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
+  **注意：**除非有**非常强烈的证据**表明MMKV的日志拖慢了App的速度，你不应该关掉日志。没有日志，日后万一用户有问题，将无法跟进。 
 
     ```objective-c
     [MMKV initializeMMKV:nil logLevel:MMKVLogNone];

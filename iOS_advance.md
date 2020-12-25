@@ -34,6 +34,7 @@ There're some settings on MMKV that tune things to suit your need.
   As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from WeChat team.
 
 * You can turn off MMKV's logging once and for all on MMKV initialization(which we strongly disrecommend):  
+  You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```objective-c
     [MMKV initializeMMKV:nil logLevel:MMKVLogNone];

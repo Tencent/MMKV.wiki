@@ -124,7 +124,8 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```
   As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from WeChat team.
 
-* You can turn off MMKV's logging once and for all, should you don't want to see those logs (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
+  You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```C++
     MMKV::setLogLevel(MMKVLogNone);

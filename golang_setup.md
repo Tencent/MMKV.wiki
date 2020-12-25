@@ -147,12 +147,6 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   - `string, []byte`
 
 ### Logs
-* By default, MMKV print logs to `stdout`. You can turn off logging in initialization:
-
-  ```golang
-	mmkv.InitializeMMKVWithLogLevel("/path/to/your/working/directory", mmkv.MMKVLogNone)
-  ```
-
 * MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `func(level int, file string, line int, function string, message string)`, **register** it as log handler.
 
   ```golang
@@ -180,6 +174,13 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 		// you can set log redirecting
 		mmkv.RegisterLogHandler(logHandler)
 	}
+  ```
+
+* By default, MMKV print logs to `stdout`. You can turn off logging in initialization.  
+  **Note:** You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
+
+  ```golang
+	mmkv.InitializeMMKVWithLogLevel("/path/to/your/working/directory", mmkv.MMKVLogNone)
   ```
 
 ### Native Buffer
