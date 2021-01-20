@@ -68,15 +68,15 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 * If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
 
     ```Java
-    MMKV* mmkv = MMKV.mmkvWithID("MyID");
-    mmkv.encode("bool", true);
+    MMKV kv = MMKV.mmkvWithID("MyID");
+    kv.encode("bool", true);
     ```
 
 * If **multi-process accessing** is needed，you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
     ```Java
-    MMKV* mmkv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
-    mmkv.encode("bool", true);
+    MMKV kv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
+    kv.encode("bool", true);
     ```
 
 ### Supported Types

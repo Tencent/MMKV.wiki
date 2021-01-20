@@ -66,15 +66,15 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 * 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
     ```Java
-    MMKV* mmkv = MMKV.mmkvWithID("MyID");
-    mmkv.encode("bool", true);
+    MMKV kv = MMKV.mmkvWithID("MyID");
+    kv.encode("bool", true);
     ```
 
 * 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
 
     ```Java
-    MMKV* mmkv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
-    mmkv.encode("bool", true);
+    MMKV kv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
+    kv.encode("bool", true);
     ```
 
 ### 支持的数据类型
