@@ -9,13 +9,15 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 * MMKV 需使用 NDK r16b 或以下进行编译 (通过源码引入 MMKV 的话)
 
 ### 安装引入
-* **通过 Maven**（推荐）
+* **通过 Maven**（推荐）  
+
+  从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
   1. 在 App 模块的 `build.gradle` 文件里添加:
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv-static:1.2.7'
-         // replace "1.2.7" with any available version
+         implementation 'com.tencent:mmkv-static:1.2.8'
+         // replace "1.2.8" with any available version
      }
      ```
 
@@ -24,8 +26,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
      ```gradle
      dependencies {
-         implementation 'com.tencent:mmkv:1.2.7'
-         // replace "1.2.7" with any available version
+         implementation 'com.tencent:mmkv:1.2.8'
+         // replace "1.2.8" with any available version
      }
      ```
 
