@@ -6,7 +6,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ### Prerequisites
 
 * API level 16 and above are supported.
-* NDK r16b and below (should you choose to build MMKV from source)
+* NDK r16b and above (should you choose to build MMKV from source)
 
 ### Installation
 * **Via Maven**  
@@ -31,18 +31,10 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
           // replace "1.2.9" with any available version
      }
    ```
-* **Via Prebuilt AAR Package**
-  1. Download AAR package from release page;
-  2. Import the AAR as new module. In Android Studio, select `File -> New -> New Module...` menu and choose `"Import JAR/AAR Package"`;
-  3. Add a dependency on the new module. This can be done using `File -> Project Structure...` in Android Studio, or by adding following code to application's `build.gradle`:
-  
-     ```gradle
-     dependencies {
-         implementation project(':mmkv')
-     }
-     ```
 
-* **Build from Source**
+* **Build from Source**  
+   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. If you need to support armeabi, you should build MMKV from source.  
+
   1. Getting source code from git repository:
   
      ```
@@ -50,18 +42,15 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      cd mmkv
      ```
   
-  2. Install [Android NDK r16b](https://developer.android.com/ndk/downloads/revision_history). If Gradle failed to find your SDK and/or 
-NDK, you may need to create a file named `local.properties` on the `Android/MMKV/` directory 
-with content:
-
-     ```
-     sdk.dir=path/to/sdk
-     ndk.dir=path/to/ndk
-     ```
-     note: Starting from NDK r17, `ARMv5 (armeabi)` is not supported. You can use the latest NDK if your app doesn't need to support that architecture, by deleting this line in `Android/MMKV/mmkv/build.gradle`:
+  2. Install the latest Android NDK from Android Studio's SDK Manager.  
+     Note: Starting from NDK r17, `ARMv5 (armeabi)` is no longer supported. If you need to support the **armeabi** arch, you should install **NDK r16b** instead, and uncomment these lines inside `Android/MMKV/mmkv/build.gradle`:
   
      ```gradle
-     abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+     // uncomment this line to support armeabi
+     // abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+     ...
+     // uncomment this line to support armeabi by using android-ndk-r16b
+     // ndkVersion = '16.1.4479499'
      ```
   3. Open `Android/MMKV` project in Android Studio and start building, or you can do it in terminal:
     
@@ -70,6 +59,7 @@ with content:
      ./gradlew build
      ```
   4. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
+  5. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
 
