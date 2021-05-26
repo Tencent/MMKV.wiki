@@ -148,6 +148,12 @@ Note that you have to **wait for MMKV to finish initialization** before accessin
 
     As you can see, MMKV is quite easy to use.
     
+    **Note**: If you come across to failing to load `defaultMMKV()` **on Android** after **upgrading** Flutter from 1.20+ to 2.0+, you can try passing this encryption key `'\u{2}U'` instead.  
+
+   ```dart
+   var mmkv = MMKV.defaultMMKV(cryptKey: '\u{2}U');
+   ```
+
 * **Deleting & Querying**:
 
     ```dart
