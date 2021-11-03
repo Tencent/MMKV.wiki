@@ -106,6 +106,26 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     [MMKV enableAutoCleanUp:10];
     ```
 
+### 备份 & 恢复
+
+* MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
+
+    ```objective-c
+    auto parentPath = [[MMKV mmkvBasePath] stringByDeletingLastPathComponent];
+    auto dstPath = [parentPath stringByAppendingPathComponent:@"mmkv_backup"];
+    auto rootPath = [parentPath stringByAppendingPathComponent:@"mmkv_2"];
+
+    // backup one instance (from customize root path)
+    auto ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    // backup all instances
+    auto count = [MMKV backupAll:nil toDirectory:dstPath];
+
+    // restore one instance (to customize root path)
+    ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    // restore all instances
+    count = [MMKV restoreAll:nil fromDirectory:dstPath];
+    ```
+
 ## 下一步
 * [MMKV 原理](design)
 * [iOS 性能对比](iOS_benchmark_cn)

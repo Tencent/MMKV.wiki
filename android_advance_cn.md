@@ -7,7 +7,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 ### 日志
 * MMKV 默认将日志打印到 logcat，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`接口，添加类似下面的代码：
 
-    ```Java
+    ```java
     @Override
     public boolean wantLogRedirecting() {
         return true;
@@ -40,7 +40,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 * 如果你不希望 MMKV 打印日志，你可以关掉它（虽然我们强烈不建议你这么做）。   
   **注意：**除非有**非常强烈的证据**表明MMKV的日志拖慢了App的速度，你不应该关掉日志。没有日志，日后万一用户有问题，将无法跟进。 
 
-    ```Java
+    ```java
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
@@ -48,14 +48,14 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 ### 加密
 * MMKV 默认明文存储所有 key-value，依赖 Android 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。
 
-    ```Java
+    ```java
 	String cryptKey = "My-Encrypt-Key";
    MMKV kv = MMKV.mmkvWithID("MyID", MMKV.SINGLE_PROCESS_MODE, cryptKey);
     ```
 
 * 你可以更改密钥，也可以将一个加密 MMKV 改成明文，或者反过来。
 
-    ```Java
+    ```java
    final String mmapID = "testAES_reKey1";
 	// an unencrypted MMKV instance
    MMKV kv = MMKV.mmkvWithID(mmapID, MMKV.SINGLE_PROCESS_MODE, null);
@@ -73,7 +73,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 ### 自定义根目录
 * MMKV 默认把文件存放在`$(FilesDir)/mmkv/`目录。你可以在 App 启动时自定义根目录：
 
-    ```Java
+    ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv_2";
     String rootDir = MMKV.initialize(dir);
     Log.i("MMKV", "mmkv root: " + rootDir);
@@ -81,7 +81,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
 * MMKV 甚至支持自定义某个文件的目录：
 
-    ```Java
+    ```java
     String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
     MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
     ```
@@ -90,7 +90,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 ### 自定义 library loader
 * 一些 Android 设备（API level 19）在安装/更新 APK 时可能出错, 导致 libmmkv.so 找不到。然后就会遇到 `java.lang.UnsatisfiedLinkError` 之类的 crash。有个开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 专门解决这个问题，你可以用它来加载 MMKV：
 
-    ```Java
+    ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";
     MMKV.initialize(dir, new MMKV.LibLoader() {
         @Override
@@ -104,7 +104,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 * 当从 MMKV 取一个 `String` or `byte[]`的时候，会有一次从 **native 到 JVM** 的内存拷贝。如果这个值立即传递到另一个 native 库(JNI)，又会有一次从 **JVM 到 native** 的内存拷贝。当这个值比较大的时候，整个过程会非常浪费。Native Buffer 就是为了解决这个问题。  
 Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `NativeBuffer` 类型，可以透明传递到另一个 native 库进行访问处理。整个过程避免了先拷内存到 JVM 又从 JVM 拷回来导致的浪费。示例代码:
 
-    ```Java
+    ```java
     int sizeNeeded = kv.getValueActualSize("bytes");
     NativeBuffer nativeBuffer = MMKV.createNativeBuffer(sizeNeeded);
     if (nativeBuffer != null) {
@@ -122,7 +122,7 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
 ### 数据恢复
 * 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`接口，添加以下代码：
 
-    ```Java
+    ```java
     @Override
     public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
         return MMKVRecoverStrategic.OnErrorRecover;
@@ -132,6 +132,23 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
     public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
         return MMKVRecoverStrategic.OnErrorRecover;
     }
+    ```
+
+### 备份 & 恢复
+
+* MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
+
+    ```java
+    String backupRootDir = getFilesDir().getAbsolutePath() + "/mmkv_backup_3";
+    // backup one instance
+    boolean ret = MMKV.backupOneToDirectory(mmapID, backupRootDir, null);
+    // backup all instances
+    long count = MMKV.backupAllToDirectory(backupRootDir);
+
+    // restore one instance
+    ret = MMKV.restoreOneMMKVFromDirectory(mmapID, backupRootDir, otherDir);
+    // restore all instances
+    count = MMKV.restoreAllFromDirectory(backupRootDir);
     ```
 
 ## 下一步

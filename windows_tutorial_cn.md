@@ -7,7 +7,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 ### 配置 MMKV 根目录
 * 在 App 启动时初始化 MMKV，设定 MMKV 的根目录，例如在 `main()` 函数里：
 
-  ```C++
+  ```c++
   #include <MMKV/MMKV.h>
 
   int main() {
@@ -20,7 +20,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
 
-   ```C++
+   ```c++
   auto mmkv = MMKV::defaultMMKV();
 
   mmkv->set(true, "bool");
@@ -55,7 +55,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 * **删除 & 查询**：
 
-  ```C++
+  ```c++
   auto kv = MMKV::defaultMMKV();
        
   mmkv->removeValueForKey("bool");
@@ -73,14 +73,14 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 * 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
-  ```C++
+  ```c++
   auto mmkv = MMKV::mmkvWithID("MyID");
   mmkv->set(true, "bool");
   ```
 
 * 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
 
-  ```C++
+  ```c++
   auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
   mmkv->set(true, "bool");
   ```
@@ -95,7 +95,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 ### 日志
 * MMKV 默认将日志打印到 stdout，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`mmkv::LogHandler()`类型的回调函数，添加类似下面的代码：
 
-    ```C++
+    ```c++
     void MyLogHandler(MMKVLogLevel level, const char *file, int line, const char *function, const string &message) {
         auto desc = [level] {
             switch (level) {
@@ -125,8 +125,26 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * 如果你不希望 MMKV 打印日志，你可以一劳永逸地关掉它（虽然我们强烈不建议你这么做）。  
   **注意：**除非有**非常强烈的证据**表明MMKV的日志拖慢了App的速度，你不应该关掉日志。没有日志，日后万一用户有问题，将无法跟进。 
 
-    ```C++
+    ```c++
     MMKV::setLogLevel(MMKVLogNone);
+    ```
+
+### 备份 & 恢复
+
+* MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
+
+    ```c++
+    std::string rootDir = "/tmp/mmkv_backup";
+    auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
+    // backup one instance
+    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
+    // backup all instances
+    auto count = MMKV::backupAllToDirectory(rootDir);
+
+    // restore one instance
+    ret = MMKV::restoreOneFromDirectory(mmapID, rootDir);
+    // restore all instances
+    count = MMKV::restoreAllFromDirectory(rootDir);
     ```
 
 ## 下一步

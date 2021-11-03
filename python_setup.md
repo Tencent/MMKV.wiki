@@ -74,7 +74,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * Setup MMKV on App startup, say in your `main()` function, add these code:
 
-  ```Python
+  ```python
   import mmkv
 
   if __name__ == '__main__':
@@ -86,7 +86,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * MMKV has a **global instance**, that can be used directly:
 
-   ```Python
+   ```python
   kv = mmkv.MMKV.defaultMMKV()
 
   kv.set(True, 'bool')
@@ -120,7 +120,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     
 * **Deleting & Querying**:
 
-  ```Python
+  ```python
   kv = mmkv.MMKV.defaultMMKV()
   print('keys before remove:', sorted(kv.keys()))
 
@@ -133,14 +133,14 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
 
-  ```Python
+  ```python
   kv = mmkv.MMKV('test_python')
   kv.set(True, 'bool')
   ```
 
 * If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
-  ```Python
+  ```python
   kv = mmkv.MMKV('test_python', mmkv.MMKVMode.MultiProcess)
   kv.set(True, 'bool')
   ```
@@ -157,13 +157,13 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 ### Logs
 * By default, MMKV doesn't print any logs. You can turn on logging in initialization:
 
-  ```Python
+  ```python
   mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
 *  MMKV prints log to `stdout`, which is not convenient for the interpreter or diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None`, **register** it as log handler. Remember to **unregister** it before exit, otherwise your script won't exit properly.
 
-  ```Python
+  ```python
   def logger(log_level, file, line, function, message):
       level = {
           mmkv.MMKVLogLevel.NoLog : 'N',
@@ -191,4 +191,21 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
       # or just call onExit() will do the job
       # mmkv.MMKV.onExit()
+  ```
+
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+  ```python
+    root_dir = "/tmp/mmkv_backup"
+    // backup one instance
+    ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
+    // backup all instances
+    count = mmkv.MMKV.backupAllToDirectory(root_dir)
+
+    // restore one instance
+    ret = mmkv.MMKV.restoreOneFromDirectory(mmap_id, root_dir)
+    // restore all instances
+    count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```

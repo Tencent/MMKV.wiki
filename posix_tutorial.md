@@ -8,7 +8,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * Setup MMKV on App startup, say in your `main()`, add these code:
 
-  ```C++
+  ```c++
   #include "MMKV.h"
 
   int main() {
@@ -22,7 +22,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * MMKV has a **global instance**, that can be used directly:
 
-   ```C++
+   ```c++
   auto mmkv = MMKV::defaultMMKV();
 
   mmkv->set(true, "bool");
@@ -57,7 +57,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     
 * **Deleting & Querying**:
 
-  ```C++
+  ```c++
   auto kv = MMKV::defaultMMKV();
        
   mmkv->removeValueForKey("bool");
@@ -75,14 +75,14 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
 
-  ```C++
+  ```c++
   auto mmkv = MMKV::mmkvWithID("MyID");
   mmkv->set(true, "bool");
   ```
 
 * If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
-  ```C++
+  ```c++
   auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
   mmkv->set(true, "bool");
   ```
@@ -97,7 +97,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 ### Logs
 * By default, MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement callback function with type `mmkv::LogHandler()`, add some code like these:
 
-    ```C++
+    ```c++
     void MyLogHandler(MMKVLogLevel level, const char *file, int line, const char *function, const string &message) {
         auto desc = [level] {
             switch (level) {
@@ -128,6 +128,24 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
     ```C++
     MMKV::setLogLevel(MMKVLogNone);
+    ```
+
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+    ```c++
+    std::string rootDir = "/tmp/mmkv_backup";
+    auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
+    // backup one instance
+    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
+    // backup all instances
+    auto count = MMKV::backupAllToDirectory(rootDir);
+
+    // restore one instance
+    ret = MMKV::restoreOneFromDirectory(mmapID, rootDir);
+    // restore all instances
+    count = MMKV::restoreAllFromDirectory(rootDir);
     ```
 
 ## Next

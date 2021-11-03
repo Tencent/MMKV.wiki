@@ -12,7 +12,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * **Via Source**
   1. Getting source code from git repository:
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
   
@@ -32,7 +32,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * **Build library from Source**
   1. Getting source code from git repository:
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
   

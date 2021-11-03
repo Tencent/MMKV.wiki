@@ -14,7 +14,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
   1. Add the following lines to `build.gradle` on your app module:
 
-     ```gradle
+     ```groovy
      dependencies {
          implementation 'com.tencent:mmkv-static:1.2.11'
          // replace "1.2.11" with any available version
@@ -25,7 +25,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
   2. By default, MMKV links libc++ with static library. The libc++ will consume about 2 MB size unpacked if shared linked. If you really care about bundle size and your project already include `libc++_shared.so` by other JNI libs. You can use MMKV with **shared linking of libc++**, by adding this line to your gradle:
   
-     ```gradle
+     ```groovy
      dependencies {
           implementation 'com.tencent:mmkv:1.2.11'
           // replace "1.2.11" with any available version
@@ -37,7 +37,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
   1. Getting source code from git repository:
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      cd mmkv
      ```
@@ -45,7 +45,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   2. Install the latest Android NDK from Android Studio's SDK Manager.  
      Note: Starting from NDK r17, `ARMv5 (armeabi)` is no longer supported. If you need to support the **armeabi** arch, you should install **NDK r16b** instead, and uncomment these lines inside `Android/MMKV/mmkv/build.gradle`:
   
-     ```gradle
+     ```groovy
      // uncomment this line to support armeabi
      // abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
      ...
@@ -54,7 +54,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
   3. Open `Android/MMKV` project in Android Studio and start building, or you can do it in terminal:
     
-     ```
+     ```bash
      cd Android/MMKV
      ./gradlew build
      ```

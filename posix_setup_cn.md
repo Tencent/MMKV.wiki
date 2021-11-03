@@ -12,7 +12,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 ### 通过 CMake 安装引入
   1. 获取 MMKV 源码:
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
   2. 打开你项目的 `CMakeLists.txt`, 添加这几行:

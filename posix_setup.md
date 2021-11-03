@@ -12,7 +12,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ### Installation Via CMake
   1. Getting source code from git repository:
   
-   ```
+   ```bash
    git clone https://github.com/Tencent/MMKV.git
    ```
   2. Edit your `CMakeLists.txt`, add those lines:

@@ -85,7 +85,7 @@ fix_mmkv_plugin_name(flutter_application_path)
 If you previously use `com.tencent.mmkv` in your Android App, you should move to `com.tencent.mmkv-static`.
 And if your App depends on any 3rd SDK that embeds `com.tencent.mmkv`, you can add this lines to your `build.gradle` to avoid conflict:
 
-```gradle
+```groovy
     dependencies {
         ...
 
@@ -243,6 +243,23 @@ Due to the current limitation of Flutter runtime, we can't redirect log on the F
     ```
   **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should  follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
 
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+    ```dart
+    final rootDir = ...;
+    final backupRootDir = rootDir + "/mmkv_backup";
+    // backup one instance
+    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
+    // backup all instances
+    var count = MMKV.backupAllToDirectory(backupRootDir);
+
+    // restore one instance
+    ret = MMKV.restoreOneMMKVFromDirectory(mmapID, backupRootDir);
+    // restore all instances
+    count = MMKV.restoreAllFromDirectory(backupRootDir);
+    ```
 
 ## License
 MMKV is published under the BSD 3-Clause license. For details check out the [LICENSE.TXT](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT).

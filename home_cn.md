@@ -20,7 +20,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 ### 安装引入
 推荐使用 Maven：
 
-```gradle
+```groovy
 dependencies {
     implementation 'com.tencent:mmkv-static:1.2.11'
     // replace "1.2.11" with any available version
@@ -33,7 +33,7 @@ dependencies {
 MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`apply`。
 在 App 启动时初始化 MMKV，设定 MMKV 的根目录（files/mmkv/），例如在 `Application` 里：
 
-```
+```java
 public void onCreate() {
     super.onCreate();
 
@@ -45,7 +45,7 @@ public void onCreate() {
 
 MMKV 提供一个全局的实例，可以直接使用：
 
-```Java
+```java
 import com.tencent.mmkv.MMKV;
 //……
 
@@ -122,7 +122,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [iOS/macOS Tutorial](i
 
   1. 获取 MMKV 源码：
   
-     ```
+     ```bash
      git https://github.com/Tencent/MMKV.git
      ```
   
@@ -145,7 +145,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 在 App 启动时初始化 MMKV，设定 MMKV 的根目录，例如在 main() 里：
 
 
-```C++
+```c++
 #include <MMKV/MMKV.h>
 
 int main() {
@@ -157,7 +157,7 @@ int main() {
 
 MMKV 提供一个全局的实例，可以直接使用：
 
-```C++
+```c++
 auto mmkv = MMKV::defaultMMKV();
 
 mmkv->set(true, "bool");
@@ -180,7 +180,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [Win32 Tutorial](windo
 
   1. 获取 MMKV 源码：
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
   
@@ -200,7 +200,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 在 App 启动时初始化 MMKV，设定 MMKV 的根目录，例如在 main() 里：
 
 
-```C++
+```c++
 #include "MMKV.h"
 
 int main() {
@@ -212,7 +212,7 @@ int main() {
 
 MMKV 提供一个全局的实例，可以直接使用：
 
-```C++
+```c++
 auto mmkv = MMKV::defaultMMKV();
 
 mmkv->set(true, "bool");

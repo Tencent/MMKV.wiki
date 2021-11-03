@@ -106,5 +106,25 @@ There're some settings on MMKV that tune things to suit your need.
     [MMKV enableAutoCleanUp:10];
     ```
 
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+    ```objective-c
+    auto parentPath = [[MMKV mmkvBasePath] stringByDeletingLastPathComponent];
+    auto dstPath = [parentPath stringByAppendingPathComponent:@"mmkv_backup"];
+    auto rootPath = [parentPath stringByAppendingPathComponent:@"mmkv_2"];
+
+    // backup one instance (from customize root path)
+    auto ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    // backup all instances
+    auto count = [MMKV backupAll:nil toDirectory:dstPath];
+
+    // restore one instance (to customize root path)
+    ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    // restore all instances
+    count = [MMKV restoreAll:nil fromDirectory:dstPath];
+    ```
+
 ## What's Next
 * [iOS Performence](iOS_benchmark)

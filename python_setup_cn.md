@@ -75,7 +75,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 * 在程序启动时初始化 MMKV，设定 MMKV 的根目录，例如在 `main()` 函数里：
 
-  ```Python
+  ```python
   import mmkv
 
   if __name__ == '__main__':
@@ -86,7 +86,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
 
-   ```Python
+   ```python
   kv = mmkv.MMKV.defaultMMKV()
 
   kv.set(True, 'bool')
@@ -120,7 +120,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 * **删除 & 查询**：
 
-  ```Python
+  ```python
   kv = mmkv.MMKV.defaultMMKV()
   print('keys before remove:', sorted(kv.keys()))
 
@@ -133,14 +133,14 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 * 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
-  ```Python
+  ```python
   kv = mmkv.MMKV('test_python')
   kv.set(True, 'bool')
   ```
 
 * 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
 
-  ```Python
+  ```python
   kv = mmkv.MMKV('test_python', mmkv.MMKVMode.MultiProcess)
   kv.set(True, 'bool')
   ```
@@ -157,13 +157,13 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 ### 日志
 * MMKV 默认不打印任何日志，你可以在初始化的时候打开日志开关：
 
-  ```Python
+  ```python
   mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
 *  MMKV 会将日志输出到 `stdout`，对于解析器执行、现网问题跟进都不方便。你可以在程序启动时重定向 MMKV 的日志。实现 `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None` 类型的回调函数，**注册**为日志 handler. 然后记得在程序退出之前**反注册**日志 handler (或调用 `MMKV.onExit()`)，否则程序可能无法正常退出。
 
-  ```Python
+  ```python
   def logger(log_level, file, line, function, message):
       level = {
           mmkv.MMKVLogLevel.NoLog : 'N',
@@ -191,6 +191,23 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
       # or just call onExit() will do the job
       # mmkv.MMKV.onExit()
+  ```
+
+### 备份 & 恢复
+
+* MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
+
+  ```python
+    root_dir = "/tmp/mmkv_backup"
+    // backup one instance
+    ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
+    // backup all instances
+    count = mmkv.MMKV.backupAllToDirectory(root_dir)
+
+    // restore one instance
+    ret = mmkv.MMKV.restoreOneFromDirectory(mmap_id, root_dir)
+    // restore all instances
+    count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```
 
 ## 下一步

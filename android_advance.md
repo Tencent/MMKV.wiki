@@ -8,7 +8,7 @@ There're some settings on MMKV that tune things to suit your need.
 
 * By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, add some code like these:
 
-    ```Java
+    ```java
     @Override
     public boolean wantLogRedirecting() {
         return true;
@@ -41,21 +41,21 @@ There're some settings on MMKV that tune things to suit your need.
 * You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
-    ```Java
+    ```java
     MMKV.setLogLevel(MMKVLogLevel.LevelNone);
     ```
 
 ### Encryption
 * By default MMKV stores all key-values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
 
-    ```Java
+    ```java
 	String cryptKey = "My-Encrypt-Key";
    MMKV kv = MMKV.mmkvWithID("MyID", MMKV.SINGLE_PROCESS_MODE, cryptKey);
     ```
 
 * You can change the encryption key later as you like. You can also change an existing MMKV instance from encrypted to unencrypted, or vice versa.
 
-    ```Java
+    ```java
    final String mmapID = "testAES_reKey1";
 	// an unencrypted MMKV instance
    MMKV kv = MMKV.mmkvWithID(mmapID, MMKV.SINGLE_PROCESS_MODE, null);
@@ -73,7 +73,7 @@ There're some settings on MMKV that tune things to suit your need.
 ### Customize location
 * By default, MMKV stores file inside `$(FilesDir)/mmkv/`. You can customize MMKV's **root directory** on App startup:
 
-    ```Java
+    ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv_2";
     String rootDir = MMKV.initialize(dir);
     Log.i("MMKV", "mmkv root: " + rootDir);
@@ -81,7 +81,7 @@ There're some settings on MMKV that tune things to suit your need.
 
 * You can even customize any MMKV instance's location:
 
-    ```Java
+    ```java
     String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
     MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
     ```
@@ -90,7 +90,7 @@ There're some settings on MMKV that tune things to suit your need.
 ### Customize library loader
 * Some Android devices with API level 19 might have problem when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's a opensource project [ReLinker](https://github.com/KeepSafe/ReLinker) that fix this problem. You can use it to load MMKV:
 
-    ```Java
+    ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";
     MMKV.initialize(dir, new MMKV.LibLoader() {
         @Override
@@ -104,7 +104,7 @@ There're some settings on MMKV that tune things to suit your need.
 * Typically, when a `String` or `byte[]` value is getting from MMKV, there's a memory-copying from **native to JVM**. And if that value is passed to another native library(JNI) immediately, another memory-copying from **JVM to native** happens. The whole process wastes too much if that value's size is large. Here comes the Native Buffer to the rescue.  
 Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in Java, which can be passed to another native library transparently. This process saves memory-copying to & from JVM. Example code:
 
-    ```Java
+    ```java
     int sizeNeeded = kv.getValueActualSize("bytes");
     NativeBuffer nativeBuffer = MMKV.createNativeBuffer(sizeNeeded);
     if (nativeBuffer != null) {
@@ -123,7 +123,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
 
 * By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement interface `MMKVHandler`, add some code like these:
 
-    ```Java
+    ```java
     @Override
     public MMKVRecoverStrategic onMMKVCRCCheckFail(String mmapID) {
         return MMKVRecoverStrategic.OnErrorRecover;
@@ -133,6 +133,23 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
     public MMKVRecoverStrategic onMMKVFileLengthError(String mmapID) {
         return MMKVRecoverStrategic.OnErrorRecover;
     }
+    ```
+
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+    ```java
+    String backupRootDir = getFilesDir().getAbsolutePath() + "/mmkv_backup_3";
+    // backup one instance
+    boolean ret = MMKV.backupOneToDirectory(mmapID, backupRootDir, null);
+    // backup all instances
+    long count = MMKV.backupAllToDirectory(backupRootDir);
+
+    // restore one instance
+    ret = MMKV.restoreOneMMKVFromDirectory(mmapID, backupRootDir, otherDir);
+    // restore all instances
+    count = MMKV.restoreAllFromDirectory(backupRootDir);
     ```
 
 ## What's Next

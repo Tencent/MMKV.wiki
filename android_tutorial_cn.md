@@ -7,7 +7,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 ### 配置 MMKV 根目录
 * 在 App 启动时初始化 MMKV，设定 MMKV 的根目录（files/mmkv/），例如在 `Application` 里：
 
-    ```Java
+    ```java
     public void onCreate() {
         super.onCreate();
 
@@ -19,7 +19,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 ### CRUD 操作
 * MMKV 提供一个**全局的实例**，可以直接使用：
 
-    ```Java
+    ```java
     import com.tencent.mmkv.MMKV;
     ...
     MMKV kv = MMKV.defaultMMKV();
@@ -51,7 +51,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 
 * **删除 & 查询**：
 
-    ```Java
+    ```java
     MMKV kv = MMKV.defaultMMKV();
 
     kv.removeValueForKey("bool");
@@ -65,14 +65,14 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 
 * 如果不同业务需要**区别存储**，也可以单独创建自己的实例：
 
-    ```Java
+    ```java
     MMKV kv = MMKV.mmkvWithID("MyID");
     kv.encode("bool", true);
     ```
 
 * 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
 
-    ```Java
+    ```java
     MMKV kv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
     kv.encode("bool", true);
     ```
@@ -89,7 +89,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
 * MMKV 提供了 `importFromSharedPreferences()` 函数，可以比较方便地迁移数据过来。
 * MMKV 还额外实现了一遍 `SharedPreferences`、`SharedPreferences.Editor` 这两个 interface，在迁移的时候只需两三行代码即可，其他 CRUD 操作代码都不用改。
 
-    ```Java
+    ```java
     private void testImportSharedPreferences() {
         //SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
         MMKV preferences = MMKV.mmkvWithID("myData");

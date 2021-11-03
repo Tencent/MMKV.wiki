@@ -232,3 +232,20 @@ Native Buffer is a memory buffer created in native, wrapped as `MMBuffer` in gol
 		mmkv.RegisterErrorHandler(errorHandler)
 	}
   ```
+
+### Backup & Restore
+
+* You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
+
+  ```golang
+	rootDir := "/tmp/mmkv_backup"
+	// backup one instance
+	ret := mmkv.BackupOneToDirectory(mmapID, rootDir)
+	// backup all instances
+	count := mmkv.BackupAllToDirectory(rootDir)
+	
+	// restore one instance
+	ret = mmkv.RestoreOneFromDirectory(mmapID, rootDir)
+	// restore all instances
+	count = mmkv.RestoreAllFromDirectory(rootDir)
+  ```

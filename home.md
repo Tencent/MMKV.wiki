@@ -25,7 +25,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ### Installation Via Maven
 Add the following lines to `build.gradle` on your app module:
 
-```gradle
+```groovy
 dependencies {
     implementation 'com.tencent:mmkv-static:1.2.11'
     // replace "1.2.11" with any available version
@@ -39,7 +39,7 @@ For other installation options, see [Android Setup](android_setup).
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.  
 Setup MMKV on App startup, say your `Application` class, add these code:
 
-```Java
+```java
 public void onCreate() {
     super.onCreate();
 
@@ -51,7 +51,7 @@ public void onCreate() {
 
 MMKV has a global instance, you can use it directly:
 
-```Java
+```java
 import com.tencent.mmkv.MMKV;
     
 MMKV kv = MMKV.defaultMMKV();
@@ -152,7 +152,7 @@ For more benchmark data, please refer to [our benchmark](iOS_benchmark).
 ### Installation Via Source
 1. Getting source code from git repository:
   
-   ```
+   ```bash
    git clone https://github.com/Tencent/MMKV.git
    ```
   
@@ -175,7 +175,7 @@ For other installation options, see [Win32 Setup](https://github.com/Tencent/MMK
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `save` calls needed.  
 Setup MMKV on App startup, say in your `main()`, add these lines:
 
-```C++
+```c++
 #include <MMKV/MMKV.h>
 
 int main() {
@@ -187,7 +187,7 @@ int main() {
 
 MMKV has a global instance, that can be used directly:
 
-```C++
+```c++
 auto mmkv = MMKV::defaultMMKV();
 
 mmkv->set(true, "bool");
@@ -223,7 +223,7 @@ MMKV also supports **Multi-Process Access**. Full tutorials can be found here [W
 ### Installation Via CMake
 1. Getting source code from git repository:
   
-   ```
+   ```bash
    git clone https://github.com/Tencent/MMKV.git
    ```
 2. Edit your `CMakeLists.txt`, add those lines:
@@ -241,7 +241,7 @@ For other installation options, see [POSIX Setup](posix_setup).
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `save` calls needed.  
 Setup MMKV on App startup, say in your `main()`, add these lines:
 
-```C++
+```c++
 #include "MMKV.h"
 
 int main() {
@@ -253,7 +253,7 @@ int main() {
 
 MMKV has a global instance, that can be used directly:
 
-```C++
+```c++
 auto mmkv = MMKV::defaultMMKV();
 
 mmkv->set(true, "bool");

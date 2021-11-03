@@ -8,7 +8,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 * Setup MMKV on App startup, say your `Application` class, add these code:
 
-    ```Java
+    ```java
     public void onCreate() {
         super.onCreate();
 
@@ -21,7 +21,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 * MMKV has a **global instance**, you can use it directly:
 
-    ```Java
+    ```java
     import com.tencent.mmkv.MMKV;
     ...
     MMKV kv = MMKV.defaultMMKV();
@@ -53,7 +53,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
     
 * **Deleting & Querying**:
 
-    ```Java
+    ```java
     MMKV kv = MMKV.defaultMMKV();
 
     kv.removeValueForKey("bool");
@@ -67,14 +67,14 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 * If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
 
-    ```Java
+    ```java
     MMKV kv = MMKV.mmkvWithID("MyID");
     kv.encode("bool", true);
     ```
 
 * If **multi-process accessing** is needed，you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
-    ```Java
+    ```java
     MMKV kv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
     kv.encode("bool", true);
     ```
@@ -91,7 +91,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 * MMKV provides `importFromSharedPreferences()`，you can migrate from SharedPreferences with one line of code;
 * MMKV implements `SharedPreferences` & `SharedPreferences.Editor`. You can just change initialization & declaration to MMKV，and leave those CRUD codes untouch.
 
-    ```Java
+    ```java
     private void testImportSharedPreferences() {
         //SharedPreferences preferences = getSharedPreferences("myData", MODE_PRIVATE);
         MMKV preferences = MMKV.mmkvWithID("myData");

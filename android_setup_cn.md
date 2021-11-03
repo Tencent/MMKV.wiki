@@ -14,7 +14,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
   1. 在 App 模块的 `build.gradle` 文件里添加:
 
-     ```gradle
+     ```groovy
      dependencies {
          implementation 'com.tencent:mmkv-static:1.2.11'
          // replace "1.2.11" with any available version
@@ -24,7 +24,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      Gradle 在编译工程的时候会自动从 maven 仓库下载 AAR 包。
    2. MMKV 默认以静态库形式链接 libc++。这个库如果动态链接，会额外占用 2MB 空间（解压后）。如果你已经有其他库引入了 `libc++_shared.so`，并且你确保他们的库没有版本兼容问题，你可以使用**动态链接 libc++** 的 MMKV，以进一步减少安装包大小：
 
-     ```gradle
+     ```groovy
      dependencies {
          implementation 'com.tencent:mmkv:1.2.11'
          // replace "1.2.11" with any available version
@@ -35,7 +35,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   从 v1.2.9 起，MMKV 不再官方支持 **armeabi** 架构。如果你需要支持 armeabi，你可以源码编译。
   1. 获取 MMKV 源码:
   
-     ```
+     ```bash
      git clone https://github.com/Tencent/MMKV.git
      cd mmkv
      ```
@@ -43,7 +43,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   2. 通过 Android Studio 的 SDK Manager 安装最新的 NDK。  
      注意：从 NDK r17 开始, Android 官方不再支持 `ARMv5 (armeabi)` 架构。如果你的 App 还需要支持 **armeabi**，那么你需要安装 **NDK r16b** 来编译 MMKV。并且需要从文件 `Android/MMKV/mmkv/build.gradle` 里反注释这两行:
   
-     ```gradle
+     ```groovy
      // uncomment this line to support armeabi
      // abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
      ...
@@ -52,7 +52,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      ```
   3. 用 Android Studio 打开项目目录 `Android/MMKV` 即可编译 MMKV，你也可以从命令行编译：
     
-     ```
+     ```bash
      cd Android/MMKV
      ./gradlew build
      ```
