@@ -30,7 +30,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
           implementation 'com.tencent:mmkv-shared:1.2.11'
           // replace "1.2.11" with any available version
      }
-   ```
+     ```
 
 * **Build from Source**  
    Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. If you need to support armeabi, you should build MMKV from source.  
