@@ -124,14 +124,14 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 	kv.SetBool(true, "bool")
   ```
 
-* If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
   ```golang
 	kv := mmkv.MMKVWithIDAndMode(mmapID, mmkv.MMKV_SINGLE_PROCESS)
 	kv.SetBool(true, "bool")
   ```
 
-* If **encryption** is needed，you can set encryption key on MMKV initialization:
+* If **encryption** is needed, you can set the encryption key on MMKV initialization:
 
   ```golang
 	kv := mmkv.MMKVWithIDAndModeAndCryptKey(mmapID, mmkv.MMKV_SINGLE_PROCESS, "my_key")
@@ -147,7 +147,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   - `string, []byte`
 
 ### Logs
-* MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `func(level int, file string, line int, function string, message string)`, **register** it as log handler.
+* MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement a callback function with signature `func(level int, file string, line int, function string, message string)`, **register** it as log handler.
 
   ```golang
 	func logHandler(level int, file string, line int, function string, message string) {
@@ -208,7 +208,7 @@ Native Buffer is a memory buffer created in native, wrapped as `MMBuffer` in gol
 
 ### Recover from data corruption
 
-* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement a callback with type `func(mmapID string, error int) int`, add some code like these:
+* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key values from recovery. Implement a callback with type `func(mmapID string, error int) int`, add some code like these:
 
   ```golang
 	func errorHandler(mmapID string, error int) int {
