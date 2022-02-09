@@ -2,11 +2,11 @@
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
 
 ## Tutorial
-You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.  
+You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls are needed.  
 
 ### Configuration
 
-* Setup MMKV on App startup, say in your `main()`, add these code:
+* Setup MMKV on App startup, say in your `main()`, add these codes:
 
   ```c++
   #include <MMKV/MMKV.h>
@@ -80,7 +80,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   mmkv->set(true, "bool");
   ```
 
-* If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
   ```c++
   auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
@@ -95,7 +95,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   - `std::string, std::vector<std::string>, mmkv::MMBuffer`
 
 ### Logs
-* By default, MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement callback function with type `mmkv::LogHandler()`, add some code like these:
+* By default, MMKV prints log to `stdout`, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement callback function with type `mmkv::LogHandler()`, add some code like these:
 
     ```c++
     void MyLogHandler(MMKVLogLevel level, const char *file, int line, const char *function, const string &message) {
@@ -122,7 +122,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
         //...
     }
     ```
-  As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from WeChat team.
+  As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from the WeChat team.
 
 * You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
