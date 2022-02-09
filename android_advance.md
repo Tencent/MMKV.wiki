@@ -6,7 +6,7 @@ There're some settings on MMKV that tune things to suit your need.
 
 ### Log
 
-* By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, add some code like these:
+* By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, add some code like these:
 
     ```java
     @Override
@@ -36,7 +36,7 @@ There're some settings on MMKV that tune things to suit your need.
         }
     }
     ```
-  As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from WeChat team.
+  As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from the WeChat team.
 
 * You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
@@ -46,7 +46,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+* By default MMKV stores all key values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
 
     ```java
 	String cryptKey = "My-Encrypt-Key";
@@ -85,10 +85,10 @@ There're some settings on MMKV that tune things to suit your need.
     String relativePath = getFilesDir().getAbsolutePath() + "/mmkv_3";
     MMKV kv = MMKV.mmkvWithID("testCustomDir", relativePath);
     ```
-  **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should  follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
+  **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
 
 ### Customize library loader
-* Some Android devices with API level 19 might have problem when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's a opensource project [ReLinker](https://github.com/KeepSafe/ReLinker) that fix this problem. You can use it to load MMKV:
+* Some Android devices with API level 19 might have problems when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's an open-source project [ReLinker](https://github.com/KeepSafe/ReLinker) that fixes this problem. You can use it to load MMKV:
 
     ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";
@@ -101,7 +101,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Native Buffer
-* Typically, when a `String` or `byte[]` value is getting from MMKV, there's a memory-copying from **native to JVM**. And if that value is passed to another native library(JNI) immediately, another memory-copying from **JVM to native** happens. The whole process wastes too much if that value's size is large. Here comes the Native Buffer to the rescue.  
+* Typically, when a `String` or `byte[]` value is getting from MMKV, there's a memory copying from **native to JVM**. And if that value is passed to another native library(JNI) immediately, another memory-copying from **JVM to native** happens. The whole process wastes too much if that value's size is large. Here comes the Native Buffer to the rescue.  
 Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in Java, which can be passed to another native library transparently. This process saves memory-copying to & from JVM. Example code:
 
     ```java
@@ -121,7 +121,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
 
 ### Recover from data corruption
 
-* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement interface `MMKVHandler`, add some code like these:
+* By default, MMKV discards all data when there's a CRC check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key values from recovery. Implement interface `MMKVHandler`, add some code like these:
 
     ```java
     @Override
