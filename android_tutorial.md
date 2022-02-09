@@ -72,7 +72,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
     kv.encode("bool", true);
     ```
 
-* If **multi-process accessing** is needed，you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
     ```java
     MMKV kv = MMKV.mmkvWithID("InterProcessKV", MMKV.MULTI_PROCESS_MODE);
@@ -88,8 +88,8 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
   - Any class that implements `Parcelable`
 
 ### Migrating from SharedPreferences
-* MMKV provides `importFromSharedPreferences()`，you can migrate from SharedPreferences with one line of code;
-* MMKV implements `SharedPreferences` & `SharedPreferences.Editor`. You can just change initialization & declaration to MMKV，and leave those CRUD codes untouch.
+* MMKV provides `importFromSharedPreferences()`, you can migrate from SharedPreferences with one line of code;
+* MMKV implements `SharedPreferences` & `SharedPreferences.Editor`. You can just change initialization & declaration to MMKV, and leave those CRUD codes untouched.
 
     ```java
     private void testImportSharedPreferences() {
