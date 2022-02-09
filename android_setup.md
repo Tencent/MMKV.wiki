@@ -21,9 +21,9 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      }
      ```
 
-     This will cause Gradle to download AAR package while building your application. 
+     This will cause Gradle to download the AAR package while building your application. 
 
-  2. By default, MMKV links libc++ with static library. The libc++ will consume about 2 MB size unpacked if shared linked. If you really care about bundle size and your project already include `libc++_shared.so` by other JNI libs. You can use MMKV with **shared linking of libc++**, by adding this line to your gradle:
+  2. By default, MMKV links libc++ with static library. The libc++ will consume about 2 MB size unpacked if shared linked. If you really care about bundle size and your project already includes `libc++_shared.so` by other JNI libs. You can use MMKV with **shared linking of libc++**, by adding this line to your Gradle:
   
      ```groovy
      dependencies {
@@ -33,9 +33,9 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
 
 * **Build from Source**  
-   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. If you need to support armeabi, you should build MMKV from source.  
+   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. If you need to support armeabi, you should build MMKV from the source.  
 
-  1. Getting source code from git repository:
+  1. Getting source code from the git repository:
   
      ```bash
      git clone https://github.com/Tencent/MMKV.git
@@ -52,7 +52,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      // uncomment this line to support armeabi by using android-ndk-r16b
      // ndkVersion = '16.1.4479499'
      ```
-  3. Open `Android/MMKV` project in Android Studio and start building, or you can do it in terminal:
+  3. Open `Android/MMKV` project in Android Studio and start building, or you can do it in the terminal:
     
      ```bash
      cd Android/MMKV
