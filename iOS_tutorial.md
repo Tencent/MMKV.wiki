@@ -1,8 +1,8 @@
 # MMKV for iOS/macOS
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
 
-## Turtorial
-You can use MMKV as you go. All changes are saved immediately, no `synchronize` calls needed. 
+## Tutorial
+You can use MMKV as you go. All changes are saved immediately, no `synchronize` calls are needed. 
 
 ### Configuration
 
@@ -17,7 +17,7 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
         return YES;
     }
     ```
-* If **multi-process accessing** is needed(between the App and extensions)，you need to set the **group directory** on MMKV initialization:
+* If **multi-process accessing** is needed(between the App and extensions), you need to set the **group directory** on MMKV initialization:
 
     ```objective-c
     NSString *myGroupID = @"group.company.mmkv";
@@ -64,7 +64,7 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     NSLog(@"dictionary:%@", dic);
 
     ```
-   As you can see，MMKV is quite simple to use.
+   As you can see, MMKV is quite simple to use.
 
 * **Deleting, Querying & Enumerating**:
 
@@ -93,7 +93,7 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
     MMKV *mmkv = [MMKV mmkvWithID:@"MyID"];
     [mmkv setBool:YES forKey:@"bool"];
     ```
-* If **multi-process accessing** is needed(between the App and extensions)，you need to set the **group directory** on MMKV initialization as written before. Then you can get one by passing `MMKVMultiProcess`:
+* If **multi-process accessing** is needed(between the App and extensions), you need to set the **group directory** on MMKV initialization as written before. Then you can get one by passing `MMKVMultiProcess`:
 
     ```objective-c
     MMKV *mmkv = [MMKV mmkvWithID:@"MyMultiID" mode:MMKVMultiProcess];
