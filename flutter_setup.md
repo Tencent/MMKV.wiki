@@ -9,14 +9,14 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ## Features
 
-* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of native platform to achieve best performance.
+* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of the native platform to achieve the best performance.
   * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
 
 * **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.
 
 * **Small**.
-  * **A handful of files**: MMKV contains process locks, encode/decode helpers and mmap logics and nothing more. It's really tidy.
-  * **About 100K in binary size**: MMKV adds about 100K per architecture on App size, and much less when zipped (apk/ipa).
+  * **A handful of files**: MMKV contains process locks, encode/decode helpers and mmap logics, and nothing more. It's really tidy.
+  * **About 100K in binary size**: MMKV adds about 100K per architecture on App size, and much less when zipped (APK/IPA).
 
 
 ## Getting Started
@@ -30,10 +30,10 @@ dependencies:
   ...
 ```
 
-If you already include MMKV native lib in your App, you need to upgrade to version newer than v1.2.11.  
+If you already include MMKV native lib in your App, you need to upgrade to a version newer than v1.2.11.  
 
 #### iOS  
-To avoid conflict of the native lib name 'libMMKV.so' on iOS, we need to **change the plugin name 'mmkv' to 'mmkvflutter'**.  
+To avoid conflict with the native lib name 'libMMKV.so' on iOS, we need to **change the plugin name 'mmkv' to 'mmkvflutter'**.  
 
 ##### For a purely flutter App:  
 * Add this function `fix_mmkv_plugin_name()` to `ios/Podfile`, invoke it **before** calling any `flutter_xxx()` functions. Run `pod install` and we are all set.  
@@ -174,7 +174,7 @@ Note that you have to **wait for MMKV to finish initialization** before accessin
     print('bool = ${mmkv.decodeBool('bool')}');
     ```
 
-* If **multi-process accessing** is needed，you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
     ```dart
     var mmkv = MMKV("test-multi-process", mode: MMKVMode.MULTI_PROCESS_MODE);
@@ -192,9 +192,9 @@ Note that you have to **wait for MMKV to finish initialization** before accessin
 ### Log
 
 * By default, MMKV prints log to logcat/console, which is not convenient for diagnosing online issues. 
-You can setup MMKV **log redirecting** on App startup on the **native** interface of MMKV. 
+You can set up MMKV **log redirecting** on App startup on the **native** interface of MMKV. 
 Checkout how to do it on [Android](https://github.com/Tencent/MMKV/wiki/android_advance#log) / [iOS](https://github.com/Tencent/MMKV/wiki/ios_advance#log).
-Due to the current limitation of Flutter runtime, we can't redirect log on the Flutter side.
+Due to the current limitation of Flutter runtime, we can't redirect the log on the Flutter side.
 
 * You can turn off MMKV's logging once and for all on initialization (which we strongly disrecommend).  
   **Note:** You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
@@ -241,7 +241,7 @@ Due to the current limitation of Flutter runtime, we can't redirect log on the F
     final dir = await getApplicationSupportDirectory();
     var mmkv = MMKV('testCustomDir', rootDir: dir.path + '/mmkv_3');
     ```
-  **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should  follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
+  **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
 
 ### Backup & Restore
 
