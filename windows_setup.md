@@ -10,7 +10,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ### Installation
 * **Via Source**
-  1. Getting source code from git repository:
+  1. Getting source code from the git repository:
   
      ```bash
      git clone https://github.com/Tencent/MMKV.git
@@ -30,7 +30,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   3. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
 * **Build library from Source**
-  1. Getting source code from git repository:
+  1. Getting source code from the git repository:
   
      ```bash
      git clone https://github.com/Tencent/MMKV.git
