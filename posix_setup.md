@@ -10,7 +10,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * C++ compiler that supports C++ 17 standard.
 
 ### Installation Via CMake
-  1. Getting source code from git repository:
+  1. Getting source code from the git repository:
   
    ```bash
    git clone https://github.com/Tencent/MMKV.git
@@ -36,7 +36,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    make
    cd demo && ./demo
    ```
-  2. MMKV depends on zlib. Don't worry if there's no zlib1g-dev library installed on your computer, MMKV will use its own embeded version(zlib v1.2.11).
+  2. MMKV depends on zlib. Don't worry if there's no zlib1g-dev library installed on your computer, MMKV will use its own embedded version(zlib v1.2.11).
   3. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
