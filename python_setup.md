@@ -23,7 +23,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 On Linux, install **python-dev** for Python 2.x, or **python3-dev** for Pythond 3.x. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
+  2.2 On Linux, install **python-dev** for Python 2.x, or **python3-dev** for Python 3.x. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
    For example, let's say we are using **Python 3.x on Ubuntu**: 
   
    ```bash
@@ -35,7 +35,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    ```bash
    cd POSIX/Python
    python3 setup.py install
-   # or if you're not root
+   # or if you're not login as root
    sudo python3 setup.py install
    ```
    That's it. We are all set.
@@ -68,7 +68,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    ```
 
 ## Tutorial
-You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls needed.  
+You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls are needed.  
 
 ### Configuration
 
@@ -138,7 +138,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   kv.set(True, 'bool')
   ```
 
-* If **multi-process accessing** is needed，you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
   ```python
   kv = mmkv.MMKV('test_python', mmkv.MMKVMode.MultiProcess)
@@ -149,7 +149,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * Primitive Types:
   - `Boolean, int, float`
 
-  Note: Due to the limitation of protobuf, `int32, uint32, int64, uint64` has different encoding & decoding protocol. You should call **different getXXXInt()** method according to the value's possible range. For each range of those integer types, checkout `MMKV/POSIX/Python/unit_test.py`.
+  Note: Due to the limitation of protobuf, `int32, uint32, int64, uint64` has a different encoding & decoding protocol. You should call **different getXXXInt()** method according to the value's possible range. For each range of those integer types, checkout `MMKV/POSIX/Python/unit_test.py`.
 
 * Classes:
   - `str, bytes`
@@ -161,7 +161,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
-*  MMKV prints log to `stdout`, which is not convenient for the interpreter or diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement a callback function with signature `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None`, **register** it as log handler. Remember to **unregister** it before exit, otherwise your script won't exit properly.
+*  MMKV prints log to `stdout`, which is not convenient for the interpreter or diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement a callback function with signature `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None`, **register** it as log handler. Remember to **unregister** it before exiting, otherwise, your script won't exit properly.
 
   ```python
   def logger(log_level, file, line, function, message):
