@@ -5,7 +5,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 There're some settings on MMKV that tune things to suit your need.  
 
 ### Log
-* By default, MMKV prints log to console, which is not convenient for diagnosing online issues. You can setup MMKV **log redirecting** on App startup. Implement protocol `MMKVHandler`, add some code like these:
+* By default, MMKV prints log to console, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement protocol `MMKVHandler`, add some code like these:
 
     ```objective-c
     - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
@@ -31,7 +31,7 @@ There're some settings on MMKV that tune things to suit your need.
         //NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
     }
     ```
-  As for a logging tool, we recommand using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from WeChat team.
+  As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from the WeChat team.
 
 * You can turn off MMKV's logging once and for all on MMKV initialization(which we strongly disrecommend):  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
@@ -41,7 +41,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Recover from data corruption
-* By default, MMKV discards all data when there's a crc check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key-values from recovery. Implement protocol `MMKVHandler`, add some code like these:
+* By default, MMKV discards all data when there's a CRC check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key values from recovery. Implement protocol `MMKVHandler`, add some code like these:
 
     ```objective-c
     - (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
@@ -73,7 +73,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+* By default MMKV stores all key values in plain text on file, relying on iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
 
     ```objective-c
 	NSData *cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
@@ -99,7 +99,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Auto Clean Up
-* By default, MMKV caches all MMKV instances in the memory, and clean them on memory warning. However, MMKV will never destroy them unless specifically call `-[MMKV close]`. You can turn on **auto clean up** by calling `+[MMKV enableAutoCleanUp:]` after MMKV initialization:
+* By default, MMKV caches all MMKV instances in the memory, and cleans them on memory warning. However, MMKV will never destroy them unless specifically call `-[MMKV close]`. You can turn on **auto clean up** by calling `+[MMKV enableAutoCleanUp:]` after MMKV initialization:
 
     ```objective-c
     // auto clean up instances that not been accessed in 10 minutes
