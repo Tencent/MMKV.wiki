@@ -171,13 +171,13 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   mmkv->enableAutoKeyExpire(60 * 60);
 
   // set a key with the file's global expiration duration, aka 60 * 60
-  mmkv->set("some value","key_1");
+  mmkv->set("some value", "key_1");
 
   // set a special key that expires in two hours
-  mmkv->set("some value","key_2", 2 * 60 * 60);
+  mmkv->set("some value", "key_2", 2 * 60 * 60);
 
   // set a special key that never expires
-  mmkv->set("some value","key_3", MMKV::ExpireNever);
+  mmkv->set("some value", "key_3", MMKV::ExpireNever);
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
@@ -186,9 +186,9 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   mmkv->enableAutoKeyExpire(MMKV::ExpireNever); // MMKV::ExpireNever = 0
 
   // set a key that never expires
-  mmkv->set("some value","key_1");
+  mmkv->set("some value", "key_1");
 
   // set a special key that expires in an hour
-  mmkv->set("some value","key_2", 60 * 60);
+  mmkv->set("some value", "key_2", 60 * 60);
   ```
 * The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
