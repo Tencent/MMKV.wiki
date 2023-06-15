@@ -176,8 +176,11 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   // set a key with the file's global expiration duration, aka MMKV.ExpireInHour
   mmkv.encode("key_1", "some value");
 
-  // set a key that never expires
-  mmkv.encode("key_2", "some value", MMKV.ExpireNever);
+  // set a special key that expires in two hours
+  mmkv.encode("key_2", "some value", 2 * 60 * 60);
+
+  // set a special key that never expires
+  mmkv.encode("key_3", "some value", MMKV.ExpireNever);
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
@@ -188,7 +191,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   // set a key that never expires
   mmkv.encode("key_1", "some value");
 
-  // set a key that will expire in an hour
+  // set a special key that expires in an hour
   mmkv.encode("key_2", "some value", MMKV.ExpireInHour);
   ```
 * The expire duration is counted **in seconds**. MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
