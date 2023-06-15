@@ -152,5 +152,55 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
     count = MMKV.restoreAllFromDirectory(backupRootDir);
     ```
 
+### Auto Expiration
+
+* Starting from v1.3.0, you can upgrade MMKV to auto key expiration. Note that this is a **breaking change**. Once upgraded to auto key expiration, the file is not valid for any older version of MMKV (<= v1.2.16) to operate correctly.
+* **Global Expiration**. The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
+
+  ```java
+  // expire in a day
+  mmkv.enableAutoKeyExpire(MMKV.ExpireInDay); // MMKV.ExpireInDay = 24 * 60 * 60
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```java
+  // enable auto key expiration without global duration
+  mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
+  ```
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+
+  ```java
+  // expire in an hour
+  mmkv.enableAutoKeyExpire(MMKV.ExpireInHour); // MMKV.ExpireInHour = 60 * 60
+
+  // set a key with the file's global expiration duration, aka MMKV.ExpireInHour
+  mmkv.encode("auto_expire_key_1", true);
+
+  // set a key that never expires
+  mmkv.encode("never_expire_key_1", true, MMKV.ExpireNever);
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```java
+  // enable auto key expiration without global duration
+  mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
+
+  // set a key that never expires
+  mmkv.encode("never_expire_key_1", true);
+
+  // set a key that will expire in an hour
+  mmkv.encode("auto_expire_key_1", true, MMKV.ExpireInHour);
+  ```
+* The expire duration is counted **in seconds**. MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
+  
+  ```java
+  ExpireNever = 0;
+  ExpireInMinute = 60;
+  ExpireInHour = 60 * 60;
+  ExpireInDay = 24 * 60 * 60;
+  ExpireInMonth = 30 * 24 * 60 * 60;
+  ExpireInYear = 365 * 30 * 24 * 60 * 60;
+  ```
+
 ## What's Next
 * [Android Performence](android_benchmark)
