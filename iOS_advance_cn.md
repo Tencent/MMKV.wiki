@@ -126,6 +126,61 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     count = [MMKV restoreAll:nil fromDirectory:dstPath];
     ```
 
+### 自动过期
+
+* v1.3.0 起你可以升级 MMKV 到 key 自动过期特性。注意这是**格式不向下兼容的升级操作**。一旦升级到 key 自动过期，旧版 MMKV (<= v1.2.16) 将无法正常读写该文件。
+* **全局过期**. 最简单的用法是给整个文件设定统一的过期间隔。
+
+  ```objective-c
+  // expire in a day
+  [mmkv enableAutoKeyExpire:MMKVExpireInDay]; // MMKVExpireInDay = 24 * 60 * 60
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```objective-c
+  // enable auto key expiration without global duration
+  [mmkv enableAutoKeyExpire:MMKVExpireNever]; // MMKVExpireNever = 0
+  ```
+* **单独过期**. 你可以给每个 key 设置单独的过期间隔，区分于文件的全局过期间隔。注意，你仍然需要**先升级 MMKV 为 key 自动过期**。
+
+  ```objective-c
+  // enable auto key expiration with an hour duration
+  [mmkv enableAutoKeyExpire:MMKVExpireInHour]; // MMKVExpireInHour = 60 * 60
+
+  // set a key with the file's global expiration duration, aka MMKVExpireInHour
+  [mmkv setString:@"some value" forKey:@"key_1"];
+
+  // set a special key that expires in two hours
+  [mmkv setString:@"some value" forKey:@"key_2" expireDuration:(2 * 60 * 60)];
+
+  // set a special key that never expires
+  [mmkv setString:@"some value" forKey:@"key_3" expireDuration:MMKVExpireNever];
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```objective-c
+  // enable auto key expiration without global duration
+  [mmkv enableAutoKeyExpire:MMKVExpireNever]; // MMKVExpireNever = 0
+
+  // set a key that never expires
+  [mmkv setString:@"some value" forKey:@"key_1"];
+
+  // set a special key that expires in an hour
+  [mmkv setString:@"some value" forKey:@"key_2" expireDuration:MMKVExpireInHour];
+  ```
+* 过期间隔的**单位是秒**。MMKV 预定义了一些常用间隔，方便大家使用。你也可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
+  
+  ```objective-c
+  typedef NS_ENUM(UInt32, MMKVExpireDuration) {
+      MMKVExpireNever = 0,
+      MMKVExpireInMinute = 60,
+      MMKVExpireInHour = 60 * 60,
+      MMKVExpireInDay = 24 * 60 * 60,
+      MMKVExpireInMonth = 30 * 24 * 60 * 60,
+      MMKVExpireInYear = 365 * 30 * 24 * 60 * 60,
+  };
+  ```
+
 ## 下一步
 * [MMKV 原理](design)
 * [iOS 性能对比](iOS_benchmark_cn)

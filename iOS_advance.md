@@ -126,5 +126,60 @@ There're some settings on MMKV that tune things to suit your need.
     count = [MMKV restoreAll:nil fromDirectory:dstPath];
     ```
 
+### Auto Expiration
+
+* Starting from v1.3.0, you can upgrade MMKV to auto key expiration. Note that this is a **breaking change**. Once upgraded to auto key expiration, the file is not valid for any older version of MMKV (<= v1.2.16) to operate correctly.
+* **Global Expiration**. The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
+
+  ```objective-c
+  // expire in a day
+  [mmkv enableAutoKeyExpire:MMKVExpireInDay]; // MMKVExpireInDay = 24 * 60 * 60
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```objective-c
+  // enable auto key expiration without global duration
+  [mmkv enableAutoKeyExpire:MMKVExpireNever]; // MMKVExpireNever = 0
+  ```
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+
+  ```objective-c
+  // enable auto key expiration with an hour duration
+  [mmkv enableAutoKeyExpire:MMKVExpireInHour]; // MMKVExpireInHour = 60 * 60
+
+  // set a key with the file's global expiration duration, aka MMKVExpireInHour
+  [mmkv setString:@"some value" forKey:@"key_1"];
+
+  // set a special key that expires in two hours
+  [mmkv setString:@"some value" forKey:@"key_2" expireDuration:(2 * 60 * 60)];
+
+  // set a special key that never expires
+  [mmkv setString:@"some value" forKey:@"key_3" expireDuration:MMKVExpireNever];
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```objective-c
+  // enable auto key expiration without global duration
+  [mmkv enableAutoKeyExpire:MMKVExpireNever]; // MMKVExpireNever = 0
+
+  // set a key that never expires
+  [mmkv setString:@"some value" forKey:@"key_1"];
+
+  // set a special key that expires in an hour
+  [mmkv setString:@"some value" forKey:@"key_2" expireDuration:MMKVExpireInHour];
+  ```
+* The expire duration is counted **in seconds**. MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
+  
+  ```objective-c
+  typedef NS_ENUM(UInt32, MMKVExpireDuration) {
+      MMKVExpireNever = 0,
+      MMKVExpireInMinute = 60,
+      MMKVExpireInHour = 60 * 60,
+      MMKVExpireInDay = 24 * 60 * 60,
+      MMKVExpireInMonth = 30 * 24 * 60 * 60,
+      MMKVExpireInYear = 365 * 30 * 24 * 60 * 60,
+  };
+  ```
+
 ## What's Next
 * [iOS Performence](iOS_benchmark)
