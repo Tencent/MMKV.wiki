@@ -210,5 +210,49 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```
 
+### 自动过期
+
+* v1.3.0 起你可以升级 MMKV 到 key 自动过期特性。注意这是**格式不向下兼容的升级操作**。一旦升级到 key 自动过期，旧版 MMKV (<= v1.2.16) 将无法正常读写该文件。
+* **全局过期**. 最简单的用法是给整个文件设定统一的过期间隔。
+
+  ```python
+  // expire in a day
+  kv.enableAutoKeyExpire(24 * 60 * 60);
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```python
+  // enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0);
+  ```
+* **单独过期**. 你可以给每个 key 设置单独的过期间隔，区分于文件的全局过期间隔。注意，你仍然需要**先升级 MMKV 为 key 自动过期**。
+
+  ```python
+  // enable auto key expiration with an hour duration
+  kv.enableAutoKeyExpire(60 * 60);
+
+  // set a key with the file's global expiration duration, aka 60 * 60
+  kv.set("some value", "key_1");
+
+  // set a special key that expires in two hours
+  kv.set("some value", "key_2", 2 * 60 * 60);
+
+  // set a special key that never expires
+  kv.set("some value", "key_3", 0);
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```python
+  // enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0);
+
+  // set a key that never expires
+  kv.set("some value", "key_1");
+
+  // set a special key that expires in an hour
+  kv.set("some value", "key_2", 60 * 60);
+  ```
+* 过期间隔的**单位是秒**。你可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
+
 ## 下一步
 * [MMKV 原理](design)

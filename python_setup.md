@@ -209,3 +209,47 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     // restore all instances
     count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```
+
+### Auto Expiration
+
+* Starting from v1.3.0, you can upgrade MMKV to auto key expiration. Note that this is a **breaking change**. Once upgraded to auto key expiration, the file is not valid for any older version of MMKV (<= v1.2.16) to operate correctly.
+* **Global Expiration**. The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
+
+  ```python
+  // expire in a day
+  kv.enableAutoKeyExpire(24 * 60 * 60);
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```python
+  // enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0);
+  ```
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+
+  ```python
+  // enable auto key expiration with an hour duration
+  kv.enableAutoKeyExpire(60 * 60);
+
+  // set a key with the file's global expiration duration, aka 60 * 60
+  kv.set("some value", "key_1");
+
+  // set a special key that expires in two hours
+  kv.set("some value", "key_2", 2 * 60 * 60);
+
+  // set a special key that never expires
+  kv.set("some value", "key_3", 0);
+  ```
+  Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
+
+  ```python
+  // enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0);
+
+  // set a key that never expires
+  kv.set("some value", "key_1");
+
+  // set a special key that expires in an hour
+  kv.set("some value", "key_2", 60 * 60);
+  ```
+* The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
