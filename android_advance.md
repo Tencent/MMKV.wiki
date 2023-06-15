@@ -170,7 +170,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
 * **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```java
-  // expire in an hour
+  // enable auto key expiration with an hour duration
   mmkv.enableAutoKeyExpire(MMKV.ExpireInHour); // MMKV.ExpireInHour = 60 * 60
 
   // set a key with the file's global expiration duration, aka MMKV.ExpireInHour
