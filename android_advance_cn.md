@@ -151,6 +151,59 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
     count = MMKV.restoreAllFromDirectory(backupRootDir);
     ```
 
+### 自动过期
+
+* v1.3.0 起你可以升级 MMKV 到 key 自动过期特性。注意这是个**格式不向下兼容的升级操作**。一旦升级到 key 自动过期，旧版 MMKV (<= v1.2.16) 将无法正常读写该文件。
+* **全局过期**. 最简单的用法是给整个文件设定统一的过期间隔。
+
+  ```java
+  // expire in a day
+  mmkv.enableAutoKeyExpire(MMKV.ExpireInDay); // MMKV.ExpireInDay = 24 * 60 * 60
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```java
+  // enable auto key expiration without global duration
+  mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
+  ```
+* **单独过期**. 你可以给每个 key 设置单独的过期间隔，区分于文件的全局过期间隔。注意，你仍然需要**先升级 MMKV 为 key 自动过期**。
+
+  ```java
+  // enable auto key expiration with an hour duration
+  mmkv.enableAutoKeyExpire(MMKV.ExpireInHour); // MMKV.ExpireInHour = 60 * 60
+
+  // set a key with the file's global expiration duration, aka MMKV.ExpireInHour
+  mmkv.encode("key_1", "some value");
+
+  // set a special key that expires in two hours
+  mmkv.encode("key_2", "some value", 2 * 60 * 60);
+
+  // set a special key that never expires
+  mmkv.encode("key_3", "some value", MMKV.ExpireNever);
+  ```
+  或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
+
+  ```java
+  // enable auto key expiration without global duration
+  mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
+
+  // set a key that never expires
+  mmkv.encode("key_1", "some value");
+
+  // set a special key that expires in an hour
+  mmkv.encode("key_2", "some value", MMKV.ExpireInHour);
+  ```
+* 过期间隔的**单位是秒**。MMKV 预定义了一些常用间隔，方便大家使用。你也可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
+  
+  ```java
+  ExpireNever = 0;
+  ExpireInMinute = 60;
+  ExpireInHour = 60 * 60;
+  ExpireInDay = 24 * 60 * 60;
+  ExpireInMonth = 30 * 24 * 60 * 60;
+  ExpireInYear = 365 * 30 * 24 * 60 * 60;
+  ```
+
 ## 下一步
 * [MMKV 原理](design)
 * [Android 多进程设计与实现](android_ipc)
