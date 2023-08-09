@@ -16,7 +16,7 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
         return YES;
     }
     ```
-* 如果你需要**多进程访问**(在主 App 与 Extension 之间)，那么需要在初始化时设置 **group directory**:
+* 如果你需要**多进程访问**(在主 App 与 Extension 之间)，那么需要在初始化时设置 [**group directory**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_application-groups?language=objc):
 
     ```objective-c
     NSString *myGroupID = @"group.company.mmkv";
