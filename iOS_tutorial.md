@@ -17,7 +17,7 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
         return YES;
     }
     ```
-* If **multi-process accessing** is needed(between the App and extensions), you need to set the **group directory** on MMKV initialization:
+* If **multi-process accessing** is needed(between the App and extensions), you need to set the [**group directory**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_application-groups?language=objc) on MMKV initialization:
 
     ```objective-c
     NSString *myGroupID = @"group.company.mmkv";
