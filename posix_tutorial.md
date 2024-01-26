@@ -125,8 +125,13 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 * You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
-    ```C++
-    MMKV::setLogLevel(MMKVLogNone);
+
+    ```c++
+    int main() {
+        std::string rootDir = getYourAppDocumentDir();
+        MMKV::initializeMMKV(rootDir, MMKVLogNone);
+        //...
+    }
     ```
 
 ### Backup & Restore

@@ -125,7 +125,11 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   **注意：**除非有**非常强烈的证据**表明MMKV的日志拖慢了App的速度，你不应该关掉日志。没有日志，日后万一用户有问题，将无法跟进。 
 
     ```c++
-    MMKV::setLogLevel(MMKVLogNone);
+    int main() {
+        std::string rootDir = getYourAppDocumentDir();
+        MMKV::initializeMMKV(rootDir, MMKVLogNone);
+        //...
+    }
     ```
 
 ### 备份 & 恢复
