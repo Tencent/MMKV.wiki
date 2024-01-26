@@ -177,15 +177,12 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
 
   if __name__ == '__main__':
-      # enable logging
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
-
-      # redirect logging
-      mmkv.MMKV.registerLogHandler(logger)
+      # enable logging & redirect logging
+      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info, logger)
       
       # some logic
       ...
-      
+
       # unregister before exit, otherwise the script won't exit properly
       mmkv.MMKV.unRegisterLogHandler()
 

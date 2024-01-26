@@ -177,15 +177,12 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 
   if __name__ == '__main__':
-      # enable logging
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
-
-      # redirect logging
-      mmkv.MMKV.registerLogHandler(logger)
+      # enable logging & redirect logging
+      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info, logger)
       
       # some logic
       ...
-      
+
       # unregister before exit, otherwise the script won't exit properly
       mmkv.MMKV.unRegisterLogHandler()
 

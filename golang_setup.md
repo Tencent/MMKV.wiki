@@ -168,11 +168,8 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 	}
 
 	func main() {
-		// init MMKV with root dir
-		mmkv.InitializeMMKV("/path/to/your/working/directory")
-
-		// you can set log redirecting
-		mmkv.RegisterLogHandler(logHandler)
+	    // init MMKV with root dir and log redirecting
+    	mmkv.InitializeMMKVWithLogLevelAndHandler("/path/to/your/working/directory", mmkv.MMKVLogInfo, logHandler)
 	}
   ```
 
