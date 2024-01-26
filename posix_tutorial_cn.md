@@ -115,8 +115,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     }
     int main() {
         std::string rootDir = getYourAppDocumentDir();
-        MMKV::initializeMMKV(rootDir);
-        MMKV::registerLogHandler(MyLogHandler);
+        MMKV::initializeMMKV(rootDir, MMKVLogInfo, MyLogHandler);
         //...
     }
     ```

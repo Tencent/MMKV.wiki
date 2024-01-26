@@ -117,8 +117,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     }
     int main() {
         std::string rootDir = getYourAppDocumentDir();
-        MMKV::initializeMMKV(rootDir);
-        MMKV::registerLogHandler(MyLogHandler);
+        MMKV::initializeMMKV(rootDir, MMKVLogInfo, MyLogHandler);
         //...
     }
     ```
