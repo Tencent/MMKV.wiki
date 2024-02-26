@@ -15,11 +15,11 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
-  2. 添加工程 `Win32/MMKV/MMKV.vcxproj` 到你的项目里；
+  2. 添加工程 `Core/core.vcxproj` 到你的项目里；
   3. 设置你的主工程依赖于 `MMKV` 工程;
   4. 添加目录 `$(OutDir)include` 到你主工程的 `C/C++` -> `常规` -> `附加包含目录`;
   5. 添加目录 `$(OutDir)` 到你主工程的 `链接器` -> `常规` -> `附加库目录`;
-  6. 添加 `MMKV.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
+  6. 添加 `mmkv.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
   7. 添加头文件 `#include <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 
   注意：
@@ -34,12 +34,12 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      ```bash
      git clone https://github.com/Tencent/MMKV.git
      ```
-  2. 用 Visual Studio 打开工程 `Win32/MMKV/MMKV.vcxproj`;
+  2. 用 Visual Studio 打开工程 `Core/core.vcxproj`;
   3. 编译工程 (`Release` 或 `Debug`, `x86` 或 `x64`);
   4. 打开目标文件夹 (`Win32/MMKV/Release` 或 `Win32/MMKV/Debug`);
-  5. 复制静态库 `MMKV.lib` 以及 PDB 文件 `MMKV.pdb` 到你的库文件夹;
+  5. 复制静态库 `mmkv.lib` 以及 PDB 文件 `mmkv.pdb` 到你的库文件夹;
   6. 复制头文件 `include/MMKV` 到你的头文件夹;
-  7. 添加 `MMKV.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
+  7. 添加 `mmkv.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
   8. 添加头文件 `#include <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 
   注意：

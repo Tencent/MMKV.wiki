@@ -16,11 +16,11 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      git clone https://github.com/Tencent/MMKV.git
      ```
   
-  2. Add `Win32/MMKV/MMKV.vcxproj` to your solution;
+  2. Add `Core/core.vcxproj` to your solution;
   3. Add `MMKV` project to your project's dependencies;
   4. Add `$(OutDir)include` to your project's `C/C++` -> `General` -> `Additional Include Directories`;
   5. Add `$(OutDir)` to your project's `Linker` -> `General` -> `Additional Library Directories`;
-  6. Add `MMKV.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
+  6. Add `mmkv.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
   7. Add `#include <MMKV/MMKV.h>` to your source file and we are done.
 
   **note**:  
@@ -36,12 +36,12 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      git clone https://github.com/Tencent/MMKV.git
      ```
   
-  2. Open `Win32/MMKV/MMKV.vcxproj` with Visual Studio;
+  2. Open `Core/core.vcxproj` with Visual Studio;
   3. Build the project (with `Release` or `Debug`, `x86` or `x64`);
   4. Open the target folder (`Win32/MMKV/Release` or `Win32/MMKV/Debug`);
-  5. Copy static library `MMKV.lib` and symbol `MMKV.pdb` to your library folder;
+  5. Copy static library `mmkv.lib` and symbol `mmkv.pdb` to your library folder;
   6. Copy header files `include/MMKV` to your header folder;
-  7. Add `MMKV.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
+  7. Add `mmkv.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
   8. Add `#include <MMKV/MMKV.h>` to your source file and we are done.
 
   **note**:  
