@@ -58,6 +58,9 @@
 ## Flutter
 * [Flutter Tutorial](flutter_setup)
 
+## OpenHarmony
+* [OpenHarmony Tutorial](ohos_setup)
+
 ## FAQ
 
 * [FAQ in English](FAQ)

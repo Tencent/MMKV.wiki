@@ -173,7 +173,7 @@ Note that you have to **wait for MMKV to finish initialization** before accessin
 * If different modules/logic need **isolated storage**, you can also create your own MMKV instance separately:
 
     ```dart
-    var mmkv = MMKV("test");
+    var mmkv = MMKV('test');
     mmkv.encodeBool('bool', true);
     print('bool = ${mmkv.decodeBool('bool')}');
     ```
@@ -181,7 +181,7 @@ Note that you have to **wait for MMKV to finish initialization** before accessin
 * If **multi-process accessing** is needed, you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
     ```dart
-    var mmkv = MMKV("test-multi-process", mode: MMKVMode.MULTI_PROCESS_MODE);
+    var mmkv = MMKV('test-multi-process', mode: MMKVMode.MULTI_PROCESS_MODE);
     mmkv.encodeBool('bool', true);
     print('bool = ${mmkv.decodeBool('bool')}');
     ```
@@ -211,20 +211,20 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
 
     ```dart
     final encryptKey = 'MyEncryptKey';
-    var mmkv = MMKV("test-encryption", cryptKey: encryptKey);
+    var mmkv = MMKV('test-encryption', cryptKey: encryptKey);
     ```
 
 * You can change the encryption key later as you like. You can also change an existing MMKV instance from encrypted to unencrypted, or vice versa.
 
     ```dart
     // an unencrypted MMKV instance
-    var mmkv = MMKV("test-encryption");
+    var mmkv = MMKV('test-encryption');
 
     // change from unencrypted to encrypted
-    mmkv.reKey("Key_seq_1");
+    mmkv.reKey('Key_seq_1');
 
     // change encryption key
-    mmkv.reKey("Key_seq_2");
+    mmkv.reKey('Key_seq_2');
 
     // change from encrypted to unencrypted
     kmmkv.reKey(null);
@@ -253,7 +253,7 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
 
     ```dart
     final rootDir = ...;
-    final backupRootDir = rootDir + "/mmkv_backup";
+    final backupRootDir = rootDir + '/mmkv_backup';
     // backup one instance
     var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
     // backup all instances
@@ -287,13 +287,13 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
   mmkv.enableAutoKeyExpire(MMKV.ExpireInHour); // MMKV.ExpireInHour = 60 * 60
 
   // set a key with the file's global expiration duration, aka MMKV.ExpireInHour
-  mmkv.encodeString("key_1", "some value");
+  mmkv.encodeString('key_1', 'some value');
 
   // set a special key that expires in two hours
-  mmkv.encodeString("key_2", "some value", 2 * 60 * 60);
+  mmkv.encodeString('key_2', 'some value', 2 * 60 * 60);
 
   // set a special key that never expires
-  mmkv.encodeString("key_3", "some value", MMKV.ExpireNever);
+  mmkv.encodeString('key_3', 'some value', MMKV.ExpireNever);
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
@@ -302,10 +302,10 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
   mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
 
   // set a key that never expires
-  mmkv.encodeString("key_1", "some value");
+  mmkv.encodeString('key_1', 'some value');
 
   // set a special key that expires in an hour
-  mmkv.encodeString("key_2", "some value", MMKV.ExpireInHour);
+  mmkv.encodeString('key_2', 'some value', MMKV.ExpireInHour);
   ```
 * The expire duration is counted **in seconds**. MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
   
