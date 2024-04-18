@@ -63,7 +63,7 @@ You can integrate MMKV by source.
 
   ```json
   "dependencies": {
-      "mmkv": "file:path/to/mmkv/OpenHarmony/MMKV",
+      "@tencent/mmkv": "file:path/to/mmkv/OpenHarmony/MMKV",
   }
   ```
 * Then run
@@ -88,7 +88,7 @@ You can integrate MMKV by pre-built HAR.
 
   ```json
   "dependencies": {
-      "mmkv": "file:path/to/MMKV.har",
+      "@tencent/mmkv": "file:path/to/MMKV.har",
   }
   ```
 * Then run
@@ -102,7 +102,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 Setup MMKV on App startup, say your `EntryAbility.onCreate()` function, add these lines:
 
 ```js
-import { MMKV } from 'mmkv';
+import { MMKV } from '@tencent/mmkv';
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -118,7 +118,7 @@ export default class EntryAbility extends UIAbility {
 * MMKV has a global instance, that can be used directly:
 
     ```js
-    import { MMKV } from 'mmkv';
+    import { MMKV } from '@tencent/mmkv';
         
     let mmkv = MMKV.defaultMMKV();
     mmkv.encodeBool('bool', true);
@@ -185,7 +185,7 @@ Due to the current limitation of NAPI runtime, we **can't efficiently** redirect
 * You can turn off MMKV's logging once and for all on initialization (which we strongly disrecommend).  
 
     ```js
-    import { MMKV, MMKVLogLevel } from 'mmkv';
+    import { MMKV, MMKVLogLevel } from '@tencent/mmkv';
 
     MMKV.initialize(appCtx, MMKVLogLevel.None);
     ```
