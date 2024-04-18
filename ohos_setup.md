@@ -39,7 +39,6 @@ Or, you can add it to your project manually.
   ```json
   "dependencies": {
       "@tencent/mmkv": "1.3.4",
-      //...
   }
   ```
 * Then run
@@ -65,7 +64,6 @@ You can integrate MMKV by source.
   ```json
   "dependencies": {
       "mmkv": "file:path/to/mmkv/OpenHarmony/MMKV",
-      //...
   }
   ```
 * Then run
@@ -91,7 +89,6 @@ You can integrate MMKV by pre-built HAR.
   ```json
   "dependencies": {
       "mmkv": "file:path/to/MMKV.har",
-      //...
   }
   ```
 * Then run
