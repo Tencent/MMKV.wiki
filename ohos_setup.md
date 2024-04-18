@@ -9,10 +9,10 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ## Features
 
-* **Efficient**. MMKV uses mmap to keep memory synced with file, and protobuf to encode/decode values, making the most of native platform to achieve best performance.
+* **Efficient**. MMKV uses mmap to keep memory synced with files, and protobuf to encode/decode values, making the most of the native platform to achieve the best performance.
   * **Multi-Process concurrency**: MMKV supports concurrent read-read and read-write access between processes.
 
-* **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `flush` calls needed.
+* **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `flush` calls are needed.
 
 * **Small**.
   * **A handful of files**: MMKV contains process locks, encode/decode helpers and mmap logics and nothing more. It's really tidy.
@@ -27,15 +27,19 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * DevEco Studio NEXT Developer Beta1 (5.0.3.100) or later.
 
 ### Installation
-#### Via OHPM (recommanded):
-This is the fastest and recommanded way to add MMKV to your project.
+#### Via OHPM (recommended):
+This is the fastest and most recommended way to add MMKV to your project.
+```bash
+ohpm install @tencent/mmkv
+```
+Or, you can add it to your project manually.
 
 * Add the following lines to `oh-package.json5` on your app module.
 
   ```json
   "dependencies": {
       "@tencent/mmkv": "1.3.4",
-      ...
+      //...
   }
   ```
 * Then run
@@ -53,7 +57,7 @@ You can integrate MMKV by source.
   git clone https://github.com/Tencent/MMKV.git
   ```
 
-  Note: you may consider add MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+  Note: you may consider adding MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
   > By default MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`.
 
 * Add the following lines to `oh-package.json5` on your app module.
@@ -61,7 +65,7 @@ You can integrate MMKV by source.
   ```json
   "dependencies": {
       "mmkv": "file:path/to/mmkv/OpenHarmony/MMKV",
-      ...
+      //...
   }
   ```
 * Then run
@@ -70,7 +74,7 @@ You can integrate MMKV by source.
   ohpm install
   ```
 
-#### Via Pre-Built HAR (not recommanded):
+#### Via Pre-Built HAR (not recommended):
 You can integrate MMKV by pre-built HAR.
 
 * Checkout MMKV source code:
@@ -87,7 +91,7 @@ You can integrate MMKV by pre-built HAR.
   ```json
   "dependencies": {
       "mmkv": "file:path/to/MMKV.har",
-      ...
+      //...
   }
   ```
 * Then run
