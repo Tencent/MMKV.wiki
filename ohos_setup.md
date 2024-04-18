@@ -29,9 +29,11 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ### Installation
 #### Via OHPM (recommended):
 This is the fastest and most recommended way to add MMKV to your project.
+
 ```bash
 ohpm install @tencent/mmkv
 ```
+
 Or, you can add it to your project manually.
 
 * Add the following lines to `oh-package.json5` on your app module.
