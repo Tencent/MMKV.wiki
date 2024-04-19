@@ -235,6 +235,25 @@ Due to the current limitation of NAPI runtime, we **can't efficiently** redirect
     ```
   **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card).
 
+### Native Buffer
+* Typically, when a `string` or `ArrayBuffer` value is getting from MMKV, there's a memory copying from **native to JSVM**. And if that value is passed to another native library(NAPI) immediately, another memory-copying from **JSVM to native** happens. The whole process wastes too much if that value's size is large. Here comes the Native Buffer to the rescue.  
+Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in JavaScript, which can be passed to another native library transparently. This process saves memory-copying to & from JSVM. Example code:
+
+    ```js
+    let sizeNeeded = mmkv.getValueSize('bytes', true);
+    let nativeBuffer = MMKV.createNativeBuffer(sizeNeeded);
+    if (nativeBuffer != null) {
+        let size = mmkv.writeValueToNativeBuffer('bytes', nativeBuffer);
+        console.info('NativeBuffer: size Needed = ', sizeNeeded, ',  written size = ', size);
+
+        // pass nativeBuffer to another native library
+        // ...
+
+        // destroy when you're done
+        MMKV.destroyNativeBuffer(nativeBuffer);
+    }
+    ```
+
 ### Backup & Restore
 
 * You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
