@@ -1,5 +1,5 @@
-# MMKV for Win32
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
+# MMKV for Windows
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls are needed.  
@@ -46,7 +46,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   mmkv->set(numeric_limits<double>::max(), "double");
   std::cout << "double = " << mmkv->getDouble("double") << std::endl;
 
-  mmkv->set("Hello, MMKV for Win32", "string");
+  mmkv->set("Hello, MMKV for Windows", "string");
   std::string result;
   if (mmkv->getString("string", result)) {
       std::cout << "string = " << result << std::endl;

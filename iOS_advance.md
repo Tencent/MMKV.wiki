@@ -1,5 +1,5 @@
 # MMKV for iOS/macOS
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Win32** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
 
 ## In Advance
 There're some settings on MMKV that tune things to suit your need.  

@@ -30,13 +30,13 @@
   * [iOS 性能对比](iOS_benchmark_cn)
   * [MMKV 原理](design)
 
-## Win32
+## Windows
 * In English
-  * [Win32 Setup](windows_setup)
-  * [Win32 Tutorial](windows_tutorial)
+  * [Windows Setup](windows_setup)
+  * [Windows Tutorial](windows_tutorial)
 * 中文
-  * [Win32 安装教程](windows_setup_cn)
-  * [Win32 使用教程](windows_tutorial_cn)
+  * [Windows 安装教程](windows_setup_cn)
+  * [Windows 使用教程](windows_tutorial_cn)
   * [MMKV 原理](design)
   
 ## POSIX
