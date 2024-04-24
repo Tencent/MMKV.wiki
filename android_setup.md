@@ -16,8 +16,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
      ```groovy
      dependencies {
-         implementation 'com.tencent:mmkv:1.3.4'
-         // replace "1.3.4" with any available version
+         implementation 'com.tencent:mmkv:1.3.5'
+         // replace "1.3.5" with any available version
      }
      ```
 
@@ -27,8 +27,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   
      ```groovy
      dependencies {
-          implementation 'com.tencent:mmkv-shared:1.3.4'
-          // replace "1.3.4" with any available version
+          implementation 'com.tencent:mmkv-shared:1.3.5'
+          // replace "1.3.5" with any available version
      }
      ```
 

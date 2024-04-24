@@ -108,12 +108,12 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
 * Any Class that implements `<NSCoding>` protocol.
 
 ### Import from NSUserDefaults
-* MMKV provides `-[MMKV migrateFromUserDefaults:]`，you can migrate from NSUserDefaults with one line of code.
+* MMKV provides `-[MMKV migrateFromUserDefaultsDictionaryRepresentation:]`，you can migrate from NSUserDefaults with one line of code.
 
     ```objective-c
     auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
     auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
-    [mmkv migrateFromUserDefaults:userDefault];
+    [mmkv migrateFromUserDefaultsDictionaryRepresentation: userDefault.dictionaryRepresentation];
     // delete keys & values from userDefault when you're done
     ```
 

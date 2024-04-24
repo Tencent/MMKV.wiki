@@ -105,12 +105,12 @@ NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncod
 * 支持实现了`<NSCoding>`协议的任何类型。
 
 ### NSUserDefaults 迁移
-* MMKV 提供了 `-[MMKV migrateFromUserDefaults:]` 函数，可以比较方便地迁移数据过来。
+* MMKV 提供了 `-[MMKV migrateFromUserDefaultsDictionaryRepresentation:]` 函数，可以比较方便地迁移数据过来。
 
     ```objective-c
     auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
     auto mmkv = [MMKV mmkvWithID:@"testImportNSUserDefaults"];
-    [mmkv migrateFromUserDefaults:userDefault];
+    [mmkv migrateFromUserDefaultsDictionaryRepresentation: userDefault.dictionaryRepresentation];
     // delete keys & values from userDefault when you're done
     ```
 
