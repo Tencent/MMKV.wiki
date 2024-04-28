@@ -58,8 +58,8 @@
 ## Flutter
 * [Flutter Tutorial](flutter_setup)
 
-## OpenHarmony
-* [OpenHarmony Tutorial](ohos_setup)
+## HarmonyOS NEXT
+* [HarmonyOS NEXT Tutorial](ohos_setup)
 
 ## FAQ
 
