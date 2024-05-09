@@ -178,7 +178,7 @@ export default class EntryAbility extends UIAbility {
   - `boolean[], number[], string[], ArrayBuffer`
 
 * Custom Classes:  
-  We don't support custom classes directly because there's no `Parcel` replacement in OHOS. You can encode/decode to **JSON** first.
+  We don't support custom classes directly because there's no `Parcel` replacement in OHOS. You can encode/decode to **JSON** first. Or use whatever encoding lib you like such as [protobuf](https://ohpm.openharmony.cn/#/cn/detail/@ohos%2Fprotobufjs).
   ```js
   let user = {
     username: 'dummy_user',
