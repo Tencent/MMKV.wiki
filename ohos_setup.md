@@ -177,6 +177,22 @@ export default class EntryAbility extends UIAbility {
 * Classes & Collections:
   - `boolean[], number[], string[], ArrayBuffer`
 
+* Custom Classes:  
+  We don't support custom classes directly because there's no Parcel replacement in OHOS. You can encode/decode to **JSON** first.
+  ```js
+  let user = {
+    username: 'dummy_user',
+    age: 23
+  }
+
+  // Serialize the object into a JSON string
+  mmkv.encodeString('user', JSON.stringify(user))
+
+  // Deserialize the JSON string into an object
+  let jsonUser = mmkv.decodeString('user') // { 'username': 'dummy_user', 'age': 23 }
+  let userObject = JSON.parse(jsonUser)
+  ```
+
 ### Log
 
 * By default, MMKV prints log to hilog, which is not convenient for diagnosing online issues. 
