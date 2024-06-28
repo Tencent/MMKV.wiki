@@ -1,5 +1,5 @@
-# MMKV for Python (on POSIX)
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。现已移植到 Android / macOS / Windows / Python (on POSIX) / Golang (on POSIX) 平台，一并开源。
+# MMKV for Python (on POSIX & Windows)
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。现已移植到 Android / macOS / Windows / Python (on POSIX & Windows) / Golang (on POSIX) 平台，一并开源。
 
 ## 安装指南
 
@@ -8,7 +8,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 * Python 2.7 或以上版本；
 * CMake 3.8.0 或以上版本；
 * C++ 编译器需支持 C++ 17 标准；
-* MMKV 支持 Linux(Ubuntu, Arch Linux, CentOS, Gentoo)、Unix(macOS, FreeBSD, OpenBSD) 等 POSIX 平台。
+* MMKV 支持 **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo)、**Unix**(macOS, FreeBSD, OpenBSD) 等 POSIX 平台，以及**Windows**平台。
 
 ### 通过源码编译安装
   1. 从 GitHub 拉取源码:
@@ -23,7 +23,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 如果是 Linux，需要安装 **python-dev** (for Python 2.x)，或 **python3-dev** (for Pythond 3.x)。如果是 macOS，则无需安装。具体参见 [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html)。  
+  2.2 如果是 Linux，需要安装 **python-dev** (for Python 2.x)，或 **python3-dev** (for Pythond 3.x)。如果是 macOS 或 Windows，则无需安装。具体参见 [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html)。  
    例如，假设我们在 Ubuntu 上使用 **Python 3.x**: 
   
    ```bash
@@ -33,7 +33,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   3. 编译并安装 MMKV for Python 原生库 (安装时可能需要 `root` 权限)。假设我们用的是 Python 3.x:
 
    ```bash
-   cd POSIX/Python
+   cd ./Python
    python3 setup.py install
    # or if you're not root
    sudo python3 setup.py install
@@ -43,11 +43,9 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
    * 注: 如果你不想安装 MMKV 到系统，你可以只编译原生库:
 
    ```bash
-   cd POSIX/Python
-   mkdir build
-   cd build
-   cmake ..
-   make -j8
+   cd ./Python
+   cmake -B build
+   cmake --build build --config Release -j 8
    ```
    留意 `cmake` 的输出，确认用了**哪个 Python** 来编译 MMKV。日志大概是这样:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
@@ -58,12 +56,12 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
    cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
    ```
 
-  编译完成后，将生成的 **mmkv.so** (具体名字不同操作系统不同设备不一样，例如可能叫 `mmkv.cpython-36m-x86_64-linux-gnu.so`) 拷到 Python 的库目录 **`PYTHONPATH`**。如果你用 Python 3，也可以直接拷到脚本目录下。
+  编译完成后，将生成的 **mmkv 动态库** (具体名字不同操作系统不同设备不一样，例如可能叫 `mmkv.cpython-36m-x86_64-linux-gnu.so`或`mmkv.lib`) 拷到 Python 的库目录 **`PYTHONPATH`**。如果你用 Python 3，也可以直接拷到脚本目录下。
 
   4. 测试 MMKV:  
 
    ```bash
-   # cd 到 POSIX/Python
+   # cd 到 MMKV/Python
    python3 demo.py
    python3 unit_test.py
    ```
@@ -79,7 +77,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   import mmkv
 
   if __name__ == '__main__':
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv')
+      mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv')
 
   ```
 
@@ -149,7 +147,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * 支持以下基础类型：
   - `Boolean, int, float`
 
-  注意: 由于 protobuf 的具体实现限制，整数类型按 `int32, uint32, int64, uint64` 划分，有不同的序列化/反序列化实现。所以在 get 的时候，需要按照 value 的可能范围，调用不同的 **getXXXInt()** 函数。具体每个整数类型的取值范围，可以参考 `MMKV/POSIX/Python/unit_test.py`。set 的时候无需区分，MMKV 会自动选择最小的类型进行存储。
+  注意: 由于 protobuf 的具体实现限制，整数类型按 `int32, uint32, int64, uint64` 划分，有不同的序列化/反序列化实现。所以在 get 的时候，需要按照 value 的可能范围，调用不同的 **getXXXInt()** 函数。具体每个整数类型的取值范围，可以参考 `MMKV/Python/unit_test.py`。set 的时候无需区分，MMKV 会自动选择最小的类型进行存储。
 
 * 支持以下类：
   - `str, bytes`
@@ -158,7 +156,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * MMKV 默认不打印任何日志，你可以在初始化的时候打开日志开关：
 
   ```python
-  mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
+  mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
 *  MMKV 会将日志输出到 `stdout`，对于解析器执行、现网问题跟进都不方便。你可以在程序启动时重定向 MMKV 的日志。实现 `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None` 类型的回调函数，**注册**为日志 handler. 然后记得在程序退出之前**反注册**日志 handler (或调用 `MMKV.onExit()`)，否则程序可能无法正常退出。
@@ -178,7 +176,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
   if __name__ == '__main__':
       # enable logging & redirect logging
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info, logger)
+      mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv', mmkv.MMKVLogLevel.Info, logger)
       
       # some logic
       ...
@@ -195,7 +193,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
 
   ```python
-    root_dir = "/tmp/mmkv_backup"
+    root_dir = tempfile.gettempdir() + '/mmkv_backup'
     // backup one instance
     ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
     // backup all instances

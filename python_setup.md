@@ -1,4 +1,4 @@
-# MMKV for Python (on POSIX)
+# MMKV for Python (on POSIX & Windows)
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **Python/Golang (POSIX)**.
 
 ## Getting Started
@@ -8,7 +8,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * Python 2.7 and above.
 * CMake 3.8.0 and above.
 * C++ compiler that supports C++ 17 standard.
-* **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo), **Unix**(macOS, FreeBSD, OpenBSD) are supported.
+* **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo), **Unix**(macOS, FreeBSD, OpenBSD) & **Windows** are supported.
 
 ### Installation Via Source
   1. Getting source code from the git repository:
@@ -23,7 +23,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 On Linux, install **python-dev** for Python 2.x, or **python3-dev** for Python 3.x. On macOS, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
+  2.2 On Linux, install **python-dev** for Python 2.x, or **python3-dev** for Python 3.x. On macOS or Windows, you don't need to install those things. See also [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html).  
    For example, let's say we are using **Python 3.x on Ubuntu**: 
   
    ```bash
@@ -33,7 +33,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
   3. Build & install the MMKV native library for Python (you might need `root` permission to install it). Assuming we are using Python 3.x:
 
    ```bash
-   cd POSIX/Python
+   cd ./Python
    python3 setup.py install
    # or if you're not login as root
    sudo python3 setup.py install
@@ -43,11 +43,9 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    * Note: If you don't want to install MMKV, you can just build the native library:
 
    ```bash
-   cd POSIX/Python
-   mkdir build
-   cd build
-   cmake ..
-   make -j8
+   cd ./Python
+   cmake -B build
+   cmake --build build --config Release -j 8
    ```
    You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
@@ -58,7 +56,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
    ```
 
-  Then you can copy the generated **mmkv.so** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so`) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, you can just copy it to your code directory.
+  Then you can copy the generated **mmkv dylib** (the exact name is vary on different platforms, for example `mmkv.cpython-36m-x86_64-linux-gnu.so` or `mmkv.lib` on Windows) to your Python library directory **`PYTHONPATH`**. If you are using Python 3, you can just copy it to your code directory.
 
   4. Test MMKV:  
 
@@ -78,7 +76,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   import mmkv
 
   if __name__ == '__main__':
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv')
+      mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv')
 
   ```
 
@@ -149,7 +147,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * Primitive Types:
   - `Boolean, int, float`
 
-  Note: Due to the limitation of protobuf, `int32, uint32, int64, uint64` has a different encoding & decoding protocol. You should call **different getXXXInt()** method according to the value's possible range. For each range of those integer types, checkout `MMKV/POSIX/Python/unit_test.py`.
+  Note: Due to the limitation of protobuf, `int32, uint32, int64, uint64` has a different encoding & decoding protocol. You should call **different getXXXInt()** method according to the value's possible range. For each range of those integer types, checkout `MMKV/Python/unit_test.py`.
 
 * Classes:
   - `str, bytes`
@@ -158,7 +156,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * By default, MMKV doesn't print any logs. You can turn on logging in initialization:
 
   ```python
-  mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info)
+  mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv', mmkv.MMKVLogLevel.Info)
   ```
 
 *  MMKV prints log to `stdout`, which is not convenient for the interpreter or diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement a callback function with signature `(logLevel: mmkv.MMKVLogLevel, file: str, line: int, function: str, message: str) -> None`, **register** it as log handler. Remember to **unregister** it before exiting, otherwise, your script won't exit properly.
@@ -178,7 +176,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
   if __name__ == '__main__':
       # enable logging & redirect logging
-      mmkv.MMKV.initializeMMKV('/tmp/mmkv', mmkv.MMKVLogLevel.Info, logger)
+      mmkv.MMKV.initializeMMKV(tempfile.gettempdir() + '/mmkv', mmkv.MMKVLogLevel.Info, logger)
       
       # some logic
       ...
@@ -195,7 +193,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
 
   ```python
-    root_dir = "/tmp/mmkv_backup"
+    root_dir = tempfile.gettempdir() + '/mmkv_backup'
     // backup one instance
     ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
     // backup all instances
