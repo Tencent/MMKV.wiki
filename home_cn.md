@@ -136,7 +136,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [iOS/macOS Tutorial](i
 注意：
 
 1. MMKV 默认使用 `MT/MTd` 运行时库来编译，如果你发现主工程的配置不一样，请修改 MMKV 的配置再编译;
-2. MMKV 使用 Visual Studio 2017 开发，如果你在使用其他版本的 Visual Studio，请修改 MMKV 的`工具集`与主工程一致，再编译.
+2. MMKV 使用 Visual Studio 2022 开发，如果你在使用其他版本的 Visual Studio，请修改 MMKV 的`工具集`与主工程一致，再编译.
 
 更多安装指引参考 [Windows Setup](windows_setup_cn)。
 

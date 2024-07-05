@@ -7,7 +7,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 * Python 2.7 或以上版本；
 * CMake 3.8.0 或以上版本；
-* C++ 编译器需支持 C++ 17 标准；
+* C++ 编译器需支持 C++ 20 标准；
 * MMKV 支持 **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo)、**Unix**(macOS, FreeBSD, OpenBSD) 等 POSIX 平台，以及**Windows**平台。
 
 ### 通过源码编译安装

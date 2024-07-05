@@ -7,7 +7,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 * Linux(Ubuntu, Arch Linux, CentOS, Gentoo), Unix(macOS, FreeBSD, OpenBSD) are supported.
 * CMake 3.8.0 and above.
-* C++ compiler that supports C++ 17 standard.
+* C++ compiler that supports C++ 20 standard.
 
 ### Installation Via CMake
   1. Getting source code from the git repository:
