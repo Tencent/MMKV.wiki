@@ -5,7 +5,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ### Prerequisites
 
-* API level 16 and above are supported.
+* API level 23 and above are supported.
 * NDK r16b and above (should you choose to build MMKV from source)
 
 ### Installation
@@ -33,7 +33,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
 
 * **Build from Source**  
-   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. If you need to support armeabi, you should build MMKV from the source.  
+   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. And **armv7** is droped from (v1.3.5~v1.3.6) v2.0+, along with the API level been bumped to **API level 23**. If you need to support armeabi, armv7 or lower API level, you should build MMKV from the source.  
 
   1. Getting source code from the git repository:
   
@@ -46,17 +46,28 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      Note: Starting from NDK r17, `ARMv5 (armeabi)` is no longer supported. If you need to support the **armeabi** arch, you should install **NDK r16b** instead, and uncomment these lines inside `Android/MMKV/mmkv/build.gradle`:
   
      ```groovy
-     // uncomment this line to support armeabi
-     // abiFilters 'armeabi', 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+     // uncomment this line to support armv7, add 'armeabi' to support armeabi
+     // abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
      ...
      // uncomment this line to support armeabi by using android-ndk-r16b
      // ndkVersion = '16.1.4479499'
      ```
-  3. Open `Android/MMKV` project in Android Studio and start building, or you can do it in the terminal:
-    
-     ```bash
-     cd Android/MMKV
-     ./gradlew build
+     If you need to support lower API level, change the root `build.gradle`'s `minSdkVersion` variable:
+  
+     ```groovy
+     ext {
+         minSdkVersion = 21 // change this to whatever you like
+         ....
+     }
+     ```
+     
+  3. Open `Android/MMKV` project in Android Studio, select the '**MMKV:mmkv [buildAndPublishToLocalMaven]**' gradle task, click the **Run** button to start building. The resulting package should be found in your `$HOME/.m2/repository/com/tencent/mmkv/$version` directory. You can add this to your App's build.gradle to verify that.
+
+     ```groovy
+     repositories {
+         mavenLocal()
+         ....
+     }
      ```
   4. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
   5. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
