@@ -16,8 +16,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
      ```groovy
      dependencies {
-         implementation 'com.tencent:mmkv:1.3.6'
-         // replace "1.3.6" with any available version
+         implementation 'com.tencent:mmkv:1.3.7'
+         // replace "1.3.7" with any available version
      }
      ```
 
@@ -26,8 +26,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
       ```groovy
       dependencies {
-          implementation 'com.tencent:mmkv-shared:1.3.6'
-          // replace "1.3.6" with any available version
+          implementation 'com.tencent:mmkv-shared:1.3.7'
+          // replace "1.3.7" with any available version
       }
       ```
 
