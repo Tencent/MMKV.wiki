@@ -60,8 +60,8 @@ You can integrate MMKV by source.
 
   Note: 
   - you may consider adding MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
-  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared ……"`.
-  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"arguments": "…… -fvisibility=default ……"`.
+  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1`.
+  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "…… -fvisibility=default ……"`.
 
 * Add the following lines to `oh-package.json5` on your app module.
 
