@@ -86,7 +86,9 @@ You can integrate MMKV by pre-built HAR.
   ```
 
 * Open the MMKV project in `path/to/mmkv/OpenHarmony`, open the **Product** window and select **Build Mode** to "release"; Select `MMKV` module, in the menu select `Build` -> `Make Module 'MMKV'`, export the build result as "MMKV.har" to your project folder. 
-  > By default MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`.
+  - you may consider adding MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
+  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1`.
+  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "…… -fvisibility=default ……"`. Note that this will increase the binary size a little bit.
 
 * Add the following lines to `oh-package.json5` on your app module.
 
