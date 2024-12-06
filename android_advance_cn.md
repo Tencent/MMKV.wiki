@@ -75,7 +75,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
     ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv_2";
-    String rootDir = MMKV.initialize(dir);
+    String rootDir = MMKV.initialize(this, dir);
     Log.i("MMKV", "mmkv root: " + rootDir);
     ```
 
@@ -92,7 +92,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
     ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";
-    MMKV.initialize(dir, new MMKV.LibLoader() {
+    MMKV.initialize(this, dir, new MMKV.LibLoader() {
         @Override
         public void loadLibrary(String libName) {
             ReLinker.loadLibrary(MyApplication.this, libName);
