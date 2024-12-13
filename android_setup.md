@@ -5,12 +5,14 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ### Prerequisites
 
-* API level 23 and above are supported.
-* NDK r16b and above (should you choose to build MMKV from source)
+* API level 23 and above are supported. If you want API level 21~22 support, use 1.3.x LTS series.
+* ARM64 required. If you want 32-bit support, use 1.3.x LTS series.
+* NDK r26d and above (should you choose to build MMKV from source)
 
 ### Installation
 * **Via Maven**  
-  Starting from v1.2.8, MMKV has been **migrated to Maven Central**. Older versions (<= v1.2.7) are still available on JCenter.  
+  Starting from v1.2.8, MMKV has been **migrated to Maven Central**. Older versions (<= v1.2.7) are still available on JCenter.
+  Starting from v2.0.0, MMKV **no longer supports 32-bit** arch and API level 22 or 21, if you want 32-bit or API level 21~22, use v1.3.x LTS series.  
 
   1. Add the following lines to `build.gradle` on your app module:
 

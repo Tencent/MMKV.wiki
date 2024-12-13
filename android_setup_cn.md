@@ -5,13 +5,16 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ### 基本要求
 
-* MMKV 支持 API level 23 及以上平台；
-* MMKV 需使用 NDK r16b 或以上进行编译 (通过源码引入 MMKV 的话)
+* MMKV 支持 API level 23 及以上平台；如需支持 API level 21~22, 请使用 v1.3.x LTS 版本。
+* MMKV 支持 ARM64 架构；如需支持 32-bit 架构，请使用 v1.3.x LTS 版本。
+* MMKV 需使用 NDK r26d 或以上进行编译 (通过源码引入 MMKV 的话)
 
 ### 安装引入
 * **通过 Maven**（推荐）  
 
   从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
+  从 v2.0.0 起, MMKV **去掉了 32-bit 架构的支持**、API level 22 以下的支持, 如有这类需求，请使用 v1.3.x LTS 版本。  
+
   1. 在 App 模块的 `build.gradle` 文件里添加:
 
      ```groovy
