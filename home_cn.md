@@ -27,6 +27,7 @@ dependencies {
 }
 ```
 从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
+从 v2.0.0 起, MMKV **去掉了 32-bit 架构的支持**、API level 22 以下的支持, 如有这类需求，请使用 v1.3.x LTS 版本。  
 更多安装指引参考 [Android Setup](android_setup_cn)。
 
 ### 快速上手

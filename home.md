@@ -33,6 +33,7 @@ dependencies {
 ```
 
 Starting from v1.2.8, MMKV has been **migrated to Maven Central**. Older versions (<= v1.2.7) are still available on JCenter.  
+Starting from v2.0.0, MMKV **no longer supports 32-bit** arch and API level 22 or 21, if you want 32-bit or API level 21~22, use v1.3.x LTS series.  
 For other installation options, see [Android Setup](android_setup).
 
 ### Quick Tutorial
