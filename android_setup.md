@@ -35,7 +35,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
 
 * **Build from Source**  
-   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. And **armv7** is droped from (v1.3.5~v1.3.6) v2.0+, along with the API level been bumped to **API level 23**. If you need to support armeabi, armv7 or lower API level, you should build MMKV from the source.  
+   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. And **armv7** is droped from (v1.3.5~v1.3.6) v2.0+, along with the API level been bumped to **API level 23**. If you need to support armeabi, armv7 or lower API level, you could build MMKV from the source.  
 
   1. Getting source code from the git repository:
   
