@@ -21,7 +21,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
    ```bash
    cd POSIX/golang
-   cmake . -DCMAKE_INSTALL_PREFIX=.
+   cmake . -DCMAKE_INSTALL_PREFIX=. -DCMAKE_BUILD_TYPE=Release
    make -j8 install
    ```
    The MMKV package is now installed in `tencent.com/mmkv` under the current directory.  
@@ -30,7 +30,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    * Note: If you want to install MMKV other than the source directory, you can set `CMAKE_INSTALL_PREFIX` when running cmake:
 
    ```bash
-   cmake . -DCMAKE_INSTALL_PREFIX=/path/to/your/project/packages
+   cmake . -DCMAKE_INSTALL_PREFIX=/path/to/your/project/packages -DCMAKE_BUILD_TYPE=Release
    make -j8 install
    ```
    Or, you can just copy the generated directory `tencent.com/mmkv` to your project.
