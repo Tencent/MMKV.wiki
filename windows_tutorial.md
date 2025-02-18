@@ -194,9 +194,9 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
-1. **Using in other modules/3rd lib/SDK without initialization**
+1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
-2. **Make customizing root directory easy**
+2. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
 ```c++
