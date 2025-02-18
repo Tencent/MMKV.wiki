@@ -194,6 +194,21 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   ```
 * 过期间隔的**单位是秒**。你可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
 
+## NameSpace
+自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
+
+1. **无需初始化即可在其他模块/第三方库/SDK中使用**  
+   之前 MMKV 要求使用前必须初始化，在多库场景中难以确保初始化状态及根目录配置。通过命名空间功能，第三方库可直接使用 MMKV 而无需初始化，也无需配置全局根目录。
+
+2. **简化 MMKV 实例组的根目录定制**  
+   通过命名空间可轻松管理一组 MMKV 实例的存储路径。
+
+```c++
+  std::string rootDir = "/tmp/mmkv_namespace";
+  auto ns = MMKV::nameSpace(rootDir);
+  auto kv = ns.mmkvWithID(mmapID);
+```
+
 ## 下一步
 * [MMKV 原理](design)
 * [MMKV for Python](python_setup_cn)

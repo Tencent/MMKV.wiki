@@ -204,6 +204,29 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+## NameSpace
+自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
+
+1. **无需初始化即可在其他模块/第三方库/SDK中使用**  
+   之前 MMKV 要求使用前必须初始化，在多库场景中难以确保初始化状态及根目录配置。通过命名空间功能，第三方库可直接使用 MMKV 而无需初始化，也无需配置全局根目录。
+
+2. **修复自定义根目录下的文件命名错误**  
+   历史版本中 Android/OHOS 平台的 MMKV 错误地将 mmapKey 作为 mmapID 使用，这在命名空间功能中会产生问题。自 v2.1.0 起，MMKV 将尝试自动迁移修复此问题。
+
+3. **简化 MMKV 实例组的根目录定制**  
+   通过命名空间可轻松管理一组 MMKV 实例的存储路径。
+
+```java
+  // 示例代码
+  final String nsRoot = getFilesDir().getAbsolutePath() + "/mmkv_namespace";
+  final NameSpace ns = MMKV.nameSpace(nsRoot);
+  MMKV mmkv = ns.mmkvWithID("test_namespace");
+```
+
+**重要说明**：  
+- 这是**破坏性变更**，建议先升级到**支持自定义目录正向兼容**的 v2.0.2/v1.3.11 版本  
+- 升级路径：v2.0.2/v1.3.11 → v2.1.0+（确保平滑过渡）
+
 ## 下一步
 * [MMKV 原理](design)
 * [Android 多进程设计与实现](android_ipc)

@@ -272,5 +272,25 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
   static const int ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+## NameSpace
+Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+1. **Using in other modules/3rd lib/SDK without initialization**
+   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+2. **Fix the incorrect file naming in custom root directory**
+   Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
+3. **Make customizing root directory easy**
+   Using NameSpace you can customize the root directory of a group of MMKV instances easily.
+
+```dart
+  final path = await getApplicationDocumentsDirectory();
+  final rootPath = "${path.path}/mmkv_namespace";
+  final ns = MMKV.nameSpace(rootPath);
+  final kv = ns.mmkv("test_namespace");
+```
+
+**Important Note**：  
+- This is a **breaking change** for Android/OHOS platforms. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
+- Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+
 ## Change Log
 Check out the [CHANGELOG.md](https://github.com/Tencent/MMKV/blob/master/flutter/CHANGELOG.md) for details of change history.

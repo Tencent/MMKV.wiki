@@ -181,5 +181,21 @@ There're some settings on MMKV that tune things to suit your need.
   };
   ```
 
+## NameSpace
+Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+1. **Using in other modules/3rd lib/SDK without initialization**
+   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+2. **Make customizing root directory easy**
+   Using NameSpace you can customize the root directory of a group of MMKV instances easily.
+
+```objective-c
+  NSArray *paths = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
+  auto libraryPath = (NSString *) [paths firstObject];
+  auto rootDir = [libraryPath stringByAppendingPathComponent:@"mmkv_namespace"];
+
+  MMKVNameSpace *ns = [MMKV nameSpace:rootDir];
+  MMKV *kv = [ns mmkvWithID:@"test_namespace"];
+```
+
 ## What's Next
 * [iOS Performence](iOS_benchmark)

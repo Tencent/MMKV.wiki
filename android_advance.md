@@ -205,5 +205,24 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+## NameSpace
+Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+1. **Using in other modules/3rd lib/SDK without initialization**
+   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+2. **Fix the incorrect file naming in custom root directory**
+   Historically MMKV for Android mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
+3. **Make customizing root directory easy**
+   Using NameSpace you can customize the root directory of a group of MMKV instances easily.
+
+```java
+  final String nsRoot = getFilesDir().getAbsolutePath() + "/mmkv_namespace";
+  final NameSpace ns = MMKV.nameSpace(nsRoot);
+  MMKV mmkv = ns.mmkvWithID("test_namespace");
+```
+
+**Important Note**：  
+- This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
+- Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+
 ## What's Next
 * [Android Performence](android_benchmark)
