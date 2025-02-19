@@ -206,11 +206,14 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   ```
 
 ## NameSpace
-Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
+
 1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+
 2. **Fix the incorrect file naming in custom root directory**  
    Historically MMKV for Android mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
+
 3. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
@@ -220,9 +223,37 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   MMKV mmkv = ns.mmkvWithID("test_namespace");
 ```
 
-**Important Note**：  
+**Key Notes**：  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
 - Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+
+## Using in C++ code
+Starting from v2.1.0, MMKV’s C++ interface can be accessed in your C++ code. It's done by the [Prefab](https://developer.android.com/build/native-dependencies) functionality.  
+Steps to adapt:  
+
+1. **Use MMKV with share linking to libc++**  
+   Change to "com.tencent.mmkv-shared” if you previously use “com.tencent.mmkv” or “com.tencent.mmkv-static”.
+
+2. **Find and link MMKV in your CMake project**  
+
+  ```cmake
+  # Add these two lines
+  find_package(mmkv REQUIRED CONFIG)
+  target_link_libraries(your_awesome_lib mmkv::mmkv)
+  ```
+
+3. **Include MMKV header**  
+
+   ```c++
+   #include <MMKV/MMKV.h>
+   auto ns = MMKV::nameSpace(nameSpaceDir);
+   auto kv = ns.mmkvWithID("test_NDK");
+   ```
+
+**Key Notes**:  
+- This feature requires **Android Gradle Plugin 7.1+** with **Prefab support**, we recommend AGP 8+  
+- For dynamic lib conflicts, force picking “com.tencent.mmkv-shared" via `module...replacedBy...`  
+- Minimum NDK version required: **r21** (compatible with C++17 standard), MMKV is built with this [NDK version](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkv/build.gradle#L38)
 
 ## What's Next
 * [Android Performence](android_benchmark)

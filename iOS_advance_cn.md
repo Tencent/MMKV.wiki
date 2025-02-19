@@ -199,6 +199,22 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
   MMKV *kv = [ns mmkvWithID:@"test_namespace"];
 ```
 
+## Using in C++ code
+
+自 v2.1.0 版本起, 可在 C++ 代码中访问 MMKV 接口.   
+适配步骤如下：
+
+1. **引入 MMKV 头文件**  
+
+   ```c++
+   #include <MMKVCore/MMKV.h>
+   auto ns = MMKV::nameSpace(nameSpaceDir);
+   auto kv = ns.mmkvWithID("test_NAPI");
+   ```
+**注意**  
+跟其他平台不一样, 在 iOS/macOS 平台 core lib 的名字是 **MMKVCore** 而不是 **MMKV**, 这是为了避免跟 MMKV 原有的 ObjC 适配层 framework 命名冲突.
+
+
 ## 下一步
 * [MMKV 原理](design)
 * [iOS 性能对比](iOS_benchmark_cn)

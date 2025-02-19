@@ -183,8 +183,10 @@ There're some settings on MMKV that tune things to suit your need.
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+
 1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+
 2. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
@@ -196,6 +198,21 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   MMKVNameSpace *ns = [MMKV nameSpace:rootDir];
   MMKV *kv = [ns mmkvWithID:@"test_namespace"];
 ```
+
+## Using in C++ code
+
+Starting from v2.1.0, MMKV’s C++ interface can be accessed in your C++ code.   
+Steps to adapt:
+
+1. **Include MMKV header**  
+
+   ```c++
+   #include <MMKVCore/MMKV.h>
+   auto ns = MMKV::nameSpace(nameSpaceDir);
+   auto kv = ns.mmkvWithID("test_NAPI");
+   ```
+**Note**  
+Unlike other platforms, in iOS/macOS the core lib is named as **MMKVCore** instead of **MMKV** to avoid conflict of the ObjC wrapper framework of MMKV.
 
 ## What's Next
 * [iOS Performence](iOS_benchmark)

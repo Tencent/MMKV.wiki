@@ -299,9 +299,10 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
     ```
 
 ### Auto Expiration
+You can upgrade MMKV to auto key expiration. Note that this is a **breaking change**. Once upgraded to auto key expiration, the file is not valid for any older version of MMKV (<= v1.2.16) to operate correctly.
 
-* You can upgrade MMKV to auto key expiration. Note that this is a **breaking change**. Once upgraded to auto key expiration, the file is not valid for any older version of MMKV (<= v1.2.16) to operate correctly.
-* **Global Expiration**. The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
+* **Global Expiration**  
+  The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
 
   ```js
   // expire in a day
@@ -313,7 +314,9 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   // enable auto key expiration without global duration
   mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+
+* **Individual Expiration**  
+  You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```js
   // enable auto key expiration with an hour duration
@@ -340,7 +343,9 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   // set a special key that expires in an hour
   mmkv.encodeString('key_2', 'some value', MMKV.ExpireInHour);
   ```
-* The expire duration is counted **in seconds**. MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
+
+* The expire duration is counted **in seconds**  
+  MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
   
   ```dart
   static const int ExpireNever = 0;
@@ -350,12 +355,16 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   static const int ExpireInMonth = 30 * 24 * 60 * 60;
   static const int ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
+
 ## NameSpace
-Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
+
 1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+
 2. **Fix the incorrect file naming in custom root directory**  
    Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
+
 3. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
@@ -366,9 +375,51 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   let kv = ns.mmkvWithID('test_namespace');
 ```
 
-**Important Note**：  
+**Key Notes**：  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
 - Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+
+## Using in C++ code
+Starting from v2.1.0, MMKV’s C++ interface can be accessed in your C++ code. It's done by embedding public headers in the OHPM archives.  
+Steps to adapt:
+
+1. **Verify MMKV has public headers**  
+   After `ohpm install`, cd to the module you embedded MMKV, for example *entry*, and check if this folder exists:  
+   `path/to/entry/oh_modules/@tencent/mmkv/include/MMKV`
+
+2. **Find and link MMKV in your CMake project**  
+
+  ```cmake
+  # Add these lines
+  set(MODULE_ROOT_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../../..)
+  
+  # project/entry/oh_modules/@tencent/mmkv
+  set(MMKV_MODULE_PATH ${MODULE_ROOT_PATH}/oh_modules/@tencent/mmkv)
+  # project/entry/oh_modules/@tencent/mmkv/include
+  set(MMKV_INCLUDE_PATH ${MMKV_MODULE_PATH}/include)
+  # project/entry/oh_modules/@tencent/mmkv/libs/arm64-v8a
+  set(MMKV_LIB_PATH ${MMKV_MODULE_PATH}/libs/${OHOS_ARCH})
+
+  # setup mmkv include path
+  target_include_directories(entry PRIVATE ${MMKV_INCLUDE_PATH})
+
+  # setup mmkv lib path
+  add_library(mmkv SHARED IMPORTED)
+  if (EXISTS ${MMKV_LIB_PATH}/libmmkv.so)
+      set_target_properties(mmkv PROPERTIES IMPORTED_LOCATION ${MMKV_LIB_PATH}/libmmkv.so)
+  else()
+      message(FATAL_ERROR "Can't find libmmkv.so in @tencent/mmkv module:${MMKV_MODULE_PATH}, check if \"ohpm install @tencent/mmkv\" fail!")
+  endif()
+  target_link_libraries(entry PRIVATE mmkv)
+  ```
+
+3. **Include MMKV header**  
+
+   ```c++
+   #include <MMKV/MMKV.h>
+   auto ns = MMKV::nameSpace(nameSpaceDir);
+   auto kv = ns.mmkvWithID("test_NAPI");
+   ```
 
 ## Change Log
 Check out the [CHANGELOG.md](https://github.com/Tencent/MMKV/blob/master/OpenHarmony/MMKV/CHANGELOG.md) for details of change history.

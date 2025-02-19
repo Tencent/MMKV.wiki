@@ -227,6 +227,34 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
 - 这是**破坏性变更**，建议先升级到**支持自定义目录正向兼容**的 v2.0.2/v1.3.11 版本  
 - 升级路径：v2.0.2/v1.3.11 → v2.1.0+（确保平滑过渡）
 
+## 在 C++ 代码中使用  
+自 v2.1.0 版本起，可通过 [Prefab](https://developer.android.com/build/native-dependencies) 功能在 C++ 代码中访问 MMKV 接口。  
+适配步骤如下：
+
+1. **使用共享链接 libc++ 的 MMKV**  
+   若之前使用 `com.tencent.mmkv` 或 `com.tencent.mmkv-static`，需改为 `com.tencent.mmkv-shared`。
+
+2. **在 CMake 项目中链接 MMKV**  
+
+   ```cmake
+   # 添加以下两行
+   find_package(mmkv REQUIRED CONFIG)
+   target_link_libraries(your_awesome_lib mmkv::mmkv)
+   ```
+
+3. **引入 MMKV 头文件**  
+
+   ```c++
+   #include <MMKV/MMKV.h>
+   auto ns = MMKV::nameSpace(nameSpaceDir);  // 创建命名空间
+   auto kv = ns.mmkvWithID("test_NDK");      // 获取指定ID的MMKV实例
+   ```
+
+**关键说明**：  
+- 此功能依赖 Android Gradle Plugin 7.1+ 的 Prefab 支持，推荐升级到 AGP 8+  
+- 若遇动态库冲突，可通过 `module...replacedBy...` 强制使用 "com.tencent.mmkv-shared"  
+- NDK 最低要求版本为 r21（兼容 C++17 标准）, 可参考 MMKV 所用的 [NDK 版本](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkv/build.gradle#L38)
+
 ## 下一步
 * [MMKV 原理](design)
 * [Android 多进程设计与实现](android_ipc)
