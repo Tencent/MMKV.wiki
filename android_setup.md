@@ -63,7 +63,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      }
      ```
      
-  3. Open `Android/MMKV` project in Android Studio, select the '**MMKV:mmkv [buildAndPublishToLocalMaven]**' gradle task, click the **Run** button to start building. The resulting package should be found in your `$HOME/.m2/repository/com/tencent/mmkv/$version` directory. You can add this to your App's build.gradle to verify that.
+  3. Open `Android/MMKV` project in Android Studio, select the '**MMKV:mmkv [publishToMavenLocal]**' gradle task, click the **Run** button to start building. The resulting package should be found in your `$HOME/.m2/repository/com/tencent/mmkv/$version` directory. You can add this to your App's build.gradle to verify that.  
+     For v2.0.x or v1.3.x and bellow, the gradle task is '**MMKV:mmkv [buildAndPublishToLocalMaven]**’.
 
      ```groovy
      repositories {
@@ -71,8 +72,8 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
          ....
      }
      ```
-  4. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
-  5. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
+  5. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
+  6. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
 

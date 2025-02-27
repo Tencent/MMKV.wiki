@@ -62,7 +62,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
      }
      ```
      
-  3. 用 Android Studio 打开目录 `Android/MMKV`，选择 '**MMKV:mmkv [buildAndPublishToLocalMaven]**' gradle 任务，点击“运行”按钮开始编译。如无异常结果会放到这个目录： `$HOME/.m2/repository/com/tencent/mmkv/$version`。可以在你 App 的 build.gradle 加上以下几行进行验证：
+  3. 用 Android Studio 打开目录 `Android/MMKV`，选择 '**MMKV:mmkv [publishToMavenLocal]**' gradle 任务，点击“运行”按钮开始编译。如无异常结果会放到这个目录： `$HOME/.m2/repository/com/tencent/mmkv/$version`。可以在你 App 的 build.gradle 加上以下几行进行验证。  
+     对于 v2.0.x / v1.3.x 及以下版本，gradle 任务是'**MMKV:mmkv [buildAndPublishToLocalMaven]**'。
 
      ```groovy
      repositories {
@@ -70,8 +71,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
          ....
      }
      ```
-  4. 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
-  5. 如果你确定不需要 MMKV for Flutter 功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_FLUTTER `，以减小一些二进制大小。
+  5. 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
+  6. 如果你确定不需要 MMKV for Flutter 功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_FLUTTER `，以减小一些二进制大小。
 
 ## 下一步
 
