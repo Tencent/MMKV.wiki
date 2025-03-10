@@ -9,7 +9,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * Setup MMKV on App startup, say in your `main()`, add these codes:
 
   ```c++
-  #include "MMKV.h"
+  #include <MMKV/MMKV.h>
 
   int main() {
       std::string rootDir = getYourAppDocumentDir();
