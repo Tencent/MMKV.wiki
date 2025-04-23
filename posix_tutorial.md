@@ -13,7 +13,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
   int main() {
       std::string rootDir = getYourAppDocumentDir();
-      mmkv::MMKV::initializeMMKV(rootDir);
+      MMKV::initializeMMKV(rootDir);
       //...
   }
   ```
@@ -23,7 +23,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * MMKV has a **global instance**, that can be used directly:
 
    ```c++
-  auto mmkv = mmkv::MMKV::defaultMMKV();
+  auto mmkv = MMKV::defaultMMKV();
 
   mmkv->set(true, "bool");
   std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
@@ -58,7 +58,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * **Deleting & Querying**:
 
   ```c++
-  auto kv = mmkv::MMKV::defaultMMKV();
+  auto kv = MMKV::defaultMMKV();
        
   mmkv->removeValueForKey("bool");
   std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
@@ -76,14 +76,14 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * If different modules/logics need **isolated storage**, you can also create your own MMKV instance separately:
 
   ```c++
-  auto mmkv = mmkv::MMKV::mmkvWithID("MyID");
+  auto mmkv = MMKV::mmkvWithID("MyID");
   mmkv->set(true, "bool");
   ```
 
 * If **multi-process accessing** is needed, you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
   ```c++
-  auto mmkv = mmkv::MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
+  auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
   mmkv->set(true, "bool");
   ```
 
@@ -117,7 +117,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     }
     int main() {
         std::string rootDir = getYourAppDocumentDir();
-        mmkv::MMKV::initializeMMKV(rootDir, MMKVLogInfo, MyLogHandler);
+        MMKV::initializeMMKV(rootDir, MMKVLogInfo, MyLogHandler);
         //...
     }
     ```
@@ -129,7 +129,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```c++
     int main() {
         std::string rootDir = getYourAppDocumentDir();
-        mmkv::MMKV::initializeMMKV(rootDir, MMKVLogNone);
+        MMKV::initializeMMKV(rootDir, MMKVLogNone);
         //...
     }
     ```
@@ -140,16 +140,16 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
     ```c++
     std::string rootDir = "/tmp/mmkv_backup";
-    auto ret = mmkv::MMKV::backupOneToDirectory(mmapID, rootDir);
+    auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
     // backup one instance
-    var ret = mmkv::MMKV.backupOneToDirectory(mmapID, backupRootDir);
+    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
     // backup all instances
-    auto count = mmkv::MMKV::backupAllToDirectory(rootDir);
+    auto count = MMKV::backupAllToDirectory(rootDir);
 
     // restore one instance
-    ret = mmkv::MMKV::restoreOneFromDirectory(mmapID, rootDir);
+    ret = MMKV::restoreOneFromDirectory(mmapID, rootDir);
     // restore all instances
-    count = mmkv::MMKV::restoreAllFromDirectory(rootDir);
+    count = MMKV::restoreAllFromDirectory(rootDir);
     ```
 
 ### Auto Expiration
@@ -205,7 +205,7 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
 
 ```c++
   std::string rootDir = "/tmp/mmkv_namespace";
-  auto ns = mmkv::MMKV::nameSpace(rootDir);
+  auto ns = MMKV::nameSpace(rootDir);
   auto kv = ns.mmkvWithID(mmapID);
 ```
 
