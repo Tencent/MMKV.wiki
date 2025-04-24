@@ -1,6 +1,6 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
-[![Release Version](https://img.shields.io/badge/release-2.1.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Release Version](https://img.shields.io/badge/release-2.2.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
 [![Platform](https://img.shields.io/badge/Platform-%20HarmonyOS%20NEXT-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's now available on **HarmonyOS NEXT**.
@@ -40,7 +40,7 @@ Or, you can add it to your project manually.
 
   ```json
   "dependencies": {
-      "@tencent/mmkv": "2.1.0",
+      "@tencent/mmkv": "2.2.0",
   }
   ```
 * Then run
@@ -357,13 +357,13 @@ You can upgrade MMKV to auto key expiration. Note that this is a **breaking chan
   ```
 
 ## NameSpace
-Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
+Starting from v2.2.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
 
 1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
 
 2. **Fix the incorrect file naming in custom root directory**  
-   Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
+   Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.2.0, MMKV will try to migrate them back to normal when possible.
 
 3. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
@@ -377,10 +377,10 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
 
 **Key Notes**：  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
-- Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+- Upgrade path: v2.0.2/v1.3.11 → v2.2.0+ (make sure a smooth upgrade)
 
 ## Using in C++ code
-Starting from v2.1.0, MMKV’s C++ interface can be accessed in your C++ code. It's done by embedding public headers in the OHPM archives.  
+Starting from v2.2.0, MMKV’s C++ interface can be accessed in your C++ code. It's done by embedding public headers in the OHPM archives.  
 Steps to adapt:
 
 1. **Verify MMKV has public headers**  

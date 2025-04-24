@@ -22,8 +22,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ```groovy
 dependencies {
-    implementation 'com.tencent:mmkv:2.1.0'
-    // replace "2.1.0" with any available version
+    implementation 'com.tencent:mmkv:2.2.0'
+    // replace "2.2.0" with any available version
 }
 ```
 从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
