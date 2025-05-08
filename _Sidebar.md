@@ -12,8 +12,6 @@
   * [Android 使用教程](android_tutorial_cn)
   * [Android 进阶教程](android_advance_cn)
   * [Android 性能对比](android_benchmark_cn)
-  * [MMKV 原理](design)
-  * [MMKV for Android 多进程设计与实现](android_ipc)
   * [Android API 参考文档 | JavaDoc](https://javadoc.io/doc/com.tencent/mmkv)
 
 ## iOS
@@ -28,7 +26,6 @@
   * [iOS 使用教程](iOS_tutorial_cn)
   * [iOS 进阶教程](iOS_advance_cn)
   * [iOS 性能对比](iOS_benchmark_cn)
-  * [MMKV 原理](design)
 
 ## Windows
 * In English
@@ -37,7 +34,6 @@
 * 中文
   * [Windows 安装教程](windows_setup_cn)
   * [Windows 使用教程](windows_tutorial_cn)
-  * [MMKV 原理](design)
   
 ## POSIX
 * In English
@@ -46,7 +42,6 @@
 * 中文
   * [POSIX 安装教程](posix_setup_cn)
   * [POSIX 使用教程](posix_tutorial_cn)
-  * [MMKV 原理](design)
 
 * Golang
   * [Golang Tutorial](golang_setup)
@@ -60,6 +55,14 @@
 
 ## HarmonyOS NEXT
 * [HarmonyOS NEXT Tutorial](ohos_setup)
+
+## Design
+* In English
+  * [The design of MMKV](design_eng)
+  * [Android Multi-Process Design and Implementation](android_ipc_eng)
+* 中文
+  * [MMKV 原理](design)
+  * [MMKV for Android 多进程设计与实现](android_ipc)
 
 ## FAQ
 

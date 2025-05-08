@@ -204,3 +204,6 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   auto ns = MMKV::nameSpace(rootDir);
   auto kv = ns.mmkvWithID(mmapID);
 ```
+
+## Next
+* [The design of MMKV](design_eng)

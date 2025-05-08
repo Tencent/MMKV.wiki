@@ -210,4 +210,5 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
 ```
 
 ## Next
+* [The design of MMKV](design_eng)
 * [MMKV for Python](python_setup)
