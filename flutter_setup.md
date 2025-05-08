@@ -1,6 +1,6 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
-[![Release Version](https://img.shields.io/badge/release-2.2.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Release Version](https://img.shields.io/badge/release-2.2.2-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
 [![Platform](https://img.shields.io/badge/Platform-%20Android%20%7C%20iOS-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android** and **iOS**.
@@ -26,11 +26,11 @@ Add the following lines to `pubspec.yaml` on your app module. Then run `flutter 
 
 ```yaml
 dependencies:
-  mmkv: ">=2.2.0"
+  mmkv: ">=2.2.2"
   ...
 ```
 
-If you already include MMKV native lib in your App, you need to upgrade to a version newer than v2.2.0.  
+If you already include MMKV native lib in your App, you need to upgrade to a version newer than v2.2.2.  
 
 #### iOS  
 Starting from v1.3.5, there's **no need** to change the plugin name 'mmkv' to 'mmkvflutter'. You should remove the script (`fix_mmkv_plugin_name()`) previously added in your Podfile. 
@@ -273,11 +273,11 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
   ```
 
 ## NameSpace
-Starting from v2.2.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
+Starting from v2.2.2, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
 1. **Using in other modules/3rd lib/SDK without initialization**  
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
 2. **Fix the incorrect file naming in custom root directory**  
-   Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.2.0, MMKV will try to migrate them back to normal when possible.
+   Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.2.2, MMKV will try to migrate them back to normal when possible.
 3. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
@@ -290,7 +290,7 @@ Starting from v2.2.0, MMKV supports the NameSpace feature. It’s primarily desi
 
 **Important Note**：  
 - This is a **breaking change** for Android/OHOS platforms. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
-- Upgrade path: v2.0.2/v1.3.11 → v2.2.0+ (make sure a smooth upgrade)
+- Upgrade path: v2.0.2/v1.3.11 → v2.2.2+ (make sure a smooth upgrade)
 
 ## Change Log
 Check out the [CHANGELOG.md](https://github.com/Tencent/MMKV/blob/master/flutter/CHANGELOG.md) for details of change history.

@@ -5,8 +5,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ### Prerequisites
 
-* Apps using MMKV can target: iOS 12.0 or later, macOS 10.13 or later, WatchOS 4.0 or later.
-* Xcode 15.0 or later.
+* Apps using MMKV can target: iOS 13.0 or later, macOS 10.15 or later, WatchOS 6.0 or later.
 
 ### Installation
 
