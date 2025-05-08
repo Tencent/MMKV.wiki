@@ -250,4 +250,4 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
 
 ## Next
-* [The design of MMKV](design_eng)
+* [MMKV Design](design_eng)

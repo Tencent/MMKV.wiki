@@ -216,4 +216,4 @@ Unlike other platforms, in iOS/macOS the core lib is named as **MMKVCore** inste
 
 ## What's Next
 * [iOS Performence](iOS_benchmark)
-* [The design of MMKV](design_eng)
+* [MMKV Design](design_eng)

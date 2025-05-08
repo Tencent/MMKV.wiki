@@ -290,4 +290,4 @@ Native Buffer is a memory buffer created in native, wrapped as `MMBuffer` in gol
   kv.SetStringExpire("some value", "key_2", 60 * 60);
   ```
 ## Next
-* [The design of MMKV](design_eng)
+* [MMKV Design](design_eng)

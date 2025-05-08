@@ -1,4 +1,4 @@
-# MMKV Principles  
+# MMKV Design  
 
 ## Memory Preparation  
 By using `mmap` to memory-map a file, MMKV provides a memory block that can be written to at any time. The application writes data directly into this memory block, while the operating system handles writing the data back to the file. This ensures data integrity even if the app crashes.  

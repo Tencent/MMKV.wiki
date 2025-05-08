@@ -256,6 +256,6 @@ Steps to adapt:
 - Minimum NDK version required: **r21** (compatible with C++17 standard), MMKV is built with this [NDK version](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkv/build.gradle#L38)
 
 ## What's Next
-* [The design of MMKV](design_eng)
+* [MMKV Design](design_eng)
 * [Android Performence](android_benchmark)
 * [Android Multi-Process Design and Implementation](android_ipc_eng)

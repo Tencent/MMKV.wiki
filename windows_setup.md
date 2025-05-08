@@ -53,3 +53,4 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ## What's next
 
 * [Windows Tutorial](windows_tutorial)
+* [MMKV Design](design_eng)

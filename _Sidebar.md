@@ -58,7 +58,7 @@
 
 ## Design
 * In English
-  * [The design of MMKV](design_eng)
+  * [MMKV Design](design_eng)
   * [Android Multi-Process Design and Implementation](android_ipc_eng)
 * 中文
   * [MMKV 原理](design)

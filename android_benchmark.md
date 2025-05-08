@@ -19,5 +19,5 @@ We test MMKV side-by-side with SharedPreferences & SQLite, repeating each operat
   (Running on HUAWEI Mate 20 Pro 128G, Android 10. Repeating each operation 1k times. Counting in milliseconds.)
 
 ## Next
-* [The design of MMKV](design_eng)
+* [MMKV Design](design_eng)
 * [Android Multi-Process Design and Implementation](android_ipc_eng)
