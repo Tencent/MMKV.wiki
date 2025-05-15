@@ -224,8 +224,8 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
 ```
 
 **Key Notes**：  
-- This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11 first** with **forward support** of normal MMKV in a custom directory.
-- Upgrade path: v2.0.2/v1.3.11 → v2.1.0+ (make sure a smooth upgrade)
+- This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11+ first** with **forward support** of normal MMKV in a custom directory.
+- Upgrade path: v2.0.2/v1.3.11+ → v2.1.0+ (make sure a smooth upgrade)
 
 ## Using in C++ code
 Starting from v2.1.0, MMKV’s C++ interface can be accessed in your C++ code. It's done by the [Prefab](https://developer.android.com/build/native-dependencies) functionality.  
