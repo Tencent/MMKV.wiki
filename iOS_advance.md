@@ -69,7 +69,7 @@ There're some settings on MMKV that tune things to suit your need.
     auto path = [MMKV mmkvBasePath];
     path = [path stringByDeletingLastPathComponent];
     path = [path stringByAppendingPathComponent:@"mmkv_3"];
-    auto mmkv = [MMKV mmkvWithID:@"test/case1" relativePath:path];
+    auto mmkv = [MMKV mmkvWithID:@"test/case1" rootPath:path];
     ```
 
 ### Encryption
@@ -87,12 +87,12 @@ There're some settings on MMKV that tune things to suit your need.
 	MMKV *kv = [MMKV mmkvWithID:mmapID cryptKey:nullptr];
 	
 	NSData *key_1 = [@"Key_seq_1" dataUsingEncoding:NSUTF8StringEncoding];
-	// change from unencrypted to encrypted
+	// change from unencrypted to encrypted with AES-128 key length
 	[kv reKey:key_1];
 
-	NSData *key_2 = [@"Key_seq_2" dataUsingEncoding:NSUTF8StringEncoding];
-	// change encryption key
-	[kv reKey:key_2];
+	NSData *key_2 = [@"Key_Seq_Very_Looooooooong" dataUsingEncoding:NSUTF8StringEncoding];
+	// change encryption key with AES-256 key length
+	[kv reKey:key_2 aes256:YES];
 
 	// change from encrypted to unencrypted
 	[kv reKey:nullptr];

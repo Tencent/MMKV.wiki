@@ -13,7 +13,7 @@
   Yes, MMKV works perfectly in Java and Kotlin. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt).
 
 * What kind of encryption algorithm does MMKV use?  
-  MMKV uses **AES CFB-128** for encryption and decryption, using OpenSSL's implementation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by an append-only operation. Stream encryption algorithms like CFB are more suitable.
+  MMKV uses **AES CFB-128/256** for encryption and decryption, using OpenSSL's implementation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by an append-only operation. Stream encryption algorithms like CFB are more suitable.
 
 * What're MMKV's limitations?  
   MMKV works perfectly well in most cases, the size and length of keys and values are unlimited. However, since MMKV caches everything in memory if the total size is too big (like 100M+), App may receive a memory warning. And write speed might slow down when a full write-back is needed.

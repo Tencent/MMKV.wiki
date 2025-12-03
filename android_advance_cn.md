@@ -60,11 +60,11 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 	// an unencrypted MMKV instance
    MMKV kv = MMKV.mmkvWithID(mmapID, MMKV.SINGLE_PROCESS_MODE, null);
 	
-	// change from unencrypted to encrypted
+	// change from unencrypted to encrypted with AES-128 key length
    kv.reKey("Key_seq_1");
 
-	// change encryption key
-   kv.reKey("Key_seq_2");
+	// change encryption key with AES-256 key length
+   kv.reKey("Key_Seq_Very_Looooooooong", true);
 
 	// change from encrypted to unencrypted
 	kv.reKey(null);
