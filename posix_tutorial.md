@@ -135,7 +135,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file. Should you worry about information leaking, you can choose to encrypt MMKV.
+* By default MMKV stores all key-values in plain text on file. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. The key length determines the algorithm: keys up to 16 bytes use AES-128, longer keys (or explicitly passing `aes256 = true`) use AES-256. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. The key length determines the algorithm: keys up to 16 bytes use AES-128, longer keys (or explicitly passing `aes256 = true`) use AES-256.
 
   ```c++
   std::string cryptKey = "My-Encrypt-Key";

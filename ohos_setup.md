@@ -219,7 +219,7 @@ Due to the current limitation of NAPI runtime, we **can't efficiently** redirect
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
 
     ```js
     let encryptKey = 'MyEncryptKey';

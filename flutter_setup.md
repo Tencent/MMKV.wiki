@@ -164,7 +164,7 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
     final rootDir = await MMKV.initialize(logLevel: MMKVLogLevel.None);
     ```
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV.
+* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
 
     ```dart
     final encryptKey = 'MyEncryptKey';
