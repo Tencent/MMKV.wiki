@@ -52,7 +52,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Encryption
-* By default MMKV stores all key values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. The key length determines the algorithm: keys up to 16 bytes use AES-128, longer keys (or explicitly passing `aes256 = true`) use AES-256. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. The key length determines the algorithm: keys up to 16 bytes use AES-128, longer keys (or explicitly passing `aes256 = true`) use AES-256.
+* By default MMKV stores all key values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`.
 
     ```java
 	String cryptKey = "My-Encrypt-Key";

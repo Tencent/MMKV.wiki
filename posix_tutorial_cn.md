@@ -133,7 +133,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     ```
 
 ### 加密
-* MMKV 默认明文存储所有 key-value。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。密钥长度决定算法：16 字节以内使用 AES-128，更长的密钥（或显式传入 `aes256 = true`）使用 AES-256。
+* MMKV 默认明文存储所有 key-value。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。
 
   ```c++
   std::string cryptKey = "My-Encrypt-Key";
