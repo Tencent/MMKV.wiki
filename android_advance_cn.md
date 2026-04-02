@@ -231,6 +231,69 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+* 你可以关闭自动过期：
+
+  ```java
+  mmkv.disableAutoKeyExpire();
+  ```
+  **注意：** 关闭后文件格式仍保持升级状态，旧版 MMKV (<= v1.2.16) 仍然无法正常读写。
+
+* 你可以查询未过期的 key：
+
+  ```java
+  long nonExpiredCount = mmkv.countNonExpiredKeys();
+  String[] nonExpiredKeys = mmkv.allNonExpiredKeys();
+  ```
+
+### 实例工具
+* MMKV 提供了多个实用方法用于查询和管理实例：
+
+    ```java
+    MMKV mmkv = MMKV.defaultMMKV();
+
+    // 大小信息
+    long totalSize = mmkv.totalSize();
+    long actualSize = mmkv.actualSize();
+    long keyCount = mmkv.count();
+
+    // 从另一个实例导入
+    MMKV other = MMKV.mmkvWithID("other");
+    mmkv.importFrom(other);
+
+    // 手动同步到文件
+    mmkv.sync();
+    mmkv.async();
+
+    // 大量删除后回收磁盘空间
+    mmkv.trim();
+
+    // 清除所有数据但保留文件空间（以便重用）
+    mmkv.clearAllWithKeepingSpace();
+    ```
+
+### 文件管理
+* 你可以检查、验证和删除 MMKV 存储文件：
+
+    ```java
+    // 检查 MMKV 文件是否存在
+    boolean exists = MMKV.checkExist("MyID");
+
+    // 验证文件完整性
+    boolean valid = MMKV.isFileValid("MyID");
+
+    // 删除 MMKV 存储文件
+    MMKV.removeStorage("MyID");
+    ```
+
+### 只读模式
+* 自 v2.4.0 起，你可以以**只读模式**打开 MMKV 实例。任何写入操作将被静默忽略。
+
+    ```java
+    MMKV mmkv = MMKV.mmkvWithID("MyID", MMKV.READ_ONLY_MODE);
+    // 或结合多进程模式
+    MMKV mmkv = MMKV.mmkvWithID("MyID", MMKV.MULTI_PROCESS_MODE | MMKV.READ_ONLY_MODE);
+    ```
+
 ### 写入前比较
 * 自 v2.4.0 起，你可以开启 `enableCompareBeforeSet()` 来减少不必要的写入操作。开启后，MMKV 会在写入前比较新旧值，如果相同则跳过写入。
 
@@ -239,19 +302,40 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
     ```
   **注意：** `enableCompareBeforeSet()` 与加密或自动过期**不兼容**。不要在同一个 MMKV 实例上同时开启。
 
-### MMKVConfig
-* 自 v2.4.0 起，MMKV 提供了一体化的配置类 `MMKVConfig`，方便创建 MMKV 实例。
+* 你可以稍后关闭它：
 
     ```java
-    MMKVConfig config = new MMKVConfig("MyID")
-        .cryptKey("My-Encrypt-Key")
-        .mode(MMKV.MULTI_PROCESS_MODE);
+    mmkv.disableCompareBeforeSet();
+    ```
+
+### MMKVConfig
+* 自 v2.4.0 起，MMKV 提供了一体化的配置类 `MMKVConfig`，方便创建 MMKV 实例。它是一个普通的 Java 类，包含公开字段——创建后按需设置即可。
+
+    ```java
+    MMKVConfig config = new MMKVConfig();
+    config.cryptKey = "My-Encrypt-Key";
+    config.mode = MMKV.MULTI_PROCESS_MODE;
     MMKV kv = MMKV.mmkvWithID("MyID", config);
 
     // 或使用默认 MMKV 配置
     MMKVConfig defaultConfig = new MMKVConfig();
     MMKV defaultKV = MMKV.defaultMMKV(defaultConfig);
     ```
+
+  可用字段（均有合理默认值）：
+
+  | 字段 | 类型 | 默认值 | 说明 |
+  |---|---|---|---|
+  | `mode` | `int` | `SINGLE_PROCESS_MODE` | 单进程或多进程模式 |
+  | `cryptKey` | `String` | `null` | 加密密钥 |
+  | `aes256` | `boolean` | `false` | 使用 AES-256 密钥长度 |
+  | `rootPath` | `String` | `null` | 自定义根目录 |
+  | `expectedCapacity` | `long` | `0` | 初始文件大小提示 |
+  | `enableKeyExpire` | `Boolean` | `null` | `true`/`false` 开启/关闭自动过期 |
+  | `expiredInSeconds` | `int` | `0` | 默认过期间隔（秒） |
+  | `enableCompareBeforeSet` | `boolean` | `false` | 写入前比较值 |
+  | `recover` | `MMKVRecoverStrategic` | `null` | 实例级数据恢复策略 |
+  | `itemSizeLimit` | `int` | `0` | 单个 key-value 最大大小（0 = 不限） |
 
 ## NameSpace
 自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
@@ -274,6 +358,22 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
   // 获取默认命名空间（全局根目录）
   NameSpace defaultNS = MMKV.defaultNameSpace();
 ```
+
+* **在命名空间内备份和恢复：**
+
+  ```java
+  // 在命名空间内备份/恢复
+  ns.backupOneToDirectory("test_namespace", dstPath);
+  ns.restoreOneMMKVFromDirectory("test_namespace", dstPath);
+  ```
+
+* **命名空间实用方法：**
+
+  ```java
+  boolean valid = ns.isFileValid("test_namespace");
+  boolean exists = ns.checkExist("test_namespace");
+  ns.removeStorage("test_namespace");
+  ```
 
 **重要说明**：  
 - 这是**破坏性变更**，建议先升级到**支持自定义目录正向兼容**的 v2.0.2/v1.3.11+ 版本  

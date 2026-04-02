@@ -130,6 +130,74 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     MMKV::initializeMMKV(rootDir, MMKVLogNone);
     ```
 
+### Encryption
+* By default MMKV stores all key-values in plain text on file. Should you worry about information leaking, you can choose to encrypt MMKV.
+
+  ```c++
+  std::string cryptKey = "My-Encrypt-Key";
+  auto mmkv = MMKV::mmkvWithID("MyID", MMKV_SINGLE_PROCESS, &cryptKey);
+  ```
+
+* You can change the encryption key later as you like. You can also change an existing MMKV instance from encrypted to unencrypted, or vice versa.
+
+  ```c++
+  // an unencrypted MMKV instance
+  auto kv = MMKV::mmkvWithID("testAES_reKey");
+
+  std::string key1 = "Key_seq_1";
+  // change from unencrypted to encrypted with AES-128 key length
+  kv->reKey(key1);
+
+  std::string key2 = "Key_Seq_Very_Looooooooong";
+  // change encryption key with AES-256 key length
+  kv->reKey(key2, true);
+
+  // change from encrypted to unencrypted
+  kv->reKey(std::string());
+  ```
+
+### Recover from data corruption
+* By default, MMKV discards all data when there's a CRC check fail, or file length is not correct. You can set up error handling by implementing `mmkv::MMKVHandler` and registering it:
+
+  ```c++
+  class MyHandler : public mmkv::MMKVHandler {
+  public:
+      MMKVRecoverStrategic onMMKVCRCCheckFail(const std::string &mmapID) override {
+          return OnErrorRecover;
+      }
+
+      MMKVRecoverStrategic onMMKVFileLengthError(const std::string &mmapID) override {
+          return OnErrorRecover;
+      }
+  };
+
+  // register on startup
+  MyHandler handler;
+  MMKV::registerHandler(&handler);
+  ```
+
+  You can also pass the handler during initialization:
+
+  ```c++
+  MMKV::initializeMMKV(rootDir, MMKVLogInfo, &handler);
+  ```
+
+### Content change notification
+* You can receive notifications when content changes by another process:
+
+  ```c++
+  class MyHandler : public mmkv::MMKVHandler {
+  public:
+      void onContentChangedByOuterProcess(const std::string &mmapID) override {
+          // handle content change
+      }
+
+      void onMMKVContentLoadSuccessfully(const std::string &mmapID) override {
+          // content loaded
+      }
+  };
+  ```
+
 ### Backup & Restore
 
 * You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
@@ -192,6 +260,69 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   ```
 * The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
 
+* You can turn off auto key expiration:
+
+  ```c++
+  mmkv->disableAutoKeyExpire();
+  ```
+  **Note:** Once disabled, the file format stays upgraded. Old MMKV versions (<= v1.2.16) still cannot operate on it.
+
+* You can query non-expired keys:
+
+  ```c++
+  auto nonExpiredCount = mmkv->count(true); // true = filter expired
+  auto nonExpiredKeys = mmkv->allKeys(true); // true = filter expired
+  ```
+
+### Instance Utility
+* MMKV provides several utility methods for inspecting and managing instances:
+
+  ```c++
+  auto mmkv = MMKV::defaultMMKV();
+
+  // size info
+  auto totalSize = mmkv->totalSize();
+  auto actualSize = mmkv->actualSize();
+  auto keyCount = mmkv->count();
+
+  // import from another instance
+  auto other = MMKV::mmkvWithID("other");
+  mmkv->importFrom(other);
+
+  // manually sync to file
+  mmkv->sync(MMKV_SYNC);
+  mmkv->sync(MMKV_ASYNC);
+
+  // reclaim disk space after heavy deletions
+  mmkv->trim();
+
+  // clear all with keeping file space (for reuse)
+  mmkv->clearAll(true);
+  ```
+
+### File Management
+* You can check, validate, and remove MMKV storage files:
+
+  ```c++
+  // check if an MMKV file exists
+  bool exists = MMKV::checkExist("MyID");
+
+  // validate file integrity
+  bool valid = MMKV::isFileValid("MyID");
+
+  // remove MMKV storage files
+  MMKV::removeStorage("MyID");
+  ```
+
+### Read-Only Mode
+* Starting from v2.4.0, you can open an MMKV instance in **read-only mode**. Any write operation will be silently ignored.
+
+  ```c++
+  auto mmkv = MMKV::mmkvWithID("MyID", MMKV_READ_ONLY);
+  // or combine with multi-process
+  auto mmkv = MMKV::mmkvWithID("MyID", MMKV_MULTI_PROCESS | MMKV_READ_ONLY);
+  ```
+
 ### Compare Before Set
 * Starting from v2.4.0, you can turn on `enableCompareBeforeSet()` to reduce unnecessary write operations.
 
@@ -200,15 +331,40 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   ```
   **Note:** `enableCompareBeforeSet()` is **NOT compatible** with encryption or auto key expiration.
 
-### MMKVConfig
-* Starting from v2.4.0, MMKV provides an all-in-one config struct `MMKVConfig` for convenient instance creation.
+* You can turn it off later:
 
   ```c++
-  MMKVConfig config("MyID");
-  config.cryptKey = "My-Encrypt-Key";
-  config.mode = MMKV_MULTI_PROCESS;
-  auto kv = MMKV::mmkvWithID(config);
+  mmkv->disableCompareBeforeSet();
   ```
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config struct `MMKVConfig` for convenient instance creation. It's an aggregate struct with default values — create one and set the fields you need.
+
+  ```c++
+  MMKVConfig config;
+  config.cryptKey = &myKey;  // const std::string*
+  config.mode = MMKV_MULTI_PROCESS;
+  auto kv = MMKV::mmkvWithID("MyID", config);
+
+  // or use the default MMKV with config
+  MMKVConfig defaultConfig;
+  auto defaultKV = MMKV::defaultMMKV(defaultConfig);
+  ```
+
+  Available fields (all have sensible defaults):
+
+  | Field | Type | Default | Description |
+  |---|---|---|---|
+  | `mode` | `MMKVMode` | `MMKV_SINGLE_PROCESS` | Single or multi-process mode |
+  | `cryptKey` | `const std::string*` | `nullptr` | Encryption key |
+  | `aes256` | `bool` | `false` | Use AES-256 key length |
+  | `rootPath` | `const MMKVPath_t*` | `nullptr` | Custom root directory |
+  | `expectedCapacity` | `size_t` | `0` | Initial file size hint |
+  | `enableKeyExpire` | `std::optional<bool>` | `nullopt` | Enable/disable auto key expiration |
+  | `expiredInSeconds` | `uint32_t` | `0` | Default expiration duration in seconds |
+  | `enableCompareBeforeSet` | `bool` | `false` | Compare value before writing |
+  | `recover` | `std::optional<MMKVRecoverStrategic>` | `nullopt` | Per-instance recovery strategy |
+  | `itemSizeLimit` | `uint32_t` | `0` | Max size per key-value pair (0 = unlimited) |
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
@@ -222,6 +378,24 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   auto ns = MMKV::nameSpace(rootDir);
   auto kv = ns.mmkvWithID(mmapID);
 ```
+
+* **Backup & Restore** within a NameSpace:
+
+  ```c++
+  // backup/restore within a namespace
+  ns.backupOneToDirectory(mmapID, dstPath);
+  ns.restoreOneFromDirectory(mmapID, dstPath);
+  ns.backupAllToDirectory(dstPath);
+  ns.restoreAllFromDirectory(dstPath);
+  ```
+
+* **Utility** methods on NameSpace:
+
+  ```c++
+  bool valid = ns.isFileValid(mmapID);
+  bool exists = ns.checkExist(mmapID);
+  ns.removeStorage(mmapID);
+  ```
 
 ## Next
 * [MMKV Design](design_eng)

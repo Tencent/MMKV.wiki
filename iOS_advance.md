@@ -204,6 +204,70 @@ There're some settings on MMKV that tune things to suit your need.
       MMKVExpireInYear = 365 * 30 * 24 * 60 * 60,
   };
   ```
+* You can turn off auto key expiration:
+
+  ```objective-c
+  [mmkv disableAutoKeyExpire];
+  ```
+  **Note:** Once disabled, the file format stays upgraded. Old MMKV versions (<= v1.2.16) still cannot operate on it.
+
+* You can query non-expired keys:
+
+  ```objective-c
+  size_t nonExpiredCount = [mmkv countNonExpiredKeys];
+  NSArray *nonExpiredKeys = [mmkv allNonExpiredKeys];
+  ```
+
+### Instance Utility
+* MMKV provides several utility methods for inspecting and managing instances:
+
+    ```objective-c
+    MMKV *mmkv = [MMKV defaultMMKV];
+
+    // size info
+    size_t totalSize = mmkv.totalSize;
+    size_t actualSize = mmkv.actualSize;
+    size_t keyCount = mmkv.count;
+
+    // import from another instance
+    auto other = [MMKV mmkvWithID:@"other"];
+    [mmkv importFrom:other];
+
+    // manually sync to file
+    [mmkv sync];
+    [mmkv async];
+
+    // reclaim disk space after heavy deletions
+    [mmkv trim];
+
+    // clear all with keeping file space (for reuse)
+    [mmkv clearAllWithKeepingSpace];
+    ```
+
+### File Management
+* You can check, validate, and remove MMKV storage files:
+
+    ```objective-c
+    // check if an MMKV file exists
+    BOOL exists = [MMKV checkExist:@"MyID"];
+    BOOL existsInPath = [MMKV checkExist:@"MyID" rootPath:customPath];
+
+    // validate file integrity
+    BOOL valid = [MMKV isFileValid:@"MyID"];
+    BOOL validInPath = [MMKV isFileValid:@"MyID" rootPath:customPath];
+
+    // remove MMKV storage files
+    [MMKV removeStorage:@"MyID" rootPath:nil];
+    ```
+
+### Read-Only Mode
+* Starting from v2.4.0, you can open an MMKV instance in **read-only mode**. Any write operation will be silently ignored.
+
+    ```objective-c
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyID" mode:MMKVReadOnly];
+    // or combine with multi-process
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyID" mode:MMKVMultiProcess | MMKVReadOnly];
+    ```
 
 ### Compare Before Set
 * Starting from v2.4.0, you can turn on `enableCompareBeforeSet` to reduce unnecessary write operations. When enabled, MMKV will compare the new value with the existing value before writing, and skip the write if they are the same.
@@ -213,19 +277,40 @@ There're some settings on MMKV that tune things to suit your need.
     ```
   **Note:** `enableCompareBeforeSet` is **NOT compatible** with encryption or auto key expiration. Do not enable them on the same MMKV instance.
 
-### MMKVConfig
-* Starting from v2.4.0, MMKV provides an all-in-one config struct `MMKVConfig` for convenient MMKV instance creation. You can set the mmapID, mode, cryptKey, rootPath, expectedCapacity, etc, all in one place.
+* You can turn it off later:
 
     ```objective-c
-    MMKVConfig *config = [[MMKVConfig alloc] initWithMMKVID:@"MyID"];
+    [mmkv disableCompareBeforeSet];
+    ```
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config C struct `MMKVConfig` for convenient MMKV instance creation. Use `MMKVConfigDefault()` to create one with sensible defaults, then customize the fields you need.
+
+    ```objective-c
+    MMKVConfig config = MMKVConfigDefault();
     config.cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
     config.mode = MMKVMultiProcess;
-    auto mmkv = [MMKV mmkvWithID:config.mmkvID config:config];
+    auto mmkv = [MMKV mmkvWithID:@"MyID" config:config];
 
     // or use the default MMKV with config
-    MMKVConfig *defaultConfig = [[MMKVConfig alloc] init];
+    MMKVConfig defaultConfig = MMKVConfigDefault();
     auto defaultKV = [MMKV defaultMMKVWithConfig:defaultConfig];
     ```
+
+  Available fields (all have sensible defaults):
+
+  | Field | Type | Default | Description |
+  |---|---|---|---|
+  | `mode` | `MMKVMode` | `MMKVSingleProcess` | Single or multi-process mode |
+  | `cryptKey` | `NSData *` | `nil` | Encryption key |
+  | `aes256` | `BOOL` | `NO` | Use AES-256 key length |
+  | `rootPath` | `NSString *` | `nil` | Custom root directory |
+  | `expectedCapacity` | `size_t` | `0` | Initial file size hint |
+  | `enableKeyExpire` | `NSNumber *` | `nil` | `@YES`/`@NO` to enable/disable auto key expiration |
+  | `expiredInSeconds` | `uint32_t` | `0` | Default expiration duration in seconds |
+  | `enableCompareBeforeSet` | `BOOL` | `NO` | Compare value before writing |
+  | `recover` | `MMKVRecoverStrategic` | `MMKVOnErrorNotSet` | Per-instance recovery strategy |
+  | `itemSizeLimit` | `uint32_t` | `0` | Max size per key-value pair (0 = unlimited) |
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
@@ -247,6 +332,24 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   // get the default namespace (the global root directory)
   MMKVNameSpace *defaultNS = [MMKV defaultNameSpace];
 ```
+
+* **Backup & Restore** within a NameSpace:
+
+  ```objective-c
+  // backup/restore within a namespace
+  [ns backupOneMMKV:@"test_namespace" toDirectory:dstPath];
+  [ns restoreOneMMKV:@"test_namespace" fromDirectory:dstPath];
+  [ns backupAllToDirectory:dstPath];
+  [ns restoreAllFromDirectory:dstPath];
+  ```
+
+* **Utility** methods on NameSpace:
+
+  ```objective-c
+  BOOL valid = [ns isFileValid:@"test_namespace"];
+  BOOL exists = [ns checkExist:@"test_namespace"];
+  [ns removeStorage:@"test_namespace"];
+  ```
 
 ## Using in C++ code
 

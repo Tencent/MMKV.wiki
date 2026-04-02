@@ -232,6 +232,69 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+* You can turn off auto key expiration:
+
+  ```java
+  mmkv.disableAutoKeyExpire();
+  ```
+  **Note:** Once disabled, the file format stays upgraded. Old MMKV versions (<= v1.2.16) still cannot operate on it.
+
+* You can query non-expired keys:
+
+  ```java
+  long nonExpiredCount = mmkv.countNonExpiredKeys();
+  String[] nonExpiredKeys = mmkv.allNonExpiredKeys();
+  ```
+
+### Instance Utility
+* MMKV provides several utility methods for inspecting and managing instances:
+
+    ```java
+    MMKV mmkv = MMKV.defaultMMKV();
+
+    // size info
+    long totalSize = mmkv.totalSize();
+    long actualSize = mmkv.actualSize();
+    long keyCount = mmkv.count();
+
+    // import from another instance
+    MMKV other = MMKV.mmkvWithID("other");
+    mmkv.importFrom(other);
+
+    // manually sync to file
+    mmkv.sync();
+    mmkv.async();
+
+    // reclaim disk space after heavy deletions
+    mmkv.trim();
+
+    // clear all with keeping file space (for reuse)
+    mmkv.clearAllWithKeepingSpace();
+    ```
+
+### File Management
+* You can check, validate, and remove MMKV storage files:
+
+    ```java
+    // check if an MMKV file exists
+    boolean exists = MMKV.checkExist("MyID");
+
+    // validate file integrity
+    boolean valid = MMKV.isFileValid("MyID");
+
+    // remove MMKV storage files
+    MMKV.removeStorage("MyID");
+    ```
+
+### Read-Only Mode
+* Starting from v2.4.0, you can open an MMKV instance in **read-only mode**. Any write operation will be silently ignored.
+
+    ```java
+    MMKV mmkv = MMKV.mmkvWithID("MyID", MMKV.READ_ONLY_MODE);
+    // or combine with multi-process
+    MMKV mmkv = MMKV.mmkvWithID("MyID", MMKV.MULTI_PROCESS_MODE | MMKV.READ_ONLY_MODE);
+    ```
+
 ### Compare Before Set
 * Starting from v2.4.0, you can turn on `enableCompareBeforeSet()` to reduce unnecessary write operations. When enabled, MMKV will compare the new value with the existing value before writing, and skip the write if they are the same.
 
@@ -240,19 +303,40 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
     ```
   **Note:** `enableCompareBeforeSet()` is **NOT compatible** with encryption or auto key expiration. Do not enable them on the same MMKV instance.
 
-### MMKVConfig
-* Starting from v2.4.0, MMKV provides an all-in-one config class `MMKVConfig` for convenient MMKV instance creation.
+* You can turn it off later:
 
     ```java
-    MMKVConfig config = new MMKVConfig("MyID")
-        .cryptKey("My-Encrypt-Key")
-        .mode(MMKV.MULTI_PROCESS_MODE);
+    mmkv.disableCompareBeforeSet();
+    ```
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config class `MMKVConfig` for convenient MMKV instance creation. It's a plain class with public fields — create one and set the fields you need.
+
+    ```java
+    MMKVConfig config = new MMKVConfig();
+    config.cryptKey = "My-Encrypt-Key";
+    config.mode = MMKV.MULTI_PROCESS_MODE;
     MMKV kv = MMKV.mmkvWithID("MyID", config);
 
     // or use the default MMKV with config
     MMKVConfig defaultConfig = new MMKVConfig();
     MMKV defaultKV = MMKV.defaultMMKV(defaultConfig);
     ```
+
+  Available fields (all have sensible defaults):
+
+  | Field | Type | Default | Description |
+  |---|---|---|---|
+  | `mode` | `int` | `SINGLE_PROCESS_MODE` | Single or multi-process mode |
+  | `cryptKey` | `String` | `null` | Encryption key |
+  | `aes256` | `boolean` | `false` | Use AES-256 key length |
+  | `rootPath` | `String` | `null` | Custom root directory |
+  | `expectedCapacity` | `long` | `0` | Initial file size hint |
+  | `enableKeyExpire` | `Boolean` | `null` | `true`/`false` to enable/disable auto key expiration |
+  | `expiredInSeconds` | `int` | `0` | Default expiration duration in seconds |
+  | `enableCompareBeforeSet` | `boolean` | `false` | Compare value before writing |
+  | `recover` | `MMKVRecoverStrategic` | `null` | Per-instance recovery strategy |
+  | `itemSizeLimit` | `int` | `0` | Max size per key-value pair (0 = unlimited) |
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
@@ -274,6 +358,22 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   // get the default namespace (the global root directory)
   NameSpace defaultNS = MMKV.defaultNameSpace();
 ```
+
+* **Backup & Restore** within a NameSpace:
+
+  ```java
+  // backup/restore within a namespace
+  ns.backupOneToDirectory("test_namespace", dstPath);
+  ns.restoreOneMMKVFromDirectory("test_namespace", dstPath);
+  ```
+
+* **Utility** methods on NameSpace:
+
+  ```java
+  boolean valid = ns.isFileValid("test_namespace");
+  boolean exists = ns.checkExist("test_namespace");
+  ns.removeStorage("test_namespace");
+  ```
 
 **Key Notes**：  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11+ first** with **forward support** of normal MMKV in a custom directory.

@@ -204,6 +204,70 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
       MMKVExpireInYear = 365 * 30 * 24 * 60 * 60,
   };
   ```
+* 你可以关闭自动过期：
+
+  ```objective-c
+  [mmkv disableAutoKeyExpire];
+  ```
+  **注意：** 关闭后文件格式仍保持升级状态，旧版 MMKV (<= v1.2.16) 仍然无法正常读写。
+
+* 你可以查询未过期的 key：
+
+  ```objective-c
+  size_t nonExpiredCount = [mmkv countNonExpiredKeys];
+  NSArray *nonExpiredKeys = [mmkv allNonExpiredKeys];
+  ```
+
+### 实例工具
+* MMKV 提供了多个实用方法用于查询和管理实例：
+
+    ```objective-c
+    MMKV *mmkv = [MMKV defaultMMKV];
+
+    // 大小信息
+    size_t totalSize = mmkv.totalSize;
+    size_t actualSize = mmkv.actualSize;
+    size_t keyCount = mmkv.count;
+
+    // 从另一个实例导入
+    auto other = [MMKV mmkvWithID:@"other"];
+    [mmkv importFrom:other];
+
+    // 手动同步到文件
+    [mmkv sync];
+    [mmkv async];
+
+    // 大量删除后回收磁盘空间
+    [mmkv trim];
+
+    // 清除所有数据但保留文件空间（以便重用）
+    [mmkv clearAllWithKeepingSpace];
+    ```
+
+### 文件管理
+* 你可以检查、验证和删除 MMKV 存储文件：
+
+    ```objective-c
+    // 检查 MMKV 文件是否存在
+    BOOL exists = [MMKV checkExist:@"MyID"];
+    BOOL existsInPath = [MMKV checkExist:@"MyID" rootPath:customPath];
+
+    // 验证文件完整性
+    BOOL valid = [MMKV isFileValid:@"MyID"];
+    BOOL validInPath = [MMKV isFileValid:@"MyID" rootPath:customPath];
+
+    // 删除 MMKV 存储文件
+    [MMKV removeStorage:@"MyID" rootPath:nil];
+    ```
+
+### 只读模式
+* 自 v2.4.0 起，你可以以**只读模式**打开 MMKV 实例。任何写入操作将被静默忽略。
+
+    ```objective-c
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyID" mode:MMKVReadOnly];
+    // 或结合多进程模式
+    MMKV *mmkv = [MMKV mmkvWithID:@"MyID" mode:MMKVMultiProcess | MMKVReadOnly];
+    ```
 
 ### 写入前比较
 * 自 v2.4.0 起，你可以开启 `enableCompareBeforeSet` 来减少不必要的写入操作。开启后，MMKV 会在写入前比较新旧值，如果相同则跳过写入。
@@ -213,19 +277,40 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     ```
   **注意：** `enableCompareBeforeSet` 与加密或自动过期**不兼容**。不要在同一个 MMKV 实例上同时开启。
 
-### MMKVConfig
-* 自 v2.4.0 起，MMKV 提供了一体化的配置结构 `MMKVConfig`，方便创建 MMKV 实例。你可以一次性设置 mmapID、模式、密钥、根目录、预期容量等参数。
+* 你可以稍后关闭它：
 
     ```objective-c
-    MMKVConfig *config = [[MMKVConfig alloc] initWithMMKVID:@"MyID"];
+    [mmkv disableCompareBeforeSet];
+    ```
+
+### MMKVConfig
+* 自 v2.4.0 起，MMKV 提供了一体化的 C 结构体 `MMKVConfig`，方便创建 MMKV 实例。使用 `MMKVConfigDefault()` 创建带有合理默认值的配置，然后按需修改字段。
+
+    ```objective-c
+    MMKVConfig config = MMKVConfigDefault();
     config.cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
     config.mode = MMKVMultiProcess;
-    auto mmkv = [MMKV mmkvWithID:config.mmkvID config:config];
+    auto mmkv = [MMKV mmkvWithID:@"MyID" config:config];
 
     // 或使用默认 MMKV 配置
-    MMKVConfig *defaultConfig = [[MMKVConfig alloc] init];
+    MMKVConfig defaultConfig = MMKVConfigDefault();
     auto defaultKV = [MMKV defaultMMKVWithConfig:defaultConfig];
     ```
+
+  可用字段（均有合理默认值）：
+
+  | 字段 | 类型 | 默认值 | 说明 |
+  |---|---|---|---|
+  | `mode` | `MMKVMode` | `MMKVSingleProcess` | 单进程或多进程模式 |
+  | `cryptKey` | `NSData *` | `nil` | 加密密钥 |
+  | `aes256` | `BOOL` | `NO` | 使用 AES-256 密钥长度 |
+  | `rootPath` | `NSString *` | `nil` | 自定义根目录 |
+  | `expectedCapacity` | `size_t` | `0` | 初始文件大小提示 |
+  | `enableKeyExpire` | `NSNumber *` | `nil` | `@YES`/`@NO` 开启/关闭自动过期 |
+  | `expiredInSeconds` | `uint32_t` | `0` | 默认过期间隔（秒） |
+  | `enableCompareBeforeSet` | `BOOL` | `NO` | 写入前比较值 |
+  | `recover` | `MMKVRecoverStrategic` | `MMKVOnErrorNotSet` | 实例级数据恢复策略 |
+  | `itemSizeLimit` | `uint32_t` | `0` | 单个 key-value 最大大小（0 = 不限） |
 
 ## NameSpace
 自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
@@ -247,6 +332,24 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
   // 获取默认命名空间（全局根目录）
   MMKVNameSpace *defaultNS = [MMKV defaultNameSpace];
 ```
+
+* **在命名空间内备份和恢复：**
+
+  ```objective-c
+  // 在命名空间内备份/恢复
+  [ns backupOneMMKV:@"test_namespace" toDirectory:dstPath];
+  [ns restoreOneMMKV:@"test_namespace" fromDirectory:dstPath];
+  [ns backupAllToDirectory:dstPath];
+  [ns restoreAllFromDirectory:dstPath];
+  ```
+
+* **命名空间实用方法：**
+
+  ```objective-c
+  BOOL valid = [ns isFileValid:@"test_namespace"];
+  BOOL exists = [ns checkExist:@"test_namespace"];
+  [ns removeStorage:@"test_namespace"];
+  ```
 
 ## Using in C++ code
 
