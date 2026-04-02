@@ -1,13 +1,22 @@
 # MMKV for iOS/macOS
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## iOS/macOS 安装指南
 
 ### 基本要求
 
-* MMKV 支持 iOS 13.0 以上, macOS 10.15 以上，WatchOS 6.0 以上
+* MMKV 支持 iOS 13.0 以上, macOS 10.15 以上，watchOS 6.0 以上，tvOS 13.0 以上，visionOS 1.0 以上
 
 ### 安装引入
+
+* **通过 Swift Package Manager (SPM)：**
+  1. 在 Xcode 中，选择 `File` -> `Add Package Dependencies...`；
+  2. 输入仓库地址：`https://github.com/Tencent/MMKV.git`；
+  3. 选择你需要的版本规则（如 `Up to Next Major Version`）；
+  4. 为你的 App Target 选择 `MMKV` 库，或为 AppExtension Target 选择 `MMKVAppExtension`，或为 WatchExtension Target 选择 `MMKVWatchExtension`；
+  5. 添加 `import MMKV`（Swift）或 `#import <MMKV/MMKV.h>`（Objective-C）到你的源码中，就可以愉快地开始你的 MMKV 之旅了。
+
+  **注意：** SPM 支持 iOS 13+、macOS 10.15+、watchOS 6+、tvOS 13+、visionOS 1.0。
 
 * **通过 CocoaPods：**（推荐）
   1. 安装 [CocoaPods](https://guides.CocoaPods.org/using/getting-started.html)；

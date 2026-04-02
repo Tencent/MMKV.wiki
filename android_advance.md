@@ -1,12 +1,12 @@
 # MMKV for Android
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## In Advance
 There're some settings on MMKV that tune things to suit your need.  
 
 ### Log
 
-* By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, add some code like these:
+* By default, MMKV prints log to logcat, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement interface `MMKVHandler`, and pass it during initialization:
 
     ```java
     @Override
@@ -37,6 +37,12 @@ There're some settings on MMKV that tune things to suit your need.
     }
     ```
   As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from the WeChat team.
+
+* To register the handler, pass it during MMKV initialization:
+
+    ```java
+    MMKV.initialize(this, null, null, MMKVLogLevel.LevelInfo, myHandler);
+    ```
 
 * You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
@@ -135,6 +141,27 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
     }
     ```
 
+### Content change notification
+* You can receive notifications when an MMKV instance's content is changed by another process, or when content is loaded successfully. Implement these `MMKVHandler` callbacks:
+
+    ```java
+    @Override
+    public boolean wantContentChangeNotification() {
+        return true;
+    }
+
+    @Override
+    public void onContentChangedByOuterProcess(String mmapID) {
+        Log.i("MMKV", "content changed by other process: " + mmapID);
+    }
+
+    @Override
+    public void onMMKVContentLoadSuccessfully(String mmapID) {
+        Log.i("MMKV", "content loaded successfully: " + mmapID);
+    }
+    ```
+  **Note:** `MMKVContentChangeNotification` is deprecated. Use `MMKVHandler` instead.
+
 ### Backup & Restore
 
 * You can use MMKV's backup & restore API to backup your data to somewhere else, and restore them later.
@@ -205,6 +232,28 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+### Compare Before Set
+* Starting from v2.4.0, you can turn on `enableCompareBeforeSet()` to reduce unnecessary write operations. When enabled, MMKV will compare the new value with the existing value before writing, and skip the write if they are the same.
+
+    ```java
+    mmkv.enableCompareBeforeSet();
+    ```
+  **Note:** `enableCompareBeforeSet()` is **NOT compatible** with encryption or auto key expiration. Do not enable them on the same MMKV instance.
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config class `MMKVConfig` for convenient MMKV instance creation.
+
+    ```java
+    MMKVConfig config = new MMKVConfig("MyID")
+        .cryptKey("My-Encrypt-Key")
+        .mode(MMKV.MULTI_PROCESS_MODE);
+    MMKV kv = MMKV.mmkvWithID("MyID", config);
+
+    // or use the default MMKV with config
+    MMKVConfig defaultConfig = new MMKVConfig();
+    MMKV defaultKV = MMKV.defaultMMKV(defaultConfig);
+    ```
+
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
 
@@ -221,6 +270,9 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   final String nsRoot = getFilesDir().getAbsolutePath() + "/mmkv_namespace";
   final NameSpace ns = MMKV.nameSpace(nsRoot);
   MMKV mmkv = ns.mmkvWithID("test_namespace");
+
+  // get the default namespace (the global root directory)
+  NameSpace defaultNS = MMKV.defaultNameSpace();
 ```
 
 **Key Notes**：  

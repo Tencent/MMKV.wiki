@@ -1,5 +1,5 @@
 # MMKV for Windows
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `save`, no `sync` calls are needed.  
@@ -192,11 +192,29 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   ```
 * The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
 
+### Compare Before Set
+* Starting from v2.4.0, you can turn on `enableCompareBeforeSet()` to reduce unnecessary write operations.
+
+  ```c++
+  mmkv->enableCompareBeforeSet();
+  ```
+  **Note:** `enableCompareBeforeSet()` is **NOT compatible** with encryption or auto key expiration.
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config struct `MMKVConfig` for convenient instance creation.
+
+  ```c++
+  MMKVConfig config("MyID");
+  config.cryptKey = "My-Encrypt-Key";
+  config.mode = MMKV_MULTI_PROCESS;
+  auto kv = MMKV::mmkvWithID(config);
+  ```
+
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
-1. **Using in other modules/3rd lib/SDK without initialization**  
+1. **Using in other modules/3rd lib/SDK without initialization**
    Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
-2. **Make customizing root directory easy**  
+2. **Make customizing root directory easy**
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 
 ```c++

@@ -1,12 +1,12 @@
 # MMKV for Python (on POSIX & Windows)
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。现已移植到 Android / macOS / Windows / Python (on POSIX & Windows) / Golang (on POSIX) 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。现已移植到 Android / macOS / Windows / Python (on POSIX & Windows) / Golang (on POSIX) / HarmonyOS NEXT 平台，一并开源。
 
 ## 安装指南
 
 ### 基本要求
 
 * Python 2.7 或以上版本；
-* CMake 3.8.0 或以上版本；
+* CMake 3.10.0 或以上版本；
 * C++ 编译器需支持 C++ 20 标准；
 * MMKV 支持 **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo)、**Unix**(macOS, FreeBSD, OpenBSD) 等 POSIX 平台，以及**Windows**平台。
 
@@ -194,14 +194,14 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 
   ```python
     root_dir = tempfile.gettempdir() + '/mmkv_backup'
-    // backup one instance
+    # backup one instance
     ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
-    // backup all instances
+    # backup all instances
     count = mmkv.MMKV.backupAllToDirectory(root_dir)
 
-    // restore one instance
+    # restore one instance
     ret = mmkv.MMKV.restoreOneFromDirectory(mmap_id, root_dir)
-    // restore all instances
+    # restore all instances
     count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```
 
@@ -211,41 +211,41 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * **全局过期**. 最简单的用法是给整个文件设定统一的过期间隔。
 
   ```python
-  // expire in a day
-  kv.enableAutoKeyExpire(24 * 60 * 60);
+  # expire in a day
+  kv.enableAutoKeyExpire(24 * 60 * 60)
   ```
   或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
 
   ```python
-  // enable auto key expiration without global duration
-  kv.enableAutoKeyExpire(0);
+  # enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0)
   ```
 * **单独过期**. 你可以给每个 key 设置单独的过期间隔，区分于文件的全局过期间隔。注意，你仍然需要**先升级 MMKV 为 key 自动过期**。
 
   ```python
-  // enable auto key expiration with an hour duration
-  kv.enableAutoKeyExpire(60 * 60);
+  # enable auto key expiration with an hour duration
+  kv.enableAutoKeyExpire(60 * 60)
 
-  // set a key with the file's global expiration duration, aka 60 * 60
-  kv.set("some value", "key_1");
+  # set a key with the file's global expiration duration, aka 60 * 60
+  kv.set("some value", "key_1")
 
-  // set a special key that expires in two hours
-  kv.set("some value", "key_2", 2 * 60 * 60);
+  # set a special key that expires in two hours
+  kv.set("some value", "key_2", 2 * 60 * 60)
 
-  // set a special key that never expires
-  kv.set("some value", "key_3", 0);
+  # set a special key that never expires
+  kv.set("some value", "key_3", 0)
   ```
   或者，你可以选择只升级 MMKV，但不设置全局过期间隔。这种情况下，默认每个 key 不过期。
 
   ```python
-  // enable auto key expiration without global duration
-  kv.enableAutoKeyExpire(0);
+  # enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0)
 
-  // set a key that never expires
-  kv.set("some value", "key_1");
+  # set a key that never expires
+  kv.set("some value", "key_1")
 
-  // set a special key that expires in an hour
-  kv.set("some value", "key_2", 60 * 60);
+  # set a special key that expires in an hour
+  kv.set("some value", "key_2", 60 * 60)
   ```
 * 过期间隔的**单位是秒**。你可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
 

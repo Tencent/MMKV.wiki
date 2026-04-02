@@ -1,5 +1,5 @@
 # MMKV for iOS/macOS
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## 使用指南
 MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 之类的函数。
@@ -24,6 +24,12 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
     NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
     [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
     ```
+* 你也可以在初始化时传入 `MMKVHandler` 来重定向日志和处理错误。详见 [iOS 进阶](iOS_advance_cn)。
+
+    ```objective-c
+    [MMKV initializeMMKV:nil logLevel:MMKVLogInfo handler:myHandler];
+    ```
+
   **注意**: 当在 AppExtension 或 WatchExtension 中使用 MMKV 时，你应该使用动态库链接到你的 target (详见[安装指南](iOS_setup_cn))。
 
 ### CRUD 操作
@@ -47,13 +53,13 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
     [mmkv setString:@"hello, mmkv" forKey:@"string"];
     NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
     
-    [mmkv setDateorKey:@"date"];
+    [mmkv setDate:[NSDate date] forKey:@"date"];
     NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
-    
+
     NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
-    [mmkv setDataForKey:@"data"];
+    [mmkv setData:data forKey:@"data"];
     data = [mmkv getDataForKey:@"data"];
-NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+    NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
 
     NSDictionary *dic = @{@"key1" : @"value1",
                           @"key2" : @(2)};

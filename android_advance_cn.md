@@ -1,11 +1,11 @@
 # MMKV for Android
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## Android 进阶
 MMKV 有一些高级设置，可以使得更符合你的需求。
 
 ### 日志
-* MMKV 默认将日志打印到 logcat，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`接口，添加类似下面的代码：
+* MMKV 默认将日志打印到 logcat，不便于对线上问题进行定位和解决。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`接口，并在初始化时传入 handler：
 
     ```java
     @Override
@@ -36,6 +36,12 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     }
     ```
   至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#mars-xlog-1)，同样也是开源自微信团队。
+
+* 在初始化时传入 handler：
+
+    ```java
+    MMKV.initialize(this, null, null, MMKVLogLevel.LevelInfo, myHandler);
+    ```
 
 * 如果你不希望 MMKV 打印日志，你可以关掉它（虽然我们强烈不建议你这么做）。   
   **注意：**除非有**非常强烈的证据**表明MMKV的日志拖慢了App的速度，你不应该关掉日志。没有日志，日后万一用户有问题，将无法跟进。 
@@ -134,6 +140,27 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
     }
     ```
 
+### 内容变更通知
+* 你可以在 MMKV 实例的内容被其他进程修改时收到通知，或在内容加载成功时收到通知。实现以下 `MMKVHandler` 回调：
+
+    ```java
+    @Override
+    public boolean wantContentChangeNotification() {
+        return true;
+    }
+
+    @Override
+    public void onContentChangedByOuterProcess(String mmapID) {
+        Log.i("MMKV", "内容被其他进程修改: " + mmapID);
+    }
+
+    @Override
+    public void onMMKVContentLoadSuccessfully(String mmapID) {
+        Log.i("MMKV", "内容加载成功: " + mmapID);
+    }
+    ```
+  **注意：** `MMKVContentChangeNotification` 已废弃，请使用 `MMKVHandler` 代替。
+
 ### 备份 & 恢复
 
 * MMKV 提供了备份和恢复接口，可用于备份数据到其他目录，并稍后恢复原有数据。
@@ -204,6 +231,28 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
   ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
+### 写入前比较
+* 自 v2.4.0 起，你可以开启 `enableCompareBeforeSet()` 来减少不必要的写入操作。开启后，MMKV 会在写入前比较新旧值，如果相同则跳过写入。
+
+    ```java
+    mmkv.enableCompareBeforeSet();
+    ```
+  **注意：** `enableCompareBeforeSet()` 与加密或自动过期**不兼容**。不要在同一个 MMKV 实例上同时开启。
+
+### MMKVConfig
+* 自 v2.4.0 起，MMKV 提供了一体化的配置类 `MMKVConfig`，方便创建 MMKV 实例。
+
+    ```java
+    MMKVConfig config = new MMKVConfig("MyID")
+        .cryptKey("My-Encrypt-Key")
+        .mode(MMKV.MULTI_PROCESS_MODE);
+    MMKV kv = MMKV.mmkvWithID("MyID", config);
+
+    // 或使用默认 MMKV 配置
+    MMKVConfig defaultConfig = new MMKVConfig();
+    MMKV defaultKV = MMKV.defaultMMKV(defaultConfig);
+    ```
+
 ## NameSpace
 自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
 
@@ -221,6 +270,9 @@ Native Buffer 是由 native 创建的内存缓冲区，在 Java 里封装成 `Na
   final String nsRoot = getFilesDir().getAbsolutePath() + "/mmkv_namespace";
   final NameSpace ns = MMKV.nameSpace(nsRoot);
   MMKV mmkv = ns.mmkvWithID("test_namespace");
+
+  // 获取默认命名空间（全局根目录）
+  NameSpace defaultNS = MMKV.defaultNameSpace();
 ```
 
 **重要说明**：  

@@ -1,12 +1,12 @@
 # MMKV for Golang (on POSIX)
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **Python/Golang (POSIX)**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX**, **HarmonyOS NEXT** and **Python/Golang (POSIX)**.
 
 ## Getting Started
 
 ### Prerequisites
 
 * Go 1.15 and above.
-* CMake 3.8.0 and above.
+* CMake 3.10.0 and above.
 * C++ compiler that supports C++ 20 standard.
 * **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo), **Unix**(macOS, FreeBSD, OpenBSD) are supported.
 

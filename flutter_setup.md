@@ -1,9 +1,9 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
 [![Release Version](https://img.shields.io/badge/release-2.4.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
-[![Platform](https://img.shields.io/badge/Platform-%20Android%20%7C%20iOS-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
+[![Platform](https://img.shields.io/badge/Platform-%20Android%20%7C%20iOS%20%7C%20OHOS%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android** and **iOS**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **Linux** and **HarmonyOS NEXT**.
 
 # MMKV for Flutter
 
@@ -53,6 +53,9 @@ And if your App depends on any 3rd SDK that embeds `com.tencent.mmkv-static` or 
         }
     }
 ```
+
+#### Desktop (Windows, macOS, Linux)
+Starting from v2.2.3, MMKV supports **desktop platforms** (Windows, macOS, Linux) via Flutter desktop. No additional setup is needed beyond adding the `mmkv` dependency to your `pubspec.yaml`.
 
 
 ### Setup
@@ -181,7 +184,7 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
     mmkv.reKey('Key_Seq_Very_Looooooooong', aes256: true);
 
     // change from encrypted to unencrypted
-    kmmkv.reKey(null);
+    mmkv.reKey(null);
     ```
  
 ### Customize location

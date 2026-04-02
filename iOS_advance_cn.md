@@ -1,13 +1,18 @@
 # MMKV for iOS/macOS
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## iOS/macOS 进阶
 MMKV 有一些高级设置，可以使得更符合你的需求。
 
 ### 日志
-* MMKV 默认将日志打印到 console，对线上问题的解决很不便。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`协议，添加类似下面的代码：
+* MMKV 默认将日志打印到 console，对线上问题的解决很不便。你可以在 App 启动时接收转发 MMKV 的日志。实现`MMKVHandler`协议，并在初始化时传入 handler：
 
     ```objective-c
+    @interface MyHandler : NSObject <MMKVHandler>
+    @end
+
+    @implementation MyHandler
+
     - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
         const char *levelDesc = nullptr;
         switch (level) {
@@ -30,6 +35,12 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
         // use your own logging tool
         //NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
     }
+
+    @end
+
+    // 在 App 启动时
+    MyHandler *handler = [[MyHandler alloc] init];
+    [MMKV initializeMMKV:nil logLevel:MMKVLogInfo handler:handler];
     ```
   至于使用哪个客户端日志组件，我们推荐使用 [xlog](https://github.com/Tencent/mars#xlog-init-4)，同样也是开源自微信团队。
 
@@ -41,7 +52,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     ```
 
 ### 数据恢复
-* 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`协议，添加以下代码：
+* 在 crc 校验失败，或者文件长度不对的时候，MMKV 默认会丢弃所有数据。你可以让 MMKV 恢复数据。要注意的是修复率无法保证，而且可能修复出奇怪的 key-value。同样地也是实现`MMKVHandler`协议，添加错误处理回调：
 
     ```objective-c
     - (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
@@ -50,6 +61,19 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
     - (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
         return MMKVOnErrorRecover;
+    }
+    ```
+
+### 内容变更通知
+* 你可以在 MMKV 实例的内容被其他进程修改时收到通知，或在内容加载成功时收到通知。实现以下可选的 `MMKVHandler` 回调：
+
+    ```objective-c
+    - (void)onMMKVContentChange:(NSString *)mmapID {
+        NSLog(@"内容被其他进程修改: %@", mmapID);
+    }
+
+    - (void)onMMKVContentLoadSuccessfully:(NSString *)mmapID {
+        NSLog(@"内容加载成功: %@", mmapID);
     }
     ```
 
@@ -181,6 +205,28 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
   };
   ```
 
+### 写入前比较
+* 自 v2.4.0 起，你可以开启 `enableCompareBeforeSet` 来减少不必要的写入操作。开启后，MMKV 会在写入前比较新旧值，如果相同则跳过写入。
+
+    ```objective-c
+    [mmkv enableCompareBeforeSet];
+    ```
+  **注意：** `enableCompareBeforeSet` 与加密或自动过期**不兼容**。不要在同一个 MMKV 实例上同时开启。
+
+### MMKVConfig
+* 自 v2.4.0 起，MMKV 提供了一体化的配置结构 `MMKVConfig`，方便创建 MMKV 实例。你可以一次性设置 mmapID、模式、密钥、根目录、预期容量等参数。
+
+    ```objective-c
+    MMKVConfig *config = [[MMKVConfig alloc] initWithMMKVID:@"MyID"];
+    config.cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
+    config.mode = MMKVMultiProcess;
+    auto mmkv = [MMKV mmkvWithID:config.mmkvID config:config];
+
+    // 或使用默认 MMKV 配置
+    MMKVConfig *defaultConfig = [[MMKVConfig alloc] init];
+    auto defaultKV = [MMKV defaultMMKVWithConfig:defaultConfig];
+    ```
+
 ## NameSpace
 自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
 
@@ -197,6 +243,9 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
   MMKVNameSpace *ns = [MMKV nameSpace:rootDir];
   MMKV *kv = [ns mmkvWithID:@"test_namespace"];
+
+  // 获取默认命名空间（全局根目录）
+  MMKVNameSpace *defaultNS = [MMKV defaultNameSpace];
 ```
 
 ## Using in C++ code

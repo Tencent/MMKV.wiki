@@ -1,12 +1,12 @@
 # MMKV for POSIX
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## Getting Started
 
 ### Prerequisites
 
 * Linux(Ubuntu, Arch Linux, CentOS, Gentoo), Unix(macOS, FreeBSD, OpenBSD) are supported.
-* CMake 3.8.0 and above.
+* CMake 3.10.0 and above.
 * C++ compiler that supports C++ 20 standard.
 
 ### Installation Via CMake

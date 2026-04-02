@@ -1,5 +1,5 @@
 # MMKV for iOS/macOS
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `synchronize` calls are needed. 
@@ -25,6 +25,12 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
     NSString *groupDir = [[NSFileManager defaultManager] containerURLForSecurityApplicationGroupIdentifier:myGroupID].path;
     [MMKV initializeMMKV:nil groupDir:groupDir logLevel:MMKVLogInfo];
     ```
+* You can also pass a `MMKVHandler` during initialization for log redirecting and error handling. See [iOS in Advance](iOS_advance) for details.
+
+    ```objective-c
+    [MMKV initializeMMKV:nil logLevel:MMKVLogInfo handler:myHandler];
+    ```
+
   **Notice**: When using MMKV in AppExtension or WatchExtension, you should link MMKV to your target by dynamic linking(for details, check the [setup](iOS_setup) again).
 
 ### CRUD Operations
@@ -49,13 +55,13 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
     [mmkv setString:@"hello, mmkv" forKey:@"string"];
     NSLog(@"string:%@", [mmkv getStringForKey:@"string"]);
     
-    [mmkv setDateorKey:@"date"];
+    [mmkv setDate:[NSDate date] forKey:@"date"];
     NSLog(@"date:%@", [mmkv getDateForKey:@"date"]);
-    
+
     NSData *data = [@"hello, mmkv again and again" dataUsingEncoding:NSUTF8StringEncoding];
-    [mmkv setDataForKey:@"data"];
+    [mmkv setData:data forKey:@"data"];
     data = [mmkv getDataForKey:@"data"];
-NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
+    NSLog(@"data:%@", [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]);
 
     NSDictionary *dic = @{@"key1" : @"value1",
                           @"key2" : @(2)};

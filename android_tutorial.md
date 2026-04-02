@@ -1,5 +1,5 @@
 # MMKV for Android
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.  
@@ -15,6 +15,12 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
         String rootDir = MMKV.initialize(this);
         System.out.println("mmkv root: " + rootDir);
     }
+    ```
+
+* You can also pass an `MMKVHandler` during initialization for log redirecting and error handling. See [Android in Advance](android_advance) for details.
+
+    ```java
+    MMKV.initialize(this, null, null, MMKVLogLevel.LevelInfo, myHandler);
     ```
 
 ### CRUD Operations

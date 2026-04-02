@@ -1,13 +1,18 @@
 # MMKV for iOS/macOS
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## In Advance
 There're some settings on MMKV that tune things to suit your need.  
 
 ### Log
-* By default, MMKV prints log to console, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement protocol `MMKVHandler`, add some code like these:
+* By default, MMKV prints log to console, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement protocol `MMKVHandler`, and pass the handler on initialization:
 
     ```objective-c
+    @interface MyHandler : NSObject <MMKVHandler>
+    @end
+
+    @implementation MyHandler
+
     - (void)mmkvLogWithLevel:(MMKVLogLevel)level file:(const char *)file line:(int)line func:(const char *)funcname message:(NSString *)message {
         const char *levelDesc = nullptr;
         switch (level) {
@@ -30,6 +35,12 @@ There're some settings on MMKV that tune things to suit your need.
         // use your own logging tool
         //NSLog(@"[%s] <%s:%d::%s> %@", levelDesc, file, line, funcname, message);
     }
+
+    @end
+
+    // On App startup
+    MyHandler *handler = [[MyHandler alloc] init];
+    [MMKV initializeMMKV:nil logLevel:MMKVLogInfo handler:handler];
     ```
   As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from the WeChat team.
 
@@ -41,7 +52,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Recover from data corruption
-* By default, MMKV discards all data when there's a CRC check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key values from recovery. Implement protocol `MMKVHandler`, add some code like these:
+* By default, MMKV discards all data when there's a CRC check fail, or file length is not correct, which might happen on **accidentally shutdown**. You can tell MMKV to recover as much data as possible. The repair rate is not promised, though. And you might get unexpected key values from recovery. Implement protocol `MMKVHandler`, add the error handling callbacks:
 
     ```objective-c
     - (MMKVRecoverStrategic)onMMKVCRCCheckFail:(NSString *)mmapID {
@@ -50,6 +61,19 @@ There're some settings on MMKV that tune things to suit your need.
 
     - (MMKVRecoverStrategic)onMMKVFileLengthError:(NSString *)mmapID {
         return MMKVOnErrorRecover;
+    }
+    ```
+
+### Content change notification
+* You can receive notifications when an MMKV instance's content is changed by another process, or when content is loaded successfully. Implement these optional `MMKVHandler` callbacks:
+
+    ```objective-c
+    - (void)onMMKVContentChange:(NSString *)mmapID {
+        NSLog(@"content changed by other process: %@", mmapID);
+    }
+
+    - (void)onMMKVContentLoadSuccessfully:(NSString *)mmapID {
+        NSLog(@"content loaded successfully: %@", mmapID);
     }
     ```
 
@@ -181,6 +205,28 @@ There're some settings on MMKV that tune things to suit your need.
   };
   ```
 
+### Compare Before Set
+* Starting from v2.4.0, you can turn on `enableCompareBeforeSet` to reduce unnecessary write operations. When enabled, MMKV will compare the new value with the existing value before writing, and skip the write if they are the same.
+
+    ```objective-c
+    [mmkv enableCompareBeforeSet];
+    ```
+  **Note:** `enableCompareBeforeSet` is **NOT compatible** with encryption or auto key expiration. Do not enable them on the same MMKV instance.
+
+### MMKVConfig
+* Starting from v2.4.0, MMKV provides an all-in-one config struct `MMKVConfig` for convenient MMKV instance creation. You can set the mmapID, mode, cryptKey, rootPath, expectedCapacity, etc, all in one place.
+
+    ```objective-c
+    MMKVConfig *config = [[MMKVConfig alloc] initWithMMKVID:@"MyID"];
+    config.cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
+    config.mode = MMKVMultiProcess;
+    auto mmkv = [MMKV mmkvWithID:config.mmkvID config:config];
+
+    // or use the default MMKV with config
+    MMKVConfig *defaultConfig = [[MMKVConfig alloc] init];
+    auto defaultKV = [MMKV defaultMMKVWithConfig:defaultConfig];
+    ```
+
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
 
@@ -197,6 +243,9 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
 
   MMKVNameSpace *ns = [MMKV nameSpace:rootDir];
   MMKV *kv = [ns mmkvWithID:@"test_namespace"];
+
+  // get the default namespace (the global root directory)
+  MMKVNameSpace *defaultNS = [MMKV defaultNameSpace];
 ```
 
 ## Using in C++ code

@@ -1,13 +1,22 @@
 # MMKV for iOS/macOS
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **POSIX**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 ## Getting Started
 
 ### Prerequisites
 
-* Apps using MMKV can target: iOS 13.0 or later, macOS 10.15 or later, WatchOS 6.0 or later.
+* Apps using MMKV can target: iOS 13.0 or later, macOS 10.15 or later, watchOS 6.0 or later, tvOS 13.0 or later, visionOS 1.0 or later.
 
 ### Installation
+
+* **Via Swift Package Manager (SPM):**
+  1. In Xcode, go to `File` -> `Add Package Dependencies...`;
+  2. Enter the repository URL: `https://github.com/Tencent/MMKV.git`;
+  3. Choose the version rule you prefer (e.g., `Up to Next Major Version`);
+  4. Select the `MMKV` library for your app target, or `MMKVAppExtension` for AppExtension targets, or `MMKVWatchExtension` for WatchExtension targets;
+  5. Add `import MMKV` (Swift) or `#import <MMKV/MMKV.h>` (Objective-C) to your source file and we are done.
+
+  **Note:** SPM supports iOS 13+, macOS 10.15+, watchOS 6+, tvOS 13+, visionOS 1.0.
 
 * **Via CocoaPods:**
   1. Install [CocoaPods](https://guides.CocoaPods.org/using/getting-started.html);

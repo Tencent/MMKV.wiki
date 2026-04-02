@@ -1,5 +1,5 @@
 # MMKV for Windows
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## 使用指南
 MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`sync`。
@@ -190,13 +190,31 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   ```
 * 过期间隔的**单位是秒**。你可以使用任意自定义间隔，例如一周是 `7 * 24 * 60 * 60`。
 
+### 写入前比较
+* 自 v2.4.0 起，你可以开启 `enableCompareBeforeSet()` 来减少不必要的写入操作。
+
+  ```c++
+  mmkv->enableCompareBeforeSet();
+  ```
+  **注意：** `enableCompareBeforeSet()` 与加密或自动过期**不兼容**。
+
+### MMKVConfig
+* 自 v2.4.0 起，MMKV 提供了一体化的配置结构 `MMKVConfig`，方便创建 MMKV 实例。
+
+  ```c++
+  MMKVConfig config("MyID");
+  config.cryptKey = "My-Encrypt-Key";
+  config.mode = MMKV_MULTI_PROCESS;
+  auto kv = MMKV::mmkvWithID(config);
+  ```
+
 ## NameSpace
 自 v2.1.0 版本起，MMKV 支持命名空间（NameSpace）功能。该功能主要解决以下问题：
 
-1. **无需初始化即可在其他模块/第三方库/SDK中使用**  
+1. **无需初始化即可在其他模块/第三方库/SDK中使用**
    之前 MMKV 要求使用前必须初始化，在多库场景中难以确保初始化状态及根目录配置。通过命名空间功能，第三方库可直接使用 MMKV 而无需初始化，也无需配置全局根目录。
 
-2. **简化 MMKV 实例组的根目录定制**  
+2. **简化 MMKV 实例组的根目录定制**
    通过命名空间可轻松管理一组 MMKV 实例的存储路径。
 
 ```c++

@@ -1,12 +1,12 @@
 # MMKV for Python (on POSIX & Windows)
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows** and **Python/Golang (POSIX)**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX**, **HarmonyOS NEXT** and **Python/Golang (POSIX)**.
 
 ## Getting Started
 
 ### Prerequisites
 
 * Python 2.7 and above.
-* CMake 3.8.0 and above.
+* CMake 3.10.0 and above.
 * C++ compiler that supports C++ 20 standard.
 * **Linux**(Ubuntu, Arch Linux, CentOS, Gentoo), **Unix**(macOS, FreeBSD, OpenBSD) & **Windows** are supported.
 
@@ -194,14 +194,14 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 
   ```python
     root_dir = tempfile.gettempdir() + '/mmkv_backup'
-    // backup one instance
+    # backup one instance
     ret = mmkv.MMKV.backupOneToDirectory(mmap_id, root_dir)
-    // backup all instances
+    # backup all instances
     count = mmkv.MMKV.backupAllToDirectory(root_dir)
 
-    // restore one instance
+    # restore one instance
     ret = mmkv.MMKV.restoreOneFromDirectory(mmap_id, root_dir)
-    // restore all instances
+    # restore all instances
     count = mmkv.MMKV.restoreAllFromDirectory(root_dir)
   ```
 
@@ -211,41 +211,41 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * **Global Expiration**. The most simple way to do it is to turn on auto key expiration for all keys in the whole file.
 
   ```python
-  // expire in a day
-  kv.enableAutoKeyExpire(24 * 60 * 60);
+  # expire in a day
+  kv.enableAutoKeyExpire(24 * 60 * 60)
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
   ```python
-  // enable auto key expiration without global duration
-  kv.enableAutoKeyExpire(0);
+  # enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0)
   ```
 * **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```python
-  // enable auto key expiration with an hour duration
-  kv.enableAutoKeyExpire(60 * 60);
+  # enable auto key expiration with an hour duration
+  kv.enableAutoKeyExpire(60 * 60)
 
-  // set a key with the file's global expiration duration, aka 60 * 60
-  kv.set("some value", "key_1");
+  # set a key with the file's global expiration duration, aka 60 * 60
+  kv.set("some value", "key_1")
 
-  // set a special key that expires in two hours
-  kv.set("some value", "key_2", 2 * 60 * 60);
+  # set a special key that expires in two hours
+  kv.set("some value", "key_2", 2 * 60 * 60)
 
-  // set a special key that never expires
-  kv.set("some value", "key_3", 0);
+  # set a special key that never expires
+  kv.set("some value", "key_3", 0)
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
   ```python
-  // enable auto key expiration without global duration
-  kv.enableAutoKeyExpire(0);
+  # enable auto key expiration without global duration
+  kv.enableAutoKeyExpire(0)
 
-  // set a key that never expires
-  kv.set("some value", "key_1");
+  # set a key that never expires
+  kv.set("some value", "key_1")
 
-  // set a special key that expires in an hour
-  kv.set("some value", "key_2", 60 * 60);
+  # set a special key that expires in an hour
+  kv.set("some value", "key_2", 60 * 60)
   ```
 * The expire duration is counted **in seconds**. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
 

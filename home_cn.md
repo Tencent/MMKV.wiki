@@ -124,7 +124,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [iOS/macOS Tutorial](i
   1. 获取 MMKV 源码：
   
      ```bash
-     git https://github.com/Tencent/MMKV.git
+     git clone https://github.com/Tencent/MMKV.git
      ```
   
   2. 添加工程 `Windows/MMKV/MMKV.vcxproj` 到你的项目里；

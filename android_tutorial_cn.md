@@ -1,5 +1,5 @@
 # MMKV for Android
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
 
 ## 使用指南
 MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`apply`。
@@ -14,6 +14,12 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `sync`、`a
         String rootDir = MMKV.initialize(this);
         System.out.println("mmkv root: " + rootDir);
     }
+    ```
+
+* 你也可以在初始化时传入 `MMKVHandler` 来重定向日志和处理错误。详见 [Android 进阶教程](android_advance_cn)。
+
+    ```java
+    MMKV.initialize(this, null, null, MMKVLogLevel.LevelInfo, myHandler);
     ```
 
 ### CRUD 操作

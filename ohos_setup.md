@@ -239,7 +239,7 @@ Due to the current limitation of NAPI runtime, we **can't efficiently** redirect
     mmkv.reKey('Key_Seq_Very_Looooooooong', true);
 
     // change from encrypted to unencrypted
-    kmmkv.reKey();
+    mmkv.reKey();
     ```
  
 ### Customize location
