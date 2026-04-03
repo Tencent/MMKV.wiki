@@ -35,7 +35,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    ```
    Or, you can just copy the generated directory `tencent.com/mmkv` to your project.
 
-  4. Test MMKV:  
+  3. Test MMKV:
 
    ```bash
    cd test
@@ -127,7 +127,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * If **multi-process accessing** is needed, you can set `MMKV_MULTI_PROCESS` on MMKV initialization:
 
   ```golang
-	kv := mmkv.MMKVWithIDAndMode(mmapID, mmkv.MMKV_SINGLE_PROCESS)
+	kv := mmkv.MMKVWithIDAndMode(mmapID, mmkv.MMKV_MULTI_PROCESS)
 	kv.SetBool(true, "bool")
   ```
 
@@ -173,7 +173,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 	}
   ```
 
-* By default, MMKV print logs to `stdout`. You can turn off logging in initialization.  
+* By default, MMKV prints logs to `stdout`. You can turn off logging in initialization.  
   **Note:** You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
   ```golang
@@ -254,40 +254,40 @@ Native Buffer is a memory buffer created in native, wrapped as `MMBuffer` in gol
 
   ```golang
   // expire in a day
-  kv.EnableAutoKeyExpire(24 * 60 * 60);
+  kv.EnableAutoKeyExpire(24 * 60 * 60)
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
   ```golang
   // enable auto key expiration without global duration
-  kv.EnableAutoKeyExpire(0);
+  kv.EnableAutoKeyExpire(0)
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```golang
   // enable auto key expiration with an hour duration
-  kv.EnableAutoKeyExpire(60 * 60);
+  kv.EnableAutoKeyExpire(60 * 60)
 
   // set a key with the file's global expiration duration, aka 60 * 60
-  kv.SetString("some value", "key_1");
+  kv.SetString("some value", "key_1")
 
   // set a special key that expires in two hours
-  kv.SetStringExpire("some value", "key_2", 2 * 60 * 60);
+  kv.SetStringExpire("some value", "key_2", 2 * 60 * 60)
 
   // set a special key that never expires
-  kv.SetStringExpire("some value", "key_3", 0);
+  kv.SetStringExpire("some value", "key_3", 0)
   ```
   Or, if you prefer, you can enable auto key expiration without setting a global expiration duration. In this case, each key is not expired by default.
 
   ```golang
   // enable auto key expiration without global duration
-  kv.EnableAutoKeyExpire(0);
+  kv.EnableAutoKeyExpire(0)
 
   // set a key that never expires
-  kv.SetString("some value", "key_1");
+  kv.SetString("some value", "key_1")
 
   // set a special key that expires in an hour
-  kv.SetStringExpire("some value", "key_2", 60 * 60);
+  kv.SetStringExpire("some value", "key_2", 60 * 60)
   ```
 ## Next
 * [MMKV Design](design_eng)

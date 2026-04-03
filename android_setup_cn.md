@@ -71,8 +71,8 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
          ....
      }
      ```
-  5. 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
-  6. 如果你确定不需要 MMKV for Flutter 功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_FLUTTER `，以减小一些二进制大小。
+  4. 如果你确定不需要加密功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_CRYPT`，以减小一些二进制大小。
+  5. 如果你确定不需要 MMKV for Flutter 功能，你可以在`Core/MMKVPredef.h` 文件中打开宏`MMKV_DISABLE_FLUTTER `，以减小一些二进制大小。
 
 ## 下一步
 

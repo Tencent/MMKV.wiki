@@ -19,7 +19,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
             case MMKVLogDebug:
                 levelDesc = "D";
                 break;
-                case MMKVLogInfo:
+            case MMKVLogInfo:
                 levelDesc = "I";
                 break;
             case MMKVLogWarning:
@@ -97,7 +97,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     ```
 
 ### 加密
-* MMKV 默认明文存储所有 key-value，依赖 iOS/macOS 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256:YES`。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256:YES`。
+* MMKV 默认明文存储所有 key-value，依赖 iOS/macOS 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256:YES`。
 
     ```objective-c
 	NSData *cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
@@ -145,7 +145,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
     auto count = [MMKV backupAll:nil toDirectory:dstPath];
 
     // restore one instance (to customize root path)
-    ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    ret = [MMKV restoreOneMMKV:mmapID rootPath:rootPath fromDirectory:dstPath];
     // restore all instances
     count = [MMKV restoreAll:nil fromDirectory:dstPath];
     ```

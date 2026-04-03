@@ -107,14 +107,14 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
     ```
 
 ### Supported Types
-* C/C++ Primitive Types：
+* C/C++ Primitive Types:
   - `bool, int32, int64, uint32, uint64, float, double`
-* Objective-C Class：
+* Objective-C Class:
   - `NSString, NSData, NSDate`
 * Any Class that implements `<NSCoding>` protocol.
 
 ### Import from NSUserDefaults
-* MMKV provides `-[MMKV migrateFromUserDefaultsDictionaryRepresentation:]`，you can migrate from NSUserDefaults with one line of code.
+* MMKV provides `-[MMKV migrateFromUserDefaultsDictionaryRepresentation:]`, you can migrate from NSUserDefaults with one line of code.
 
     ```objective-c
     auto userDefault = [[NSUserDefaults alloc] initWithSuiteName:@"myDefault"];
@@ -125,5 +125,5 @@ You can use MMKV as you go. All changes are saved immediately, no `synchronize` 
 
 ## What's Next
 * [iOS in Advance](iOS_advance)
-* [iOS Performence](iOS_benchmark)
+* [iOS Performance](iOS_benchmark)
 * [MMKV Design](design_eng)

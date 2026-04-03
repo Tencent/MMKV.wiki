@@ -157,14 +157,14 @@ You can set up MMKV **log redirecting** on App startup on the **native** interfa
 Checkout how to do it on [Android](https://github.com/Tencent/MMKV/wiki/android_advance#log) / [iOS](https://github.com/Tencent/MMKV/wiki/ios_advance#log).
 Due to the current limitation of Flutter runtime, we can't redirect the log on the Flutter side.
 
-* You can turn off MMKV's logging once and for all on initialization (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all on initialization (which we strongly discourage).  
   **Note:** You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```dart
     final rootDir = await MMKV.initialize(logLevel: MMKVLogLevel.None);
     ```
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
+* By default MMKV stores all key-values in plain text on file, relying on the platform's sandbox to protect the file from unauthorized access. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
 
     ```dart
     final encryptKey = 'MyEncryptKey';
@@ -237,7 +237,7 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
   // enable auto key expiration without global duration
   mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```dart
   // enable auto key expiration with an hour duration
@@ -278,7 +278,7 @@ Due to the current limitation of Flutter runtime, we can't redirect the log on t
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
 1. **Using in other modules/3rd lib/SDK without initialization**  
-   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+   Traditionally, MMKV requires initialization before use, and it will cause problems in multiple libs because one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of course without configuring global root directory.
 2. **Fix the incorrect file naming in custom root directory**  
    Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
 3. **Make customizing root directory easy**  
@@ -291,7 +291,7 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   final kv = ns.mmkv("test_namespace");
 ```
 
-**Important Note**：  
+**Important Note**:  
 - This is a **breaking change** for Android/OHOS platforms. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11+ first** with **forward support** of normal MMKV in a custom directory.
 - Upgrade path: v2.0.2/v1.3.11+ → v2.1.0+ (make sure a smooth upgrade)
 

@@ -6,7 +6,7 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 ### Configuration
 
-* Setup MMKV on App startup, say your `Application` class, add these code:
+* Setup MMKV on App startup, say your `Application` class, add this code:
 
     ```java
     public void onCreate() {
@@ -124,4 +124,4 @@ You can use MMKV as you go. All changes are saved immediately, no `sync`, no `ap
 
 ## What's Next
 * [Android in Advance](android_advance)
-* [Android Performence](android_benchmark)
+* [Android Performance](android_benchmark)

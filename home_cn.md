@@ -40,7 +40,7 @@ public void onCreate() {
 
     String rootDir = MMKV.initialize(this);
     System.out.println("mmkv root: " + rootDir);
-    //……
+    //...
 }
 ```
 
@@ -48,7 +48,7 @@ MMKV 提供一个全局的实例，可以直接使用：
 
 ```java
 import com.tencent.mmkv.MMKV;
-//……
+//...
 
 MMKV kv = MMKV.defaultMMKV();
 
@@ -127,11 +127,11 @@ MMKV 支持**多进程访问**，更详细的用法参考 [iOS/macOS Tutorial](i
      git clone https://github.com/Tencent/MMKV.git
      ```
   
-  2. 添加工程 `Windows/MMKV/MMKV.vcxproj` 到你的项目里；
-  3. 设置你的主工程依赖于 `MMKV` 工程;
+  2. 添加工程 `Core/core.vcxproj` 到你的项目里；
+  3. 设置你的主工程依赖于 `core` 工程;
   4. 添加目录 `$(OutDir)include` 到你主工程的 `C/C++` -> `常规` -> `附加包含目录`;
   5. 添加目录 `$(OutDir)` 到你主工程的 `链接器` -> `常规` -> `附加库目录`;
-  6. 添加 `MMKV.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
+  6. 添加 `mmkv.lib` 到你主工程的 `链接器` -> `输入` -> `附加依赖项`;
   7. 添加头文件 `#include <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 
 注意：
@@ -222,7 +222,7 @@ std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
 mmkv->set(1024, "int32");
 std::cout << "int32 = " << mmkv->getInt32("int32") << std::endl;
 
-mmkv->set("Hello, MMKV for Windows", "string");
+mmkv->set("Hello, MMKV for POSIX", "string");
 std::string result;
 mmkv->getString("string", result);
 std::cout << "string = " << result << std::endl;
@@ -238,7 +238,7 @@ MMKV 支持**多进程访问**，更详细的用法参考 [POSIX Tutorial](posix
 ohpm install @tencent/mmkv
 ```
 
-更多安装指引参考 [HarmonyOS NEXT Tutorial](https://github.com/Tencent/MMKV/wiki/ohos_setup)。
+更多安装指引参考 [HarmonyOS NEXT Tutorial](ohos_setup)。
 
 ### 快速上手
 MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`sync`。
@@ -252,7 +252,7 @@ export default class EntryAbility extends UIAbility {
     let appCtx = this.context.getApplicationContext();
     let mmkvRootDir = MMKV.initialize(appCtx);
     console.info('mmkv rootDir: ', mmkvRootDir);
-    ……
+    ...
   }
 ```
 
@@ -281,7 +281,7 @@ let bytes = mmkv.decodeBytes('bytes');
 console.info('bytes = ', ArrayBufferToString(bytes));
 ```
 
-MMKV 更详细的用法参考 [HarmonyOS NEXT Tutorial](https://github.com/Tencent/MMKV/wiki/ohos_setup)。
+MMKV 更详细的用法参考 [HarmonyOS NEXT Tutorial](ohos_setup)。
 
 ## License
 MMKV 以 BSD 3-Clause 证书开源，详情参见 [LICENSE.TXT](./LICENSE.TXT)。

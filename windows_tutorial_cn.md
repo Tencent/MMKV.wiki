@@ -56,8 +56,8 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * **删除 & 查询**：
 
   ```c++
-  auto kv = MMKV::defaultMMKV();
-       
+  auto mmkv = MMKV::defaultMMKV();
+
   mmkv->removeValueForKey("bool");
   std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
 
@@ -78,7 +78,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   mmkv->set(true, "bool");
   ```
 
-* 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
+* 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV_MULTI_PROCESS`：
 
   ```c++
   auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
@@ -129,7 +129,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     ```
 
 ### 加密
-* MMKV 默认明文存储所有 key-value。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。
+* MMKV 默认明文存储所有 key-value。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。
 
   ```c++
   std::string cryptKey = "My-Encrypt-Key";
@@ -203,8 +203,6 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     ```c++
     std::string rootDir = "/tmp/mmkv_backup";
     auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
-    // backup one instance
-    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
     // backup all instances
     auto count = MMKV::backupAllToDirectory(rootDir);
 

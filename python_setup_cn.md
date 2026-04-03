@@ -23,7 +23,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
    cd MMKV
    git submodule update --init --recursive
    ```
-  2.2 如果是 Linux，需要安装 **python-dev** (for Python 2.x)，或 **python3-dev** (for Pythond 3.x)。如果是 macOS 或 Windows，则无需安装。具体参见 [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html)。  
+  2.2 如果是 Linux，需要安装 **python-dev** (for Python 2.x)，或 **python3-dev** (for Python 3.x)。如果是 macOS 或 Windows，则无需安装。具体参见 [pybind11 docs](https://pybind11.readthedocs.io/en/stable/basics.html)。  
    例如，假设我们在 Ubuntu 上使用 **Python 3.x**: 
   
    ```bash

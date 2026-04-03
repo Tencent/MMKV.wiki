@@ -1,8 +1,8 @@
 # MMKV for Android
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
-## In Advance
-There're some settings on MMKV that tune things to suit your need.  
+## Advanced Usage
+There are some settings on MMKV that tune things to suit your need.  
 
 ### Log
 
@@ -44,7 +44,7 @@ There're some settings on MMKV that tune things to suit your need.
     MMKV.initialize(this, null, null, MMKVLogLevel.LevelInfo, myHandler);
     ```
 
-* You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all (which we strongly discourage).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```java
@@ -52,7 +52,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Encryption
-* By default MMKV stores all key values in plain text on file, relying on Android's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`.
+* By default MMKV stores all key values in plain text on file, relying on Android's sandbox to protect the file from unauthorized access. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`.
 
     ```java
 	String cryptKey = "My-Encrypt-Key";
@@ -94,7 +94,7 @@ There're some settings on MMKV that tune things to suit your need.
   **Note:** It's recommended to store MMKV files **inside** your App's sandbox path. **DO NOT** store them on external storage(aka SD card). If you have to do it, you should follow Android's [scoped storage](https://developer.android.com/preview/privacy/storage) enforcement.
 
 ### Customize library loader
-* Some Android devices with API level 19 might have problems when installing/updating APK, aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's an open-source project [ReLinker](https://github.com/KeepSafe/ReLinker) that fixes this problem. You can use it to load MMKV:
+* Some Android devices with API level 19 might have problems when installing/updating APK (relevant for v1.3.x LTS or earlier), aka missing libmmkv.so. As a result, you might face `java.lang.UnsatisfiedLinkError` crash. There's an open-source project [ReLinker](https://github.com/KeepSafe/ReLinker) that fixes this problem. You can use it to load MMKV:
 
     ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";
@@ -194,7 +194,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
   // enable auto key expiration without global duration
   mmkv.enableAutoKeyExpire(MMKV.ExpireNever); // MMKV.ExpireNever = 0
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```java
   // enable auto key expiration with an hour duration
@@ -342,7 +342,7 @@ Native Buffer is a memory buffer created in native, wrapped as `NativeBuffer` in
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
 
 1. **Using in other modules/3rd lib/SDK without initialization**  
-   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+   Traditionally, MMKV requires initialization before use, and it will cause problems in multiple libs because one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of course without configuring global root directory.
 
 2. **Fix the incorrect file naming in custom root directory**  
    Historically MMKV for Android mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
@@ -375,7 +375,7 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   ns.removeStorage("test_namespace");
   ```
 
-**Key Notes**：  
+**Key Notes**:  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11+ first** with **forward support** of normal MMKV in a custom directory.
 - Upgrade path: v2.0.2/v1.3.11+ → v2.1.0+ (make sure a smooth upgrade)
 
@@ -409,5 +409,5 @@ Steps to adapt:
 
 ## What's Next
 * [MMKV Design](design_eng)
-* [Android Performence](android_benchmark)
+* [Android Performance](android_benchmark)
 * [Android Multi-Process Design and Implementation](android_ipc_eng)

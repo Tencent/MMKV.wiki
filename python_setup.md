@@ -50,7 +50,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
    You can find out **which Python** is used to build MMKV from the logs of `cmake`. It's something like:
    > -- Found PythonInterp: /usr/bin/python3.6 (found version "3.6.9") .
 
-   And if you find it not correct (let's say you want to use Python 2.7 instead), you can surpass it by setting `PYBIND11_PYTHON_VERSION` for `cmake`:
+   And if you find it not correct (let's say you want to use Python 2.7 instead), you can override it by setting `PYBIND11_PYTHON_VERSION` for `cmake`:
 
    ```bash
    cmake -DPYBIND11_PYTHON_VERSION=2.7 ..
@@ -220,7 +220,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   # enable auto key expiration without global duration
   kv.enableAutoKeyExpire(0)
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```python
   # enable auto key expiration with an hour duration

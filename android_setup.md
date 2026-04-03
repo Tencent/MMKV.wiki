@@ -35,7 +35,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
 
 * **Build from Source**  
-   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. And **armv7** is droped from (v1.3.5~v1.3.6) v2.0+, along with the API level been bumped to **API level 23**. If you need to support armeabi, armv7 or lower API level, you could build MMKV from the source.  
+   Starting from v1.2.9, MMKV no longer supports the **armeabi** arch officially. And **armv7** is dropped from (v1.3.5~v1.3.6) v2.0+, along with the API level being bumped to **API level 23**. If you need to support armeabi, armv7 or lower API level, you could build MMKV from the source.  
 
   1. Getting source code from the git repository:
   
@@ -64,7 +64,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
      ```
      
   3. Open `Android/MMKV` project in Android Studio, select the '**MMKV:mmkv [publishToMavenLocal]**' gradle task, click the **Run** button to start building. The resulting package should be found in your `$HOME/.m2/repository/com/tencent/mmkv/$version` directory. You can add this to your App's build.gradle to verify that.  
-     For v2.0.x or v1.3.x and bellow, the gradle task is '**MMKV:mmkv [buildAndPublishToLocalMaven]**’.
+     For v2.0.x or v1.3.x and below, the gradle task is '**MMKV:mmkv [buildAndPublishToLocalMaven]**’.
 
      ```groovy
      repositories {
@@ -72,12 +72,12 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
          ....
      }
      ```
-  5. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
-  6. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
+  4. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
+  5. If you are pretty sure that MMKV for Flutter is not needed, you can turn on the preprocess directive `MMKV_DISABLE_FLUTTER` in `Core/MMKVPredef.h` to save some binary size.
 
 ## What's next
 
 * [Android Tutorial](android_tutorial)
-* [Android Performence](android_benchmark)
+* [Android Performance](android_benchmark)
 * [MMKV Design](design_eng)
 * [Android Multi-Process Design and Implementation](android_ipc_eng)

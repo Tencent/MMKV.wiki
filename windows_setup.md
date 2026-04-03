@@ -8,7 +8,6 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * Windows XP and above are supported.
 * Visual Studio 2019 and above.
 * C++ compiler that supports C++ 20 standard.
-* C++ compiler that supports C++ 20 standard.
 
 ### Installation
 * **Via Source**
@@ -27,7 +26,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
   **note**:  
 
-  1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or wise versa.
+  1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or vice versa.
   2. MMKV is developed with Visual Studio 2022, change the `Platform Toolset` if you use a different version of Visual Studio.
   3. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 
@@ -48,7 +47,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
   **note**:  
 
-  1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or wise versa.
+  1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or vice versa.
   2. MMKV is developed with Visual Studio 2022, change the `Platform Toolset` if you use a different version of Visual Studio.
   3. If you are pretty sure that encryption is not needed, you can turn on the preprocess directive `MMKV_DISABLE_CRYPT` in `Core/MMKVPredef.h` to save some binary size.
 

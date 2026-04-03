@@ -104,7 +104,7 @@ MMKV 可以直接使用，所有变更立即生效，无需调用 `synchronize` 
     [mmkv setBool:YES forKey:@"bool"];
     ```
 ### 支持的数据类型
-* 支持以下 C/C++ 语语言基础类型：
+* 支持以下 C/C++ 语言基础类型：
   - `bool, int32, int64, uint32, uint64, float, double`
 * 支持以下 Objective-C 类型：
   - `NSString, NSData, NSDate`

@@ -52,7 +52,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
 
 
 ### 加密
-* MMKV 默认明文存储所有 key-value，依赖 Android 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。
+* MMKV 默认明文存储所有 key-value，依赖 Android 系统的沙盒机制保证文件加密。如果你担心信息泄露，你可以选择加密 MMKV。MMKV 支持 **AES CFB-128** 和 **AES CFB-256** 两种加密方式。默认使用 AES-128（密钥会被截断为 16 字节）。如需使用 AES-256，必须显式传入 `aes256 = true`。
 
     ```java
 	String cryptKey = "My-Encrypt-Key";
@@ -94,7 +94,7 @@ MMKV 有一些高级设置，可以使得更符合你的需求。
   **注意：**官方推荐将 MMKV 文件存储在你 App 的**私有路径内部**，**不要** 存储在 external storage（也就是 SD card）。如果你一定要这样做，你应该遵循 Android 的 [scoped storage](https://developer.android.com/preview/privacy/storage) 指引。
 
 ### 自定义 library loader
-* 一些 Android 设备（API level 19）在安装/更新 APK 时可能出错, 导致 libmmkv.so 找不到。然后就会遇到 `java.lang.UnsatisfiedLinkError` 之类的 crash。有个开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 专门解决这个问题，你可以用它来加载 MMKV：
+* 一些 Android 设备（API level 19）在安装/更新 APK 时可能出错（仅适用于 v1.3.x LTS 或更早版本）, 导致 libmmkv.so 找不到。然后就会遇到 `java.lang.UnsatisfiedLinkError` 之类的 crash。有个开源库 [ReLinker](https://github.com/KeepSafe/ReLinker) 专门解决这个问题，你可以用它来加载 MMKV：
 
     ```java
     String dir = getFilesDir().getAbsolutePath() + "/mmkv";

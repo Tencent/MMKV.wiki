@@ -1,8 +1,8 @@
 # MMKV for iOS/macOS
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
-## In Advance
-There're some settings on MMKV that tune things to suit your need.  
+## Advanced Usage
+There are some settings on MMKV that tune things to suit your need.  
 
 ### Log
 * By default, MMKV prints log to console, which is not convenient for diagnosing online issues. You can set up MMKV **log redirecting** on App startup. Implement protocol `MMKVHandler`, and pass the handler on initialization:
@@ -19,7 +19,7 @@ There're some settings on MMKV that tune things to suit your need.
             case MMKVLogDebug:
                 levelDesc = "D";
                 break;
-                case MMKVLogInfo:
+            case MMKVLogInfo:
                 levelDesc = "I";
                 break;
             case MMKVLogWarning:
@@ -44,7 +44,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
   As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#xlog-init-1), which also comes from the WeChat team.
 
-* You can turn off MMKV's logging once and for all on MMKV initialization(which we strongly disrecommend):  
+* You can turn off MMKV's logging once and for all on MMKV initialization(which we strongly discourage):  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```objective-c
@@ -97,7 +97,7 @@ There're some settings on MMKV that tune things to suit your need.
     ```
 
 ### Encryption
-* By default MMKV stores all key values in plain text on file, relying on iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256:YES`. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256:YES`.
+* By default MMKV stores all key values in plain text on file, relying on iOS's sandbox to protect the file from unauthorized access. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256:YES`.
 
     ```objective-c
 	NSData *cryptKey = [@"My-Encrypt-Key" dataUsingEncoding:NSUTF8StringEncoding];
@@ -145,7 +145,7 @@ There're some settings on MMKV that tune things to suit your need.
     auto count = [MMKV backupAll:nil toDirectory:dstPath];
 
     // restore one instance (to customize root path)
-    ret = [MMKV backupOneMMKV:mmapID rootPath:rootPath toDirectory:dstPath];
+    ret = [MMKV restoreOneMMKV:mmapID rootPath:rootPath fromDirectory:dstPath];
     // restore all instances
     count = [MMKV restoreAll:nil fromDirectory:dstPath];
     ```
@@ -165,7 +165,7 @@ There're some settings on MMKV that tune things to suit your need.
   // enable auto key expiration without global duration
   [mmkv enableAutoKeyExpire:MMKVExpireNever]; // MMKVExpireNever = 0
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```objective-c
   // enable auto key expiration with an hour duration
@@ -316,7 +316,7 @@ There're some settings on MMKV that tune things to suit your need.
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
 
 1. **Using in other modules/3rd lib/SDK without initialization**  
-   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+   Traditionally, MMKV requires initialization before use, and it will cause problems in multiple libs because one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of course without configuring global root directory.
 
 2. **Make customizing root directory easy**  
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
@@ -367,5 +367,5 @@ Steps to adapt:
 Unlike other platforms, in iOS/macOS the core lib is named as **MMKVCore** instead of **MMKV** to avoid conflict of the ObjC wrapper framework of MMKV.
 
 ## What's Next
-* [iOS Performence](iOS_benchmark)
+* [iOS Performance](iOS_benchmark)
 * [MMKV Design](design_eng)

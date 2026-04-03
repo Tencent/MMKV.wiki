@@ -4,7 +4,7 @@
 
 中文版本请参看[这里](home_cn)
 
-MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on both **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
+MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **POSIX** and **HarmonyOS NEXT**.
 
 # MMKV for Android
 
@@ -16,7 +16,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * **Easy-to-use**. You can use MMKV as you go. All changes are saved immediately, no `sync`, no `apply` calls needed.
 
 * **Small**.
-  * **A handful files**: MMKV contains process locks, encode/decode helpers and mmap logics, and nothing more. It's really tidy.
+  * **A handful of files**: MMKV contains process locks, encode/decode helpers and mmap logics, and nothing more. It's really tidy.
   * **About 60K in binary size**: MMKV adds about 60K per architecture on App size, and much less when zipped (APK).
 
 
@@ -46,7 +46,7 @@ public void onCreate() {
 
     String rootDir = MMKV.initialize(this);
     System.out.println("mmkv root: " + rootDir);
-    //……
+    //...
 }
 ```
 
@@ -67,7 +67,7 @@ kv.encode("string", "Hello from mmkv");
 String str = kv.decodeString("string");
 ```
 
-MMKV also supports **Multi-Process Access**. Full tutorials is here [Android Tutorial](android_tutorial).
+MMKV also supports **Multi-Process Access**. Full tutorial is here [Android Tutorial](android_tutorial).
 
 ## Performance
 Writing random `int` for 1000 times, we get this chart:
@@ -83,7 +83,7 @@ For more benchmark data, please refer to [our benchmark](android_benchmark).
 * **Easy-to-use**. You can use MMKV as you go, no configurations are needed. All changes are saved immediately, no `synchronize` calls are needed.
 
 * **Small**
-  * **A handful files**: MMKV contains encode/decode helpers and mmap logics and nothing more. It's really tidy.
+  * **A handful of files**: MMKV contains encode/decode helpers and mmap logics and nothing more. It's really tidy.
   * **Less than 30K in binary size**: MMKV adds less than 30K per architecture on App size, and much less when zipped (IPA).
 
 ## Getting Started
@@ -157,20 +157,20 @@ For more benchmark data, please refer to [our benchmark](iOS_benchmark).
    git clone https://github.com/Tencent/MMKV.git
    ```
   
-2. Add `Windows/MMKV/MMKV.vcxproj` to your solution;
-3. Add `MMKV` project to your project's dependencies;
+2. Add `Core/core.vcxproj` to your solution;
+3. Add `core` project to your project's dependencies;
 4. Add `$(OutDir)include` to your project's `C/C++` -> `General` -> `Additional Include Directories`;
 5. Add `$(OutDir)` to your project's `Linker` -> `General` -> `Additional Library Directories`;
-6. Add `MMKV.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
+6. Add `mmkv.lib` to your project's `Linker` -> `Input` -> `Additional Dependencies`;
 7. Add `#include <MMKV/MMKV.h>` to your source file and we are done.
 
 
 note:  
 
-1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or wise versa.
+1. MMKV is compiled with `MT/MTd` runtime by default. If your project uses `MD/MDd`, you should change MMKV's setting to match your project's (`C/C++` -> `Code Generation` -> `Runtime Library`), or vice versa.
 2. MMKV is developed with Visual Studio 2022, change the `Platform Toolset` if you use a different version of Visual Studio.
 
-For other installation options, see [Windows Setup](https://github.com/Tencent/MMKV/wiki/windows_setup).
+For other installation options, see [Windows Setup](windows_setup).
 
 ### Quick Tutorial
 You can use MMKV as you go. All changes are saved immediately, no `sync`, no `save` calls needed.  
@@ -203,7 +203,7 @@ mmkv->getString("string", result);
 std::cout << "string = " << result << std::endl;
 ```
 
-MMKV also supports **Multi-Process Access**. Full tutorials can be found here [Windows Tutorial](windows_tutorial).
+MMKV also supports **Multi-Process Access**. Full tutorial can be found in [Windows Tutorial](windows_tutorial).
 
 # MMKV for POSIX
 
@@ -263,7 +263,7 @@ std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
 mmkv->set(1024, "int32");
 std::cout << "int32 = " << mmkv->getInt32("int32") << std::endl;
 
-mmkv->set("Hello, MMKV for Windows", "string");
+mmkv->set("Hello, MMKV for POSIX", "string");
 std::string result;
 mmkv->getString("string", result);
 std::cout << "string = " << result << std::endl;
@@ -303,7 +303,7 @@ export default class EntryAbility extends UIAbility {
     let appCtx = this.context.getApplicationContext();
     let mmkvRootDir = MMKV.initialize(appCtx);
     console.info('mmkv rootDir: ', mmkvRootDir);
-    ……
+    ...
   }
 ```
 
@@ -333,4 +333,4 @@ console.info('bytes = ', ArrayBufferToString(bytes));
 ```
 
 As you can see, MMKV is quite easy to use.
-For the full documentation, see [HarmonyOS NEXT Tutorial](https://github.com/Tencent/MMKV/wiki/ohos_setup).
+For the full documentation, see [HarmonyOS NEXT Tutorial](ohos_setup).

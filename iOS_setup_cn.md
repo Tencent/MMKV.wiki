@@ -41,7 +41,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
   1. 获取 MMKV 源码：
      - `git clone https://github.com/Tencent/MMKV.git`
   2. 把 `iOS/MMKV/` 目录下的 `MMKV.xcodeproj` 拖到你的项目里；
-  3. 在你的项目工程配置的 `General settings` -> `Enbedded Binaries` 添加 `MMKV.framework`； **注意这里有两个库，要选择动态库那个；**
+  3. 在你的项目工程配置的 `General settings` -> `Embedded Binaries` 添加 `MMKV.framework`； **注意这里有两个库，要选择动态库那个；**
   4. 相应地，如果是 AppExtension 则添加 `MMKVAppextension.framework`，如果是 WatchExtension 则添加 `MMKVWatchExtension.framework`；
   5. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
 

@@ -8,7 +8,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * 在 App 启动时初始化 MMKV，设定 MMKV 的根目录，例如在 `main()` 函数里：
 
   ```c++
-  #include “MMKV.h”
+  #include <MMKV/MMKV.h>
 
   int main() {
       std::string rootDir = getYourAppDocumentDir();
@@ -44,7 +44,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   mmkv->set(numeric_limits<double>::max(), "double");
   std::cout << "double = " << mmkv->getDouble("double") << std::endl;
 
-  mmkv->set("Hello, MMKV for Windows", "string");
+  mmkv->set("Hello, MMKV for POSIX", "string");
   std::string result;
   if (mmkv->getString("string", result)) {
       std::cout << "string = " << result << std::endl;
@@ -56,8 +56,8 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
 * **删除 & 查询**：
 
   ```c++
-  auto kv = MMKV::defaultMMKV();
-       
+  auto mmkv = MMKV::defaultMMKV();
+
   mmkv->removeValueForKey("bool");
   std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
 
@@ -78,7 +78,7 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
   mmkv->set(true, "bool");
   ```
 
-* 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV.MULTI_PROCESS_MODE`：
+* 如果业务需要**多进程访问**，那么在初始化的时候加上标志位 `MMKV_MULTI_PROCESS`：
 
   ```c++
   auto mmkv = MMKV::mmkvWithID("InterProcessKV", MMKV_MULTI_PROCESS);
@@ -207,8 +207,6 @@ MMKV 的使用非常简单，所有变更立马生效，无需调用 `save`、`s
     ```c++
     std::string rootDir = "/tmp/mmkv_backup";
     auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
-    // backup one instance
-    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
     // backup all instances
     auto count = MMKV::backupAllToDirectory(rootDir);
 

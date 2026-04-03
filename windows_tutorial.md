@@ -58,8 +58,8 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 * **Deleting & Querying**:
 
   ```c++
-  auto kv = MMKV::defaultMMKV();
-       
+  auto mmkv = MMKV::defaultMMKV();
+
   mmkv->removeValueForKey("bool");
   std::cout << "bool = " << mmkv->getBool("bool") << std::endl;
 
@@ -123,7 +123,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```
   As for a logging tool, we recommend using [xlog](https://github.com/Tencent/mars#mars-xlog), which also comes from the WeChat team.
 
-* You can turn off MMKV's logging once and for all (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all (which we strongly discourage).  
   You should **never turn MMKV's log off** unless you have very strong evidence that it makes your App slow.  
 
     ```c++
@@ -131,7 +131,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`.
+* By default MMKV stores all key-values in plain text on file. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption. By default AES-128 is used (keys are truncated to 16 bytes). To use AES-256, you must explicitly pass `aes256 = true`.
 
   ```c++
   std::string cryptKey = "My-Encrypt-Key";
@@ -205,8 +205,6 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
     ```c++
     std::string rootDir = "/tmp/mmkv_backup";
     auto ret = MMKV::backupOneToDirectory(mmapID, rootDir);
-    // backup one instance
-    var ret = MMKV.backupOneToDirectory(mmapID, backupRootDir);
     // backup all instances
     auto count = MMKV::backupAllToDirectory(rootDir);
 
@@ -231,7 +229,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
   // enable auto key expiration without global duration
   mmkv->enableAutoKeyExpire(MMKV::ExpireNever); // MMKV::ExpireNever = 0
   ```
-* **Individual Expiration**. You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+* **Individual Expiration**. You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```c++
   // enable auto key expiration with an hour duration
@@ -369,7 +367,7 @@ You can use MMKV as you go. All changes are saved immediately, no `save`, no `sy
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:
 1. **Using in other modules/3rd lib/SDK without initialization**
-   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+   Traditionally, MMKV requires initialization before use, and it will cause problems in multiple libs because one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of course without configuring global root directory.
 2. **Make customizing root directory easy**
    Using NameSpace you can customize the root directory of a group of MMKV instances easily.
 

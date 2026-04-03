@@ -60,8 +60,8 @@ You can integrate MMKV by source.
 
   Note: 
   - you may consider adding MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
-  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1`.
-  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "…… -fvisibility=default ……"`. Note that this will increase the binary size a little bit.
+  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1"`.
+  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "... -fvisibility=default ..."`. Note that this will increase the binary size a little bit.
 
 * Add the following lines to `oh-package.json5` on your app module.
 
@@ -87,8 +87,8 @@ You can integrate MMKV by pre-built HAR.
 
 * Open the MMKV project in `path/to/mmkv/OpenHarmony`, open the **Product** window and select **Build Mode** to "release"; Select `MMKV` module, in the menu select `Build` -> `Make Module 'MMKV'`, export the build result as "MMKV.har" to your project folder. 
   - you may consider adding MMKV as [git submodule](https://git-scm.com/book/en/v2/Git-Tools-Submodules).
-  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1`.
-  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "…… -fvisibility=default ……"`. Note that this will increase the binary size a little bit.
+  - By default, MMKV links `libc++` statically. If you want **smaller binary size** and you **know what you're doing**, you can edit the file `build-profile.json5` of the MMKV module, change the line to `"arguments": "-DOHOS_STL=c++_shared"`, and `"cppFlags": "-DMMKV_STL_SHARED=1"`.
+  - If you want to **access MMKV's C++ interface directly**, you can edit the file `build-profile.json5` of the MMKV module, changing the line to `"cppFlags": "... -fvisibility=default ..."`. Note that this will increase the binary size a little bit.
 
 * Add the following lines to `oh-package.json5` on your app module.
 
@@ -115,7 +115,7 @@ export default class EntryAbility extends UIAbility {
     let appCtx = this.context.getApplicationContext();
     let mmkvRootDir = MMKV.initialize(appCtx);
     console.info('mmkv rootDir: ', mmkvRootDir);
-    ……
+    ...
   }
 ```
 
@@ -147,7 +147,7 @@ export default class EntryAbility extends UIAbility {
 
     let arr = new Uint8Array([0, 255, 1, 255]);
     mmkv.encodeTypedArray('uint8-array', arr);
-    let newUI8Arr = kv.decodeUint8Array('uint8-array');
+    let newUI8Arr = mmkv.decodeUint8Array('uint8-array');
     console.info('uint8-array = ', newUI8Arr);
     ```
 
@@ -171,9 +171,9 @@ export default class EntryAbility extends UIAbility {
     console.info('bool = ', mmkv.decodeBool('bool'));
     ```
 
-* If **multi-process accessing** is needed，you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
+* If **multi-process accessing** is needed, you can set `MMKV.MULTI_PROCESS_MODE` on MMKV initialization:
 
-    ```dart
+    ```js
     var mmkv = MMKV.mmkvWithID('test-multi-process', MMKV.MULTI_PROCESS_MODE);
     mmkv.encodeBool('bool', true);
     console.info('bool = ', mmkv.decodeBool('bool'));
@@ -210,7 +210,7 @@ You can setup MMKV **log redirecting** on App startup on the **native** interfac
 Checkout how to do it on [C++](https://github.com/Tencent/MMKV/wiki/posix_tutorial#logs).
 Due to the current limitation of NAPI runtime, we **can't efficiently** redirect log to the JavaScript side.
 
-* You can turn off MMKV's logging once and for all on initialization (which we strongly disrecommend).  
+* You can turn off MMKV's logging once and for all on initialization (which we strongly discourage).  
 
     ```js
     import { MMKV, MMKVLogLevel } from '@tencent/mmkv';
@@ -219,7 +219,7 @@ Due to the current limitation of NAPI runtime, we **can't efficiently** redirect
     ```
 
 ### Encryption
-* By default MMKV stores all key-values in plain text on file, relying on Android's/iOS's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
+* By default MMKV stores all key-values in plain text on file, relying on the system's sandbox to make sure the file is encrypted. Should you worry about information leaking, you can choose to encrypt MMKV. MMKV supports both **AES CFB-128** and **AES CFB-256** encryption.
 
     ```js
     let encryptKey = 'MyEncryptKey';
@@ -316,7 +316,7 @@ You can upgrade MMKV to auto key expiration. Note that this is a **breaking chan
   ```
 
 * **Individual Expiration**  
-  You can set a special expiration duration for a key, regardless with the file has a global duration or not. Note that you have to **enable auto key expiration first**.
+  You can set a special expiration duration for a key, regardless of whether the file has a global duration or not. Note that you have to **enable auto key expiration first**.
 
   ```js
   // enable auto key expiration with an hour duration
@@ -347,20 +347,20 @@ You can upgrade MMKV to auto key expiration. Note that this is a **breaking chan
 * The expire duration is counted **in seconds**  
   MMKV has some pre-defined duration for your convenience. You can use any other duration you prefer. For example, expiration in a week is `7 * 24 * 60 * 60`.
   
-  ```dart
-  static const int ExpireNever = 0;
-  static const int ExpireInMinute = 60;
-  static const int ExpireInHour = 60 * 60;
-  static const int ExpireInDay = 24 * 60 * 60;
-  static const int ExpireInMonth = 30 * 24 * 60 * 60;
-  static const int ExpireInYear = 365 * 30 * 24 * 60 * 60;
+  ```js
+  public static readonly ExpireNever = 0;
+  public static readonly ExpireInMinute = 60;
+  public static readonly ExpireInHour = 60 * 60;
+  public static readonly ExpireInDay = 24 * 60 * 60;
+  public static readonly ExpireInMonth = 30 * 24 * 60 * 60;
+  public static readonly ExpireInYear = 365 * 30 * 24 * 60 * 60;
   ```
 
 ## NameSpace
 Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily designed to solve these problems:  
 
 1. **Using in other modules/3rd lib/SDK without initialization**  
-   Traditionary MMKV requires initialized before use, and it will cause problem in multiple libs for one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of cause without configuring global root directory.
+   Traditionally, MMKV requires initialization before use, and it will cause problems in multiple libs because one can’t be sure if MMKV has been initialized, nor can be sure of the root directory of MMKV. With NameSpace, a lib can use MMKV without initialization, and of course without configuring global root directory.
 
 2. **Fix the incorrect file naming in custom root directory**  
    Historically MMKV for Android/OHOS mistakenly use mmapKey as mmapID, which will be problematic with the NameSpace feature. Starting from v2.1.0, MMKV will try to migrate them back to normal when possible.
@@ -375,7 +375,7 @@ Starting from v2.1.0, MMKV supports the NameSpace feature. It’s primarily desi
   let kv = ns.mmkvWithID('test_namespace');
 ```
 
-**Key Notes**：  
+**Key Notes**:  
 - This is a **breaking change**. It’s highly recommended that you **upgrade to v2.0.2/v1.3.11+ first** with **forward support** of normal MMKV in a custom directory.
 - Upgrade path: v2.0.2/v1.3.11+ → v2.1.0+ (make sure a smooth upgrade)
 
