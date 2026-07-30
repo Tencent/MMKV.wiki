@@ -1,6 +1,6 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
-[![Release Version](https://img.shields.io/badge/release-2.4.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Release Version](https://img.shields.io/badge/release-2.4.1-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
 [![Platform](https://img.shields.io/badge/Platform-%20HarmonyOS%20NEXT-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's now available on **HarmonyOS NEXT**.
@@ -22,7 +22,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 ## Getting Started
 ### Prerequisites
 
-* Apps using MMKV can target: HarmonyOS Next (3.0.0.13) or later.
+* Apps using MMKV can target: HarmonyOS Next (3.0.0.13) or later (API 12).
 * ARM64 & x86_64 architecture.
 * DevEco Studio NEXT Developer Beta1 (5.0.3.100) or later.
 
@@ -40,7 +40,7 @@ Or, you can add it to your project manually.
 
   ```json
   "dependencies": {
-      "@tencent/mmkv": "2.4.0",
+      "@tencent/mmkv": "~2.4.1",
   }
   ```
 * Then run

@@ -12,9 +12,17 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 * **Via Swift Package Manager (SPM):**
   1. In Xcode, go to `File` -> `Add Package Dependencies...`;
   2. Enter the repository URL: `https://github.com/Tencent/MMKV.git`;
-  3. Choose the version rule you prefer (e.g., `Up to Next Major Version`);
-  4. Select the `MMKV` library for your app target, or `MMKVAppExtension` for AppExtension targets, or `MMKVWatchExtension` for WatchExtension targets;
+  3. Choose `Up to Next Major Version` starting from `2.4.1`;
+  4. Select `MMKV` for app and watchOS targets. For an app extension, select the dynamic `MMKVAppExtension` product or the static `MMKVAppExtension-static` product;
   5. Add `import MMKV` (Swift) or `#import <MMKV/MMKV.h>` (Objective-C) to your source file and we are done.
+
+  For a `Package.swift` manifest:
+
+  ```swift
+  dependencies: [
+      .package(url: "https://github.com/Tencent/MMKV.git", from: "2.4.1"),
+  ]
+  ```
 
   **Note:** SPM supports iOS 13+, macOS 10.15+, watchOS 6+, tvOS 13+, visionOS 1.0.
 

@@ -1,5 +1,5 @@
 # MMKV——基于 mmap 的高性能通用 key-value 组件
-MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，一并开源。
+MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列化使用 protobuf 实现，性能高，稳定性强。从 2015 年中至今在微信上使用，其性能和稳定性经过了时间的验证。近期也已移植到 Android / macOS / Windows / POSIX / HarmonyOS NEXT 平台，并提供实验性的 Kotlin Multiplatform 支持。
 
 ## MMKV 源起
 在微信客户端的日常运营中，时不时就会爆发特殊文字引起系统的 crash，[参考文章](https://mp.weixin.qq.com/s?__biz=MzAwNDY1ODY2OQ==&mid=2649286826&idx=1&sn=35601cb1156617aa235b7fd4b085bfc4)，文章里面设计的技术方案是在关键代码前后进行计数器的加减，通过检查计数器的异常，来发现引起闪退的异常文字。在会话列表、会话界面等有大量 cell 的地方，希望新加的计时器不会影响滑动性能；另外这些计数器还要永久存储下来——因为闪退随时可能发生。这就需要一个性能非常高的通用 key-value 存储组件，我们考察了 SharedPreferences、NSUserDefaults、SQLite 等常见组件，发现都没能满足如此苛刻的性能要求。考虑到这个防 crash 方案最主要的诉求还是实时写入，而 mmap 内存映射文件刚好满足这种需求，我们尝试通过它来实现一套 key-value 组件。
@@ -16,14 +16,30 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 更详细的设计原理参考 [MMKV 原理](design)。
 
+## Kotlin Multiplatform（实验性）
+
+v2.4.1 开始提供 Android 与 iOS 的实验性 Kotlin Multiplatform 支持。在共享模块中添加：
+
+```kotlin
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("com.tencent:mmkv-kmp:2.4.1")
+        }
+    }
+}
+```
+
+支持 Android、`iosArm64`、`iosSimulatorArm64` 与 `iosX64`。初始化、公共 API 与原生打包注意事项请参考 [Kotlin Multiplatform Tutorial](kotlin_multiplatform)。
+
 ## Android 指南
 ### 安装引入
 推荐使用 Maven：
 
 ```groovy
 dependencies {
-    implementation 'com.tencent:mmkv:2.4.0'
-    // replace "2.4.0" with any available version
+    implementation 'com.tencent:mmkv:2.4.1'
+    // replace "2.4.1" with any available version
 }
 ```
 从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
@@ -300,4 +316,3 @@ MMKV 以 BSD 3-Clause 证书开源，详情参见 [LICENSE.TXT](./LICENSE.TXT)�
 
 ## 个人信息处理规则
 MMKV 不收集、获取或上传任何个人信息，详情参考[《MMKV SDK个人信息保护规则》](https://support.weixin.qq.com/cgi-bin/mmsupportacctnodeweb-bin/pages/aY5BAtRiO1BpoHxo)。
-

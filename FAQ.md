@@ -10,16 +10,16 @@
   Yes, MMKV is Swift compatible. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/iOS/MMKVDemo/MMKVDemo/DemoSwiftUsage.swift).
 
 * Is **Kotlin** supported?  
-  Yes, MMKV works perfectly in Java and Kotlin. For detail usage, see [demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt).
+  Yes. The Android API works in Java and Kotlin; see the [Android Kotlin demo](https://github.com/Tencent/MMKV/blob/master/Android/MMKV/mmkvdemo/src/main/kotlin/KotlinUsecase.kt). Starting from v2.4.1, MMKV also provides experimental [Kotlin Multiplatform support](kotlin_multiplatform) for shared Android and iOS code.
 
 * What kind of encryption algorithm does MMKV use?  
   MMKV uses **AES CFB-128/256** for encryption and decryption, using OpenSSL's implementation (version 1.1.0i). We choose CFB instead of widely used CBC, mainly because MMKV implements insert/update by an append-only operation. Stream encryption algorithms like CFB are more suitable.
 
 * What're MMKV's limitations?  
-  MMKV works perfectly well in most cases, the size and length of keys and values are unlimited. However, since MMKV caches everything in memory if the total size is too big (like 100M+), App may receive a memory warning. And write speed might slow down when a full write-back is needed.
+  MMKV works well in most cases. Starting from v2.4.1, an encoded key can be at most 65,531 bytes; oversized keys are rejected. Values are constrained by available memory and any configured `itemSizeLimit`. Since MMKV caches everything in memory, an App may receive a memory warning when the total size is too large (such as 100M+), and writes may slow down when a full write-back is needed.
 
 * What is MMKV's usage of FD(file descriptor)?  
-  MMKV is backed by a file that is mmapped into memory. MMKV also relies on a metafile to keep track of CRC32 checksum, store encryption IR, and coordinate interprocess operations. So each MMKV instance will use two FDs. If you really worry about it, you can `close()` an instance when you're pretty sure it's not needed anytime soon.
+  MMKV is backed by a file that is mmapped into memory. MMKV also relies on a metafile to keep track of the CRC32 checksum, store the encryption IV, and coordinate interprocess operations. Each MMKV instance therefore uses two FDs. If necessary, you can `close()` an instance after ensuring no operation is running. `close()` permanently destroys the native instance and invalidates every reference backed by it; discard all references before reopening the same ID.
 
 * How do I backup MMKV's data (and restore/move to another device)?  
   As it's been described above, MMKV is backed by one data file and one metafile. So you have to back up the MMKV data file itself, plus the `*.crc` metafile.

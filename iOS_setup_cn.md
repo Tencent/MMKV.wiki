@@ -12,9 +12,17 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 * **通过 Swift Package Manager (SPM)：**
   1. 在 Xcode 中，选择 `File` -> `Add Package Dependencies...`；
   2. 输入仓库地址：`https://github.com/Tencent/MMKV.git`；
-  3. 选择你需要的版本规则（如 `Up to Next Major Version`）；
-  4. 为你的 App Target 选择 `MMKV` 库，或为 AppExtension Target 选择 `MMKVAppExtension`，或为 WatchExtension Target 选择 `MMKVWatchExtension`；
+  3. 选择从 `2.4.1` 开始的 `Up to Next Major Version` 版本规则；
+  4. App 与 watchOS Target 选择 `MMKV`；AppExtension Target 可选择动态库 `MMKVAppExtension` 或静态库 `MMKVAppExtension-static`；
   5. 添加 `import MMKV`（Swift）或 `#import <MMKV/MMKV.h>`（Objective-C）到你的源码中，就可以愉快地开始你的 MMKV 之旅了。
+
+  在 `Package.swift` 中可写为：
+
+  ```swift
+  dependencies: [
+      .package(url: "https://github.com/Tencent/MMKV.git", from: "2.4.1"),
+  ]
+  ```
 
   **注意：** SPM 支持 iOS 13+、macOS 10.15+、watchOS 6+、tvOS 13+、visionOS 1.0。
 
