@@ -24,7 +24,7 @@ v2.4.1 开始提供 Android 与 iOS 的实验性 Kotlin Multiplatform 支持。�
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.tencent:mmkv-kmp:2.4.1")
+            implementation("com.tencent:mmkv-kmp:2.4.3")
         }
     }
 }
@@ -38,8 +38,8 @@ kotlin {
 
 ```groovy
 dependencies {
-    implementation 'com.tencent:mmkv:2.4.1'
-    // replace "2.4.1" with any available version
+    implementation 'com.tencent:mmkv:2.4.3'
+    // replace "2.4.3" with any available version
 }
 ```
 从 v1.2.8 起, MMKV **迁移到 Maven Central**。老版本 (<= v1.2.7) 仍然在 JCenter。  
