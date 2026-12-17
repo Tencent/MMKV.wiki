@@ -86,6 +86,9 @@ MMKV 支持**多进程访问**，更详细的用法参考 [Android Tutorial](and
 更详细的性能对比参考 [Android Benchmark](android_benchmark_cn)。
 
 ## iOS/macOS 指南
+
+MMKV v2.5.0 最低支持 iOS 15.0、macOS 12.0、tvOS 15.0、watchOS 9.0 和 visionOS 1.0。
+
 ### 使用 Swift Package Manager（SPM）安装
 
 1. 在 Xcode 中选择 **File → Add Package Dependencies…**，输入 `https://github.com/Tencent/MMKV.git`。

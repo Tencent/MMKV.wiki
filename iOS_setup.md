@@ -5,7 +5,7 @@ MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage fr
 
 ### Prerequisites
 
-* The minimum deployment targets for MMKV 2.5.0 are iOS 15.0, macOS 10.15, watchOS 9.0, tvOS 15.0, and visionOS 1.0.
+* The minimum deployment targets for MMKV 2.5.0 are iOS 15.0, macOS 12.0, watchOS 9.0, tvOS 15.0, and visionOS 1.0.
 * Swift Package Manager requires a Swift 6.2 or newer toolchain for this package.
 
 ### Installation

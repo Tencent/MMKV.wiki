@@ -5,7 +5,7 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ### 基本要求
 
-* MMKV 2.5.0 最低支持 iOS 15.0、macOS 10.15、watchOS 9.0、tvOS 15.0 和 visionOS 1.0。
+* MMKV 2.5.0 最低支持 iOS 15.0、macOS 12.0、watchOS 9.0、tvOS 15.0 和 visionOS 1.0。
 * 通过 Swift Package Manager 安装时，需要使用 Swift 6.2 或更高版本的工具链。
 
 ### 安装引入

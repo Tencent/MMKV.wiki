@@ -92,6 +92,8 @@ For more benchmark data, please refer to [our benchmark](android_benchmark).
 
 # MMKV for iOS/macOS
 
+The minimum deployment targets for MMKV v2.5.0 are iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 9.0, and visionOS 1.0.
+
 ## Features
 
 * **Efficient**. MMKV uses mmap to keep memory synced with files, and protobuf to encode/decode values, making the most of iOS to achieve the best performance.
