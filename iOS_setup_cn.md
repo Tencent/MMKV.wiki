@@ -5,35 +5,50 @@ MMKV 是基于 mmap 内存映射的 key-value 组件，底层序列化/反序列
 
 ### 基本要求
 
-* MMKV 支持 iOS 13.0 以上, macOS 10.15 以上，watchOS 6.0 以上，tvOS 13.0 以上，visionOS 1.0 以上
+* MMKV 2.5.0 最低支持 iOS 15.0、macOS 10.15、watchOS 9.0、tvOS 15.0 和 visionOS 1.0。
+* 通过 Swift Package Manager 安装时，需要使用 Swift 6.2 或更高版本的工具链。
 
 ### 安装引入
 
-* **通过 Swift Package Manager (SPM)：**
-  1. 在 Xcode 中，选择 `File` -> `Add Package Dependencies...`；
-  2. 输入仓库地址：`https://github.com/Tencent/MMKV.git`；
-  3. 选择从 `2.4.3` 开始的 `Up to Next Major Version` 版本规则；
-  4. App 与 watchOS Target 选择 `MMKV`；AppExtension Target 可选择动态库 `MMKVAppExtension` 或静态库 `MMKVAppExtension-static`；
-  5. 添加 `import MMKV`（Swift）或 `#import <MMKV/MMKV.h>`（Objective-C）到你的源码中，就可以愉快地开始你的 MMKV 之旅了。
+请从[已发布的版本](https://github.com/Tencent/MMKV/releases)中选择所需版本。以下示例中，Swift Package Manager 使用版本号 `2.5.0`，CocoaPods 使用对应的 Git 标签 `v2.5.0`。
 
-  在 `Package.swift` 中可写为：
+* **Swift Package Manager（推荐）**
+
+  1. 在 Xcode 中选择 **File → Add Package Dependencies…**，输入 `https://github.com/Tencent/MMKV.git`。
+  2. 选择 **Up to Next Major Version**，将最低版本设为 `2.5.0`，然后点击 **Add Package**。
+  3. 为 App 或 watchOS target 选择 `MMKV`。为 App Extension 选择动态库 `MMKVAppExtension` 或静态库 `MMKVAppExtension-static`。
+  4. 在 Swift 中使用 `import MMKV`，在 Objective-C 中使用 `#import <MMKV/MMKV.h>`。两种 App Extension 产品的模块名都是 `MMKVAppExtension`。
+
+  如果使用 `Package.swift`，在包的 `dependencies` 数组中添加以下依赖。
 
   ```swift
-  dependencies: [
-      .package(url: "https://github.com/Tencent/MMKV.git", from: "2.4.3"),
-  ]
+  .package(url: "https://github.com/Tencent/MMKV.git", from: "2.5.0")
   ```
 
-  **注意：** SPM 支持 iOS 13+、macOS 10.15+、watchOS 6+、tvOS 13+、visionOS 1.0。
+  在 App target 的 `dependencies` 数组中添加 `.product(name: "MMKV", package: "MMKV")`。
 
-* **通过 CocoaPods：**（推荐）
-  1. 安装 [CocoaPods](https://guides.CocoaPods.org/using/getting-started.html)；
-  2. 打开命令行, `cd` 到你的项目工程目录, 输入 `pod repo update` 让 CocoaPods 感知最新的 MMKV 版本；
-  3. 打开 Podfile, 添加`pod 'MMKV'`到你的 App Target 里面；或 `pod 'MMKVAppExtension'` 到你的 AppExtension Target 里，或 `pod 'MMKVWatchExtension'` 到你的 WatchExtension Target 里；
-  4. 在命令行输入 `pod install`；
-  5. 用 Xcode 打开由 CocoaPods 自动生成的 `.xcworkspace` 文件；
-  6. 添加头文件 `#import <MMKV/MMKV.h>`，就可以愉快地开始你的 MMKV 之旅了。
-    7.  相应地，如果是其他 Extension Target，头文件也要相应地变更为`<MMKVAppExtension/MMKV.h>`  或`<MMKVWatchExtension/MMKV.h>` 。
+* **通过 CocoaPods 从 Git 安装**
+
+  [安装 CocoaPods](https://guides.cocoapods.org/using/getting-started.html) 后，在 Podfile 中添加以下两个依赖，将 `YourApp` 替换为你的 target 名称。`MMKVCore` 和 `MMKV` 应使用同一个 Git 标签，确保两者来自同一版本。
+
+  ```ruby
+  mmkv_source = { :git => 'https://github.com/Tencent/MMKV.git', :tag => 'v2.5.0' }
+
+  target 'YourApp' do
+    pod 'MMKVCore', mmkv_source
+    pod 'MMKV', mmkv_source
+  end
+  ```
+
+  每个使用 MMKV 的 target 都需要添加 `pod 'MMKVCore', mmkv_source`，再根据下表添加对应的依赖。
+
+  | Target | Podfile | Swift | Objective-C |
+  | --- | --- | --- | --- |
+  | App | `pod 'MMKV', mmkv_source` | `import MMKV` | `#import <MMKV/MMKV.h>` |
+  | iOS App Extension | `pod 'MMKVAppExtension', mmkv_source` | `import MMKVAppExtension` | `#import <MMKVAppExtension/MMKV.h>` |
+  | watchOS Extension | `pod 'MMKVWatchExtension', mmkv_source` | `import MMKVWatchExtension` | `#import <MMKVWatchExtension/MMKV.h>` |
+
+  在 Podfile 所在目录运行 `pod install`，然后用 Xcode 打开生成的 `.xcworkspace`。
 
 * **通过 Carthage：** 
   1. 安装 [Carthage](https://github.com/Carthage/Carthage#installing-carthage)；

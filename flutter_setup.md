@@ -1,6 +1,6 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
-[![Release Version](https://img.shields.io/badge/release-2.4.3-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Release Version](https://img.shields.io/badge/release-2.5.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
 [![Platform](https://img.shields.io/badge/Platform-%20Android%20%7C%20iOS%20%7C%20OHOS%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 MMKV is an **efficient**, **small**, **easy-to-use** mobile key-value storage framework used in the WeChat application. It's currently available on **Android**, **iOS/macOS**, **Windows**, **Linux** and **HarmonyOS NEXT**.
@@ -26,12 +26,14 @@ Add the following lines to `pubspec.yaml` on your app module. Then run `flutter 
 
 ```yaml
 dependencies:
-  mmkv: "^2.4.3"
+  mmkv: "^2.5.0"
 ```
 
-If your app also includes a native MMKV package, keep it on a v2.4.3-compatible version to avoid loading incompatible native binaries.
+If your app also depends on native MMKV, upgrade it to **v2.5.0**. Flutter needs the updated native API to open stores.
 
 #### iOS
+MMKV v2.5.0 requires iOS 15.0 or later.
+
 Starting from v1.3.5, there's **no need** to change the plugin name 'mmkv' to 'mmkvflutter'. You should remove the script (`fix_mmkv_plugin_name()`) previously added in your Podfile.
 
 Starting from v2.4.1, the iOS and macOS implementation supports Swift Package Manager. CocoaPods remains available as a fallback.

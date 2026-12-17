@@ -1,6 +1,6 @@
 [![license](https://img.shields.io/badge/license-BSD_3-brightgreen.svg?style=flat)](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/Tencent/MMKV/pulls)
-[![Release Version](https://img.shields.io/badge/release-2.4.3-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
+[![Release Version](https://img.shields.io/badge/release-2.5.0-brightgreen.svg)](https://github.com/Tencent/MMKV/releases)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-brightgreen.svg)](https://github.com/Tencent/MMKV/wiki/home)
 
 # MMKV for Kotlin Multiplatform
@@ -11,12 +11,12 @@ The KMP wrapper exposes the same MMKV files and native implementation as the pla
 
 ## Supported Targets
 
-The v2.4.3 package publishes these targets:
+The v2.5.0 package publishes these targets:
 
 * Android (API level 23 or later, 64-bit ABIs)
-* `iosArm64` (iOS 13.0 or later)
-* `iosSimulatorArm64` (iOS 14.0 or later)
-* `iosX64` (iOS 13.0 or later)
+* `iosArm64` (iOS 15.0 or later)
+* `iosSimulatorArm64` (iOS 15.0 or later)
+* `iosX64` (iOS 15.0 or later)
 
 Android projects must have AndroidX enabled:
 
@@ -42,21 +42,21 @@ Add the root KMP package to the shared module:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.tencent:mmkv-kmp:2.4.3")
+            implementation("com.tencent:mmkv-kmp:2.5.0")
         }
     }
 }
 ```
 
-Depend only on `com.tencent:mmkv-kmp:2.4.3`. Gradle metadata selects the correct target artifact automatically:
+Depend only on `com.tencent:mmkv-kmp:2.5.0`. Gradle metadata selects the correct target artifact automatically:
 
 | Target | Selected artifact |
 | --- | --- |
-| Common metadata | `com.tencent:mmkv-kmp:2.4.3` |
-| Android | `com.tencent:mmkv-kmp-android:2.4.3` |
-| iOS device | `com.tencent:mmkv-kmp-iosarm64:2.4.3` |
-| Apple Silicon iOS simulator | `com.tencent:mmkv-kmp-iossimulatorarm64:2.4.3` |
-| Intel iOS simulator | `com.tencent:mmkv-kmp-iosx64:2.4.3` |
+| Common metadata | `com.tencent:mmkv-kmp:2.5.0` |
+| Android | `com.tencent:mmkv-kmp-android:2.5.0` |
+| iOS device | `com.tencent:mmkv-kmp-iosarm64:2.5.0` |
+| Apple Silicon iOS simulator | `com.tencent:mmkv-kmp-iossimulatorarm64:2.5.0` |
+| Intel iOS simulator | `com.tencent:mmkv-kmp-iosx64:2.5.0` |
 
 Do not add the target-specific artifacts directly.
 
@@ -344,13 +344,13 @@ Most applications can keep MMKV instances for the process lifetime and do not ne
 
 ## Native Packaging
 
-The Android target delegates to the native `com.tencent:mmkv:2.4.3` AAR.
+The Android target delegates to the native `com.tencent:mmkv:2.5.0` AAR.
 
 The iOS KLIBs embed MMKV Core through the C bridge. KMP consumers do not need CocoaPods, Swift Package Manager, or a source build for MMKV Core. Do not also link the native MMKV CocoaPod or SwiftPM product into the same iOS binary, because both contain MMKV Core and can produce duplicate native symbols.
 
 ## Troubleshooting
 
-* **Dependency cannot be resolved:** Confirm that `mavenCentral()` is available and that only `com.tencent:mmkv-kmp:2.4.3` is declared.
+* **Dependency cannot be resolved:** Confirm that `mavenCentral()` is available and that only `com.tencent:mmkv-kmp:2.5.0` is declared.
 * **AndroidX classes cannot be resolved:** Add `android.useAndroidX=true` to `gradle.properties`.
 * **MMKV reports that it is not initialized:** Run the platform-specific initializer before shared code creates an instance.
 * **The iOS simulator target cannot link:** Declare the target matching the host Mac: `iosSimulatorArm64` on Apple Silicon or `iosX64` on Intel.
@@ -365,4 +365,4 @@ The iOS KLIBs embed MMKV Core through the C bridge. KMP consumers do not need Co
 
 ## Change Log
 
-See the [v2.4.3 change log](https://github.com/Tencent/MMKV/blob/v2.4.3/CHANGELOG.md) for release details.
+See the [v2.5.0 change log](https://github.com/Tencent/MMKV/blob/v2.5.0/CHANGELOG.md) for release details.
